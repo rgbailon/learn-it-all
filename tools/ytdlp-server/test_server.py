@@ -11,6 +11,7 @@ verify the HTTP contract the Android TV app depends on:
 from __future__ import annotations
 
 import json
+import socket
 import sys
 import threading
 import unittest
@@ -98,6 +99,49 @@ class FlattenTests(unittest.TestCase):
         info["requested_formats"] = [{"url": "https://cdn.example/fmt.mp4"}]
         out = server.flatten(info)
         self.assertEqual(out["url"], "https://cdn.example/fmt.mp4")
+
+
+class OptionsTests(unittest.TestCase):
+    def test_ydl_options_enable_js_runtimes(self):
+        opts = server.ydl_options()
+        self.assertIn("node", opts["js_runtimes"])
+        self.assertIn("deno", opts["js_runtimes"])
+        self.assertTrue(opts["format"].startswith("b[ext=mp4]"))
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_responder_answers_discovery_probe(self):
+        # Pick a free UDP port, then start the responder on it.
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+        responder = server.start_discovery_responder(port)
+        self.assertIsNotNone(responder)
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
+                client.settimeout(2)
+                client.sendto(server.DISCOVERY_MAGIC, ("127.0.0.1", port))
+                data, _ = client.recvfrom(512)
+                payload = json.loads(data)
+                self.assertEqual(payload["service"], "wondershelf-ytdlp")
+                self.assertEqual(payload["port"], port)
+        finally:
+            responder.close()
+
+    def test_responder_ignores_other_datagrams(self):
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
+        responder = server.start_discovery_responder(port)
+        self.assertIsNotNone(responder)
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
+                client.settimeout(0.3)
+                client.sendto(b"not-a-probe", ("127.0.0.1", port))
+                with self.assertRaises(socket.timeout):
+                    client.recvfrom(512)
+        finally:
+            responder.close()
 
 
 class ResolveTests(unittest.TestCase):
@@ -268,6 +312,13 @@ class HttpTests(unittest.TestCase):
 
     def test_resolve_url(self):
         status, payload, _ = self.request("GET", "/api/resolve?url=https%3A%2F%2Fyoutu.be%2Fx")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["id"], "abc123")
+
+    def test_resolve_null_url_falls_back_to_query(self):
+        status, payload, _ = self.request(
+            "GET", "/api/resolve?url=null&query=letters%20lesson"
+        )
         self.assertEqual(status, 200)
         self.assertEqual(payload["id"], "abc123")
 

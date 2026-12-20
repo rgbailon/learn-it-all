@@ -36,8 +36,12 @@ Run
     python3 -m pip install -r requirements.txt
     python3 server.py --port 8765
 
-Then in the TV app: Settings -> yt-dlp resolver address ->
-http://<your-computer-ip>:8765   (emulator: http://10.0.2.2:8765)
+requirements.txt installs yt-dlp[default] (with yt-dlp-ejs). A JavaScript
+runtime (Node.js or Deno) must be on PATH so YouTube exposes MP4 formats.
+The server also answers UDP discovery broadcasts on the same port, so the
+app on the same Wi-Fi finds it automatically. Manual override in the app:
+Settings -> yt-dlp resolver address -> http://<your-computer-ip>:8765
+(emulator: http://10.0.2.2:8765)
 """
 
 from __future__ import annotations
@@ -45,6 +49,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import socket
 import sys
 import threading
 import time
@@ -60,7 +65,8 @@ except ImportError:  # pragma: no cover - exercised only without dependency
     YT_DLP_VERSION = None
 
 SERVICE = "wondershelf-ytdlp"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
+DISCOVERY_MAGIC = b"WONDERSHELF_DISCOVER"
 
 # Progressive MP4 first (best for android.media.MediaPlayer), then a safe
 # fallback to the best single-file stream.
@@ -109,6 +115,9 @@ def ydl_options() -> dict:
         "format": FORMAT_SELECTOR,
         "skip_download": True,
         "socket_timeout": 20,
+        # YouTube needs a JavaScript runtime to expose playable MP4 formats.
+        # yt-dlp tries each configured runtime and uses the first available.
+        "js_runtimes": {"deno": {}, "node": {}, "bun": {}},
     }
 
 
@@ -416,8 +425,10 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
             if route == "/api/resolve":
-                url = (params.get("url") or [""])[0]
-                query = (params.get("query") or [""])[0]
+                url = (params.get("url") or [""])[0].strip()
+                query = (params.get("query") or [""])[0].strip()
+                if url.lower() in ("null", "undefined"):
+                    url = ""
                 age_min = _coerce_age((params.get("age_min") or [""])[0])
                 age_max = _coerce_age((params.get("age_max") or [""])[0])
                 if not url and not query:
@@ -502,6 +513,45 @@ class Handler(BaseHTTPRequestHandler):
 
 
 # ---------------------------------------------------------------------------
+# LAN discovery: the app broadcasts on UDP 8765 and we answer with our port,
+# so it can find the resolver on Wi-Fi without typing a LAN IP.
+# ---------------------------------------------------------------------------
+
+def start_discovery_responder(port: int) -> socket.socket | None:
+    """Listen for UDP discovery probes on [port]; returns the socket or None."""
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    try:
+        sock.bind(("", port))
+    except OSError as exc:
+        print(f"[discovery] UDP {port} unavailable: {exc}", file=sys.stderr)
+        sock.close()
+        return None
+    sock.settimeout(1.0)
+    payload = json.dumps(
+        {"service": SERVICE, "version": VERSION, "port": port}
+    ).encode("utf-8")
+
+    def serve() -> None:
+        while True:
+            try:
+                data, addr = sock.recvfrom(512)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            if data.strip() != DISCOVERY_MAGIC:
+                continue
+            try:
+                sock.sendto(payload, addr)
+            except OSError:
+                pass
+
+    threading.Thread(target=serve, name="discovery", daemon=True).start()
+    return sock
+
+
+# ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
 
@@ -529,14 +579,19 @@ def main(argv: list[str] | None = None) -> int:
     _load_cache()
 
     server = ThreadingHTTPServer((args.host, args.port), Handler)
+    discovery = start_discovery_responder(args.port)
     print(f"{SERVICE} {VERSION} (yt-dlp {YT_DLP_VERSION})")
     print(f"listening on http://{args.host}:{args.port}")
+    if discovery is not None:
+        print(f"LAN discovery: UDP {args.port}")
     print(f"cache dir: {_CACHE_DIR}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         print("\nbye")
     finally:
+        if discovery is not None:
+            discovery.close()
         server.server_close()
     return 0
 

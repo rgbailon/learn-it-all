@@ -158,57 +158,56 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
     private fun resolveAndPlay() {
         showStatus(getString(R.string.loading_stream))
-        val resolver = AppState.settings.resolverUrl
+        val configured = AppState.settings.resolverUrl
         val chapterId = chapter.id
         val query = chapter.query
         val knownUrl = chapter.youtubeUrl
 
         executor.execute {
             val cached = AppState.playbackCache.get(chapterId)
-            val resolved: PlaybackEntry? = if (cached != null) {
-                PlaybackEntry(cached.url, cached.subtitleUrl)
-            } else if (resolver.isBlank() && knownUrl == null) {
-                null
-            } else {
-                val result = YtDlpClient.resolve(
-                    resolver,
+            if (cached != null) {
+                mainHandler.post { startPlayback(cached.url, cached.subtitleUrl) }
+                return@execute
+            }
+
+            val base = YtDlpClient.locate(configured)
+            val result = if (base != null) {
+                YtDlpClient.resolve(
+                    base,
                     query = query,
                     url = knownUrl,
                     ageMin = shelf.ageMin,
                     ageMax = shelf.ageMax,
                 )
-                result?.let {
-                    AppState.playbackCache.put(
-                        chapterId,
-                        com.example.learnitall.data.PlaybackCache.Entry(
-                            url = it.url,
-                            title = it.title,
-                            videoId = it.videoId,
-                            subtitleUrl = it.subtitleUrl,
-                            savedAt = System.currentTimeMillis(),
-                        )
+            } else null
+
+            if (result != null) {
+                AppState.playbackCache.put(
+                    chapterId,
+                    com.example.learnitall.data.PlaybackCache.Entry(
+                        url = result.url,
+                        title = result.title,
+                        videoId = result.videoId,
+                        subtitleUrl = result.subtitleUrl,
+                        savedAt = System.currentTimeMillis(),
                     )
-                    PlaybackEntry(it.url, it.subtitleUrl)
-                }
+                )
+                mainHandler.post { startPlayback(result.url, result.subtitleUrl) }
+                return@execute
             }
 
-            mainHandler.post {
-                if (resolved != null) {
-                    startPlayback(resolved.url, resolved.subtitleUrl)
-                } else {
-                    val message = if (resolver.isBlank()) {
-                        getString(R.string.resolver_missing)
-                    } else {
-                        getString(R.string.resolver_fail, resolver)
-                    }
-                    showStatus(message, long = true)
-                    startPlayback(DEMO_STREAM, null)
-                }
+            val auto = configured.isBlank() ||
+                configured.trim().equals("auto", ignoreCase = true)
+            val message = when {
+                base == null && auto -> getString(R.string.resolver_missing)
+                base == null -> getString(R.string.resolver_fail, configured.trim())
+                YtDlpClient.probe(base) is YtDlpClient.ProbeResult.Ok ->
+                    getString(R.string.resolve_failed)
+                else -> getString(R.string.resolver_fail, base)
             }
+            mainHandler.post { showStatus(message, long = true) }
         }
     }
-
-    private data class PlaybackEntry(val url: String, val subtitleUrl: String?)
 
     // -- MediaPlayer ------------------------------------------------------
 
@@ -449,16 +448,16 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     // -- Controls -----------------------------------------------------------
 
     private fun setupControls() {
-        seekBar.onSeek = { fraction ->
-            val mp = mediaPlayer ?: return@onSeek
+        seekBar.onSeek = seek@{ fraction ->
+            val mp = mediaPlayer ?: return@seek
             if (prepared && mp.duration > 0) {
                 mp.seekTo((mp.duration.toLong() * fraction).toInt())
                 resumePercent = (fraction * 100).toInt()
             }
             showControls(requestFocus = false)
         }
-        seekBar.onSeekBy = { seconds ->
-            val mp = mediaPlayer ?: return@onSeekBy
+        seekBar.onSeekBy = seekBy@{ seconds ->
+            val mp = mediaPlayer ?: return@seekBy
             if (prepared) {
                 val target = (mp.currentPosition + seconds * 1000).toInt().coerceAtLeast(0)
                 mp.seekTo(target)
@@ -662,11 +661,6 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     companion object {
         private const val EXTRA_BOOK = "bookId"
         private const val EXTRA_INDEX = "chapterIndex"
-
-        /** Fallback stream when the yt-dlp resolver is unreachable (template demo). */
-        private const val DEMO_STREAM =
-            "https://commondatastorage.googleapis.com/android-tv/Sample%20videos/" +
-                "Zeitgeist/Zeitgeist%202010_%20Year%20in%20Review.mp4"
 
         fun launch(context: Context, bookId: String, chapterIndex: Int) {
             context.startActivity(

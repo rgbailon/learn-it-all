@@ -6,9 +6,6 @@ import org.json.JSONObject
 /**
  * Per-profile playback progress: completed chapters, in-progress positions,
  * the continue-watching bookmark and My Shelf saves.
- *
- * On first run the default Sprouts profile is seeded with the demo state
- * shown in the mockup (page 2/4: chapters 1-3 DONE, chapter 4 IN PROGRESS 62%).
  */
 class ProgressStore(context: Context) {
 
@@ -26,11 +23,7 @@ class ProgressStore(context: Context) {
     private fun state(profileId: String): State =
         states.getOrPut(profileId) {
             val raw = prefs.getString(profileId, null)
-            if (raw != null) deserialize(raw) else {
-                val fresh = State()
-                if (profileId == DEFAULT_PROFILE) seedDemo(fresh)
-                fresh
-            }
+            if (raw != null) deserialize(raw) else State()
         }
 
     private fun persist(profileId: String) {
@@ -72,21 +65,6 @@ class ProgressStore(context: Context) {
         val savedArray = json.optJSONArray("saved")
         if (savedArray != null) for (i in 0 until savedArray.length()) state.saved.add(savedArray.getString(i))
         return state
-    }
-
-    /** Demo progress mirroring the mockup's continue-watching strip. */
-    private fun seedDemo(state: State) {
-        if (!ContentRepository.isLoaded) return
-        val book = ContentRepository.shelves.firstOrNull()?.books?.firstOrNull() ?: return
-        book.chapters.take(3).forEach {
-            state.done.add(it.id)
-            state.positions[it.id] = 100
-        }
-        if (book.chapters.size >= 4) {
-            val inProgress = book.chapters[3]
-            state.positions[inProgress.id] = 62
-            state.current = ContinueBookmark(book.id, 3)
-        }
     }
 
     fun isDone(profileId: String, chapterId: String): Boolean = state(profileId).done.contains(chapterId)
@@ -132,9 +110,4 @@ class ProgressStore(context: Context) {
     }
 
     fun savedBooks(profileId: String): List<String> = state(profileId).saved.toList()
-
-    companion object {
-        /** First-run demo state lives on the default Sprouts profile. */
-        const val DEFAULT_PROFILE = "s1"
-    }
 }

@@ -28,9 +28,9 @@ class PlaybackCache(context: Context) {
                 val o = json.getJSONObject(key)
                 entries[key] = Entry(
                     url = o.getString("url"),
-                    title = o.optString("title").ifEmpty { null },
-                    videoId = o.optString("videoId").ifEmpty { null },
-                    subtitleUrl = o.optString("subtitleUrl").ifEmpty { null },
+                    title = o.optString("title").takeUnless { it.isEmpty() || it == "null" },
+                    videoId = o.optString("videoId").takeUnless { it.isEmpty() || it == "null" },
+                    subtitleUrl = o.optString("subtitleUrl").takeUnless { it.isEmpty() || it == "null" },
                     savedAt = o.optLong("savedAt", 0L),
                 )
             }

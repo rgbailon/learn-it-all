@@ -60,18 +60,28 @@ class SettingsActivity : FragmentActivity() {
         val test: TextView = findViewById(R.id.btn_test_resolver)
         FocusFx.bind(test, radiusDp = 18f, lift = false)
         test.setOnClickListener {
-            val base = resolverInput.text.toString().trim()
-            settings.resolverUrl = base
+            val raw = resolverInput.text.toString().trim()
+            settings.resolverUrl = raw
             test.text = "…"
             executor.execute {
-                val result = YtDlpClient.probe(base)
+                val auto = raw.isEmpty() || raw.equals("auto", ignoreCase = true)
+                val base = if (auto) YtDlpClient.discover() else raw
+                val result = if (base == null) {
+                    YtDlpClient.ProbeResult.Failed("no resolver answered on this Wi-Fi")
+                } else {
+                    YtDlpClient.probe(base)
+                }
                 runOnUiThread {
                     test.text = getString(R.string.setting_test)
                     val message = when (result) {
                         is YtDlpClient.ProbeResult.Ok ->
-                            getString(R.string.resolver_ok, result.status)
+                            if (auto && base != null) {
+                                getString(R.string.resolver_ok_at, result.status, base)
+                            } else {
+                                getString(R.string.resolver_ok, result.status)
+                            }
                         is YtDlpClient.ProbeResult.Failed ->
-                            getString(R.string.resolver_test_fail, base, result.reason)
+                            getString(R.string.resolver_test_fail, base ?: "auto", result.reason)
                     }
                     Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 }

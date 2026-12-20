@@ -11,13 +11,12 @@ class SettingsStore(context: Context) {
     private val prefs = context.getSharedPreferences("wondershelf_settings", Context.MODE_PRIVATE)
 
     /**
-     * Base URL of the bundled yt-dlp resolver server. Blank = demo mode.
-     * Defaults to the Android emulator's host loopback so yt-dlp course
-     * resolution works out of the box; set your computer's LAN IP on a
-     * real device (Settings -> Resolver).
+     * Base URL of the bundled yt-dlp resolver server. Blank = automatic
+     * LAN discovery (the app finds the resolver on the same Wi-Fi); an
+     * explicit URL such as http://192.168.1.10:8765 overrides discovery.
      */
     var resolverUrl: String
-        get() = prefs.getString(KEY_RESOLVER, "http://10.0.2.2:8765") ?: ""
+        get() = prefs.getString(KEY_RESOLVER, "") ?: ""
         set(value) = prefs.edit().putString(KEY_RESOLVER, value.trim()).apply()
 
     /** Autoplay next chapter like turning a page (default ON, page 5). */

@@ -67,7 +67,7 @@ Colour names live in `res/values/colors.xml`, dimensions in
 
 ### Page 04 — PLAYER → `PlaybackActivity`
 - Full-screen `SurfaceView` + `MediaPlayer`; stream resolved through the
-  yt-dlp server (6 h cache, demo fallback offline).
+  yt-dlp server (6 h cache; shows an error if the resolver is offline).
 - Right queue panel: `UP NEXT ON THIS SHELF` — Now (red) / Next (yellow)
   / Shelf (teal) pills; OK on Next switches chapter, OK on Shelf opens
   that book.

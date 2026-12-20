@@ -1,7 +1,13 @@
 package com.example.learnitall.net
 
 import org.json.JSONObject
+import java.net.DatagramPacket
+import java.net.DatagramSocket
 import java.net.HttpURLConnection
+import java.net.Inet4Address
+import java.net.InetAddress
+import java.net.NetworkInterface
+import java.net.SocketTimeoutException
 import java.net.URL
 import java.net.URLEncoder
 
@@ -30,6 +36,12 @@ object YtDlpClient {
 
     private const val CONNECT_TIMEOUT = 8_000
     private const val READ_TIMEOUT = 25_000
+    private const val DEFAULT_PORT = 8765
+    private const val DISCOVERY_MAGIC = "WONDERSHELF_DISCOVER"
+    private const val DISCOVERY_TIMEOUT_MS = 1_500
+
+    @Volatile
+    private var cachedBase: String? = null
 
     /** Result of a detailed connection probe (Settings → Test). */
     sealed class ProbeResult {
@@ -78,6 +90,90 @@ object YtDlpClient {
         }
     }
 
+    /**
+     * Return a resolver base URL that answers /health, or null when none is
+     * reachable. An explicit address is tried first; otherwise (or when it is
+     * stale) the resolver is discovered on the local Wi-Fi, then the adb
+     * reverse loopback and emulator host loopback are tried. Must be called
+     * off the main thread (network I/O).
+     */
+    fun locate(configured: String): String? {
+        val explicit = configured.trim().trimEnd('/')
+        val hasExplicit = explicit.isNotEmpty() && !explicit.equals("auto", ignoreCase = true)
+        if (hasExplicit && ping(explicit) != null) {
+            cachedBase = explicit
+            return explicit
+        }
+        cachedBase?.let { cached ->
+            if (cached != explicit && ping(cached) != null) return cached
+        }
+        discover()?.let { found ->
+            if (ping(found) != null) {
+                cachedBase = found
+                return found
+            }
+        }
+        for (candidate in listOf("http://127.0.0.1:$DEFAULT_PORT", "http://10.0.2.2:$DEFAULT_PORT")) {
+            if (candidate == explicit) continue
+            if (ping(candidate) != null) {
+                cachedBase = candidate
+                return candidate
+            }
+        }
+        return null
+    }
+
+    /**
+     * Broadcast a discovery probe on the local network and return the first
+     * resolver that answers (e.g. "http://192.168.1.20:8765").
+     */
+    fun discover(timeoutMs: Int = DISCOVERY_TIMEOUT_MS): String? {
+        return try {
+            DatagramSocket().use { socket ->
+                socket.broadcast = true
+                val request = DISCOVERY_MAGIC.toByteArray(Charsets.UTF_8)
+                val targets = LinkedHashSet<InetAddress>()
+                targets.add(InetAddress.getByName("255.255.255.255"))
+                runCatching {
+                    val interfaces = NetworkInterface.getNetworkInterfaces()
+                    while (interfaces.hasMoreElements()) {
+                        val iface = interfaces.nextElement()
+                        if (!iface.isUp || iface.isLoopback) continue
+                        for (address in iface.interfaceAddresses) {
+                            val broadcast = address.broadcast
+                            if (broadcast is Inet4Address) targets.add(broadcast)
+                        }
+                    }
+                }
+                for (target in targets) {
+                    runCatching {
+                        socket.send(DatagramPacket(request, request.size, target, DEFAULT_PORT))
+                    }
+                }
+                val deadline = System.currentTimeMillis() + timeoutMs
+                val buffer = ByteArray(1024)
+                while (System.currentTimeMillis() < deadline) {
+                    val packet = DatagramPacket(buffer, buffer.size)
+                    socket.soTimeout = (deadline - System.currentTimeMillis()).toInt().coerceAtLeast(1)
+                    try {
+                        socket.receive(packet)
+                    } catch (_: SocketTimeoutException) {
+                        break
+                    }
+                    val body = String(packet.data, packet.offset, packet.length, Charsets.UTF_8)
+                    val json = runCatching { JSONObject(body) }.getOrNull() ?: continue
+                    if (json.optString("service") != "wondershelf-ytdlp") continue
+                    val host = (packet.address as? Inet4Address)?.hostAddress ?: continue
+                    val port = json.optInt("port", DEFAULT_PORT)
+                    return "http://$host:$port"
+                }
+                null
+            }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     /** Map a connection exception to a one-line, actionable diagnosis. */
     private fun explain(error: Throwable): String {
         var cause: Throwable? = error
@@ -113,7 +209,7 @@ object YtDlpClient {
         val path = buildString {
             append("/api/resolve?")
             when {
-                !url.isNullOrBlank() ->
+                !url.isNullOrBlank() && url.trim() != "null" && url.contains("://") ->
                     append("url=").append(URLEncoder.encode(url, "UTF-8"))
                 !query.isNullOrBlank() -> {
                     append("query=").append(URLEncoder.encode(query, "UTF-8"))
@@ -124,15 +220,17 @@ object YtDlpClient {
             }
         }
         val json = get(base, path) ?: return null
-        val stream = json.optString("url").ifEmpty { return null }
+        val stream = json.optNullableString("url") ?: return null
         val subs = json.optJSONObject("subtitles")
         val subtitleUrl = subs?.let { pickSubtitle(it) }
         return Resolved(
             url = stream,
-            title = json.optString("title").ifEmpty { null },
-            videoId = json.optString("id").ifEmpty { null },
+            title = json.optNullableString("title"),
+            videoId = json.optNullableString("id"),
             subtitleUrl = subtitleUrl,
-            durationSec = if (json.has("duration")) json.optLong("duration") else null,
+            durationSec = if (json.has("duration") && !json.isNull("duration")) {
+                json.optLong("duration")
+            } else null,
         )
     }
 
@@ -154,7 +252,7 @@ object YtDlpClient {
             for (i in 0 until arr.length()) {
                 val item = arr.optJSONObject(i) ?: continue
                 if (item.optString("ext") == "vtt") {
-                    return item.optString("url").ifEmpty { null }
+                    return item.optNullableString("url")
                 }
             }
         }
@@ -163,7 +261,7 @@ object YtDlpClient {
             val arr = subs.optJSONArray(lang) ?: continue
             for (i in 0 until arr.length()) {
                 val item = arr.optJSONObject(i) ?: continue
-                if (item.optString("ext") == "vtt") return item.optString("url").ifEmpty { null }
+                if (item.optString("ext") == "vtt") return item.optNullableString("url")
             }
         }
         return null
@@ -187,4 +285,10 @@ object YtDlpClient {
             null
         }
     }
+}
+
+/** JSON null / missing / "null" all mean absent for optional resolver fields. */
+private fun JSONObject.optNullableString(name: String): String? {
+    if (!has(name) || isNull(name)) return null
+    return optString(name).takeUnless { it.isEmpty() || it == "null" }
 }

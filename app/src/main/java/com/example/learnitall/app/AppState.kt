@@ -9,7 +9,7 @@ import com.example.learnitall.data.SettingsStore
 
 /**
  * Process-wide singletons, initialised once from [com.example.learnitall.MainActivity].
- * ContentRepository must be loaded before stores that seed demo progress.
+ * ContentRepository must be loaded before the profile and progress stores.
  */
 object AppState {
 

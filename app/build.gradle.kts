@@ -1,3 +1,10 @@
+import java.net.Socket
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.TaskAction
+
 plugins {
     alias(libs.plugins.android.application)
 }
@@ -42,37 +49,40 @@ dependencies {
 // resolver up on :8765 (skipped when it is already listening). The build
 // NEVER fails because of this — it prints guidance instead.
 // ---------------------------------------------------------------------------
-val ensureResolver by tasks.registering {
-    group = "wondershelf"
-    description = "Starts tools/ytdlp-server on :8765 if it is not already running"
-    doFirst {
+abstract class EnsureResolverTask : DefaultTask() {
+    @get:Internal abstract val projectDir: DirectoryProperty
+    @get:Internal abstract val scriptFile: RegularFileProperty
+    @get:Internal abstract val logFile: RegularFileProperty
+
+    @TaskAction
+    fun ensure() {
         val port = 8765
         fun listening(): Boolean = try {
-            java.net.Socket("127.0.0.1", port).use { true }
+            Socket("127.0.0.1", port).use { true }
         } catch (ignored: Exception) {
             false
         }
         if (listening()) {
             println("[resolver] already running on :$port")
-            return@doFirst
+            return
         }
-        val script = rootProject.file("tools/ytdlp-server/server.py")
+        val script = scriptFile.get().asFile
         if (!script.exists()) {
-            println("[resolver] ${script} not found — skipping auto-start")
-            return@doFirst
+            println("[resolver] $script not found — skipping auto-start")
+            return
         }
         val osName = System.getProperty("os.name").orEmpty().lowercase()
         val commands =
             if (osName.contains("win")) listOf("python", "py")
             else listOf("python3", "python")
-        val log = rootProject.file("tools/ytdlp-server/data/resolver-auto.log")
+        val log = logFile.get().asFile
         log.parentFile?.mkdirs()
 
         var started = false
         for (cmd in commands) {
             val process = try {
                 ProcessBuilder(cmd, script.absolutePath, "--port", port.toString())
-                    .directory(rootProject.projectDir)
+                    .directory(projectDir.get().asFile)
                     .redirectOutput(ProcessBuilder.Redirect.appendTo(log))
                     .redirectError(ProcessBuilder.Redirect.appendTo(log))
                     .start()
@@ -99,6 +109,14 @@ val ensureResolver by tasks.registering {
             println("    (Windows: double-click start-resolver.bat, add --startup for auto-run)")
         }
     }
+}
+
+val ensureResolver = tasks.register<EnsureResolverTask>("ensureResolver") {
+    group = "wondershelf"
+    description = "Starts tools/ytdlp-server on :8765 if it is not already running"
+    projectDir.set(rootProject.layout.projectDirectory)
+    scriptFile.set(rootProject.layout.projectDirectory.file("tools/ytdlp-server/server.py"))
+    logFile.set(rootProject.layout.projectDirectory.file("tools/ytdlp-server/data/resolver-auto.log"))
 }
 
 tasks.configureEach {

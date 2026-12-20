@@ -32,7 +32,7 @@ and video streams resolved through **yt-dlp**.
 │  Android TV app ──HTTP──▶ tools/ytdlp-server/server.py ──▶ yt-dlp        │
 │  (chapter search query)     (your PC / LAN, :8765)       (YouTube etc.)  │
 │       ◀──── direct MP4 stream URL + VTT subtitles ────────              │
-│  fallback: bundled demo stream when the resolver is offline             │
+│  offline: playback shows the connection error (no demo fallback)         │
 └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -143,11 +143,18 @@ python3 -m pip install -r tools/ytdlp-server/requirements.txt
 python3 tools/ytdlp-server/server.py --port 8765
 ```
 
-Then in the app: **Settings → yt-dlp resolver address** →
-`http://<your-computer-ip>:8765` (the default `http://10.0.2.2:8765` is
-the Android emulator's host loopback — change it on a real device).
-**Settings → Test** diagnoses the connection (server not running vs
-firewall vs wrong address).
+Then in the app: **Settings → yt-dlp resolver address** can stay blank —
+the app **auto-discovers the resolver on the same Wi-Fi** via a UDP
+broadcast on port 8765 (the server answers automatically). You can still
+enter an explicit address such as `http://<your-computer-ip>:8765` (the
+emulator uses `http://10.0.2.2:8765`). **Settings → Test** diagnoses the
+connection (server not running vs firewall vs wrong address); with the
+field blank it runs discovery and reports the resolver it found.
+
+Requirements on the computer: `requirements.txt` installs
+`yt-dlp[default]` (with `yt-dlp-ejs`), and **Node.js or Deno must be on
+PATH** so YouTube exposes playable MP4 formats. `start-resolver.bat`
+updates the dependencies and warns if no JS runtime is found.
 
 Searches are **age-aware**: the app sends the shelf's age band
 (`age_min`/`age_max`), the resolver appends the matching school level
@@ -164,9 +171,9 @@ music videos are filtered out** (falling back only if nothing else exists).
 | `GET /api/library` | cached `chapterId → videoId` overlay |
 | `POST /api/library/build` | pre-resolve every chapter of the library |
 
-The app caches resolved streams for 6 h; with the resolver offline it
-plays a bundled demo stream and shows a toast. Tests (offline, extractor
-stubbed):
+The app caches resolved streams for 6 h; with the resolver offline
+playback shows the connection error (there is no demo fallback). Tests
+(offline, extractor stubbed):
 
 ```bash
 python3 -m unittest discover -s tools/ytdlp-server -p "test_*.py"
@@ -197,6 +204,6 @@ docs/                             mockup PDF, page renders, design notes
 python3 tools/generate_shelf_content.py --check   → OK (7/62/332/15/9)
 XML + resource cross-reference check              → 48 files OK
 tree-sitter Kotlin parse (24 files)               → 0 syntax problems
-python3 -m unittest discover -s tools/ytdlp-server → 19 tests OK
+python3 -m unittest discover -s tools/ytdlp-server → 29 tests OK
 live server smoke (health/resolve/library/CORS)    → OK
 ```

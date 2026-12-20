@@ -14,10 +14,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [1/3] Installing yt-dlp and dependencies ...
-python -m pip install -q -r tools\ytdlp-server\requirements.txt
+echo [1/3] Installing/updating yt-dlp and dependencies ...
+python -m pip install -q -U -r tools\ytdlp-server\requirements.txt
 if errorlevel 1 (
     echo [WARN] pip install reported errors - trying to start anyway ...
+)
+where node >nul 2>nul || where deno >nul 2>nul || (
+    echo [WARN] Node.js or Deno not found on PATH - yt-dlp needs one of them
+    echo        to resolve YouTube streams. Install Node.js LTS from
+    echo        https://nodejs.org/ and run this file again.
 )
 
 echo [2/3] Making sure firewall allows port 8765 ...
@@ -45,7 +50,8 @@ if /i "%~1"=="--startup" (
 
 echo.
 echo Starting resolver - keep this window open (or use --startup).
-echo The app can reach it at http://10.0.2.2:8765 (emulator)
+echo The app on the same Wi-Fi finds this resolver automatically.
+echo Manual address: http://10.0.2.2:8765 (emulator)
 echo or http://YOUR-PC-IP:8765 (real device).
 echo.
 python tools\ytdlp-server\server.py --port 8765
