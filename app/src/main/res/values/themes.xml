@@ -1,4 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- WonderShelf: navy library wall everywhere, no action bar (custom top bar). -->
+    <style name="Theme.LearnItAll" parent="@style/Theme.Leanback">
+        <item name="android:windowBackground">@color/library_wall</item>
+        <item name="android:colorBackground">@color/library_wall</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+    </style>
 
-    <style name="Theme.LearnItAll" parent="@style/Theme.Leanback" />
+    <style name="WonderText" parent="@android:style/Widget.TextView">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="WonderText.Bold">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WonderText.Secondary">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
 </resources>

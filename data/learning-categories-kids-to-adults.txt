@@ -1,0 +1,558 @@
+LEARNING CATEGORIES - KIDS TO ADULTS
+=====================================
+A complete list of learning categories organized by age/stage,
+then by subject/skill area within each stage.
+
+How to use this file:
+  - Early stages focus on foundations, play, and curiosity.
+  - Later stages add specialization, career, and life skills.
+  - Many categories continue across all stages (shown where relevant).
+
+=====================================================================
+STAGE 1: TODDLERS & PRESCHOOLERS (Ages 2-5)
+=====================================================================
+
+1. Language & Literacy
+   - Speaking and vocabulary building
+   - Listening comprehension
+   - Phonics and letter sounds
+   - Alphabet recognition
+   - Early reading (picture books, sight words)
+   - Early writing (tracing, name writing)
+   - Storytelling and rhyming
+   - Sign language basics
+
+2. Math & Logic (Early)
+   - Counting and number recognition
+   - Shapes, colors, and sizes
+   - Sorting, matching, and patterns
+   - Simple addition/subtraction concepts
+   - Time and calendar basics (days, seasons)
+   - Measuring (big/small, long/short)
+
+3. Science & Nature (Early)
+   - Plants, animals, and weather
+   - Body senses (sight, hearing, touch, taste, smell)
+   - Simple experiments (sink/float, mixing colors)
+   - Seasons and nature walks
+
+4. Motor Skills & Physical Development
+   - Fine motor skills (drawing, cutting, building blocks)
+   - Gross motor skills (running, jumping, climbing)
+   - Hand-eye coordination
+   - Pencil grip and scissor skills
+   - Balance and movement / dance for toddlers
+
+5. Arts & Creativity (Early)
+   - Drawing and coloring
+   - Painting and crafts
+   - Clay and playdough
+   - Music and singing
+   - Rhythm and movement
+   - Pretend play and dress-up
+
+6. Social & Emotional Learning (Early)
+   - Sharing, taking turns, and kindness
+   - Naming feelings and emotions
+   - Making friends
+   - Independence (dressing, eating, toileting)
+   - Manners and listening
+
+7. Life Skills (Early)
+   - Personal hygiene (handwashing, brushing teeth)
+   - Safety basics (strangers, roads, hot objects)
+   - Cleaning up and organizing toys
+
+8. Languages (Early Exposure)
+   - Mother tongue / native language development
+   - Second language exposure through play and songs
+   - Bilingual vocabulary building
+
+=====================================================================
+STAGE 2: ELEMENTARY / PRIMARY SCHOOL KIDS (Ages 6-11)
+=====================================================================
+
+1. Language & Literacy
+   - Reading comprehension
+   - Writing (sentences, paragraphs, stories, essays)
+   - Grammar, spelling, and punctuation
+   - Handwriting and typing
+   - Public speaking and presentations
+   - Poetry and creative writing
+   - Research skills (finding information)
+
+2. Mathematics
+   - Arithmetic (addition, subtraction, multiplication, division)
+   - Fractions, decimals, and percentages
+   - Geometry (shapes, area, perimeter)
+   - Measurement (length, weight, volume, time)
+   - Data and graphs (charts, tables)
+   - Problem-solving and mental math
+   - Money math
+
+3. Science
+   - Life science (humans, animals, plants, ecosystems)
+   - Physical science (forces, electricity, magnets, light)
+   - Earth science (rocks, water cycle, solar system)
+   - Simple experiments and scientific method
+   - Technology appreciation / how things work
+
+4. Social Studies / Humanities
+   - History (local, national, world stories)
+   - Geography (maps, continents, countries, cultures)
+   - Civics (community, rules, government basics)
+   - Cultural awareness and holidays around the world
+
+5. Technology & Digital Skills
+   - Computer basics (parts, keyboard, mouse)
+   - Internet safety and digital citizenship
+   - Typing skills
+   - Intro to coding / block coding (Scratch, etc.)
+   - Robotics for kids (LEGO robots, simple kits)
+   - Educational apps and research tools
+
+6. Arts & Creativity
+   - Drawing, painting, and sculpture
+   - Crafts and DIY projects
+   - Music (singing, rhythm, simple instruments)
+   - Drama and role-play
+   - Photography basics
+   - Creative writing and storytelling
+
+7. Physical Education & Sports
+   - Team sports (football/soccer, basketball, baseball)
+   - Individual sports (swimming, gymnastics, martial arts)
+   - Running, athletics, and fitness games
+   - Dance and movement
+   - Outdoor play and adventure skills
+   - Health and nutrition basics
+
+8. Languages
+   - Native language mastery
+   - Foreign/second language (Spanish, French, Mandarin, etc.)
+   - Vocabulary and conversation practice
+   - Cultural language learning
+
+9. Social-Emotional & Character
+   - Empathy and kindness
+   - Conflict resolution
+   - Teamwork and leadership (early)
+   - Growth mindset and perseverance
+   - Responsibility and homework habits
+
+10. Life Skills (Kids)
+    - Daily routines and time management
+    - Personal hygiene and health habits
+    - Money basics (saving, spending)
+    - Cooking basics (simple, supervised)
+    - Safety (online, home, road, emergency numbers)
+    - Environmental care and recycling
+
+11. Special Interest / Enrichment
+    - Chess and strategy games
+    - Puzzles and brain teasers
+    - Board games and card games
+    - Magic tricks and science tricks
+    - Astronomy for kids (stars, planets)
+    - Gardening for kids
+
+=====================================================================
+STAGE 3: MIDDLE SCHOOL / PRE-TEENS (Ages 12-14)
+=====================================================================
+
+1. Language & Literature
+   - Advanced reading and novel analysis
+   - Essay writing and research papers
+   - Debate and discussion skills
+   - Creative writing (fiction, poetry, blogs)
+   - Media literacy (news vs opinion, advertising)
+
+2. Mathematics
+   - Pre-algebra and algebra basics
+   - Ratios, proportions, and integers
+   - Geometry and angles
+   - Statistics and probability basics
+   - Financial math introduction
+
+3. Science
+   - Biology (cells, body systems, genetics basics)
+   - Chemistry basics (atoms, elements, reactions)
+   - Physics basics (energy, motion, machines)
+   - Earth/space science (climate, geology, space exploration)
+   - Coding in science / data collection
+
+4. Humanities
+   - World history and ancient civilizations
+   - Geography and global issues
+   - Civics and government systems
+   - Economics introduction (supply/demand, markets)
+   - Philosophy for beginners (logic, ethics)
+
+5. Technology & Coding
+   - Python / JavaScript introduction
+   - Web basics (HTML/CSS)
+   - App and game development basics
+   - Robotics (advanced kits, competitions)
+   - Cybersecurity awareness
+   - AI literacy (how AI works, using AI tools responsibly)
+   - Video editing and content creation
+
+6. Arts & Media
+   - Visual arts (drawing techniques, digital art)
+   - Music theory and instrument mastery
+   - Film/video production basics
+   - Graphic design basics
+   - Drama, acting, and improvisation
+   - Photography (composition, editing)
+
+7. Sports & Health
+   - Competitive team and individual sports
+   - Strength, agility, and fitness training (age-appropriate)
+   - Nutrition and healthy lifestyle
+   - Mental health awareness
+   - Sex education basics (age-appropriate, school/family guided)
+
+8. Languages
+   - Second/third language fluency building
+   - Translation and conversation clubs
+   - Language exams preparation (if applicable)
+
+9. Social-Emotional & Leadership
+   - Peer relationships and social skills
+   - Leadership and teamwork projects
+   - Study skills and organization
+   - Emotional regulation and stress management
+   - Negotiation and communication styles
+
+10. Life & Future Skills
+    - Career exploration (discovering interests)
+    - Money management (budgeting basics)
+    - Cooking and home basics
+    - First aid basics
+    - Online safety, privacy, and reputation
+    - Decision-making and critical thinking
+
+=====================================================================
+STAGE 4: TEENS / HIGH SCHOOL (Ages 15-18)
+=====================================================================
+
+1. Language & Communication
+   - Advanced literature and analysis
+   - Academic and persuasive writing
+   - Public speaking, debate, and Model UN
+   - Journalism and blogging
+   - Professional communication (emails, interviews)
+
+2. Mathematics
+   - Algebra I & II
+   - Geometry (advanced)
+   - Trigonometry
+   - Pre-calculus / Calculus introduction
+   - Statistics and data science basics
+   - Financial mathematics
+
+3. Science
+   - Biology (advanced, genetics, evolution)
+   - Chemistry (organic basics, lab work)
+   - Physics (mechanics, electricity, waves)
+   - Environmental science and climate
+   - Computer science theory
+
+4. Humanities & Social Sciences
+   - Modern world history and politics
+   - Psychology introduction
+   - Sociology
+   - Economics (micro and macro)
+   - Law and civics (rights, constitutions)
+   - Religion and philosophy studies
+
+5. Technology & Computing
+   - Programming languages (Python, Java, JavaScript, C++)
+   - Web development (frontend + backend)
+   - Mobile app development basics
+   - Data structures and algorithms
+   - Cybersecurity (ethical hacking basics, defenses)
+   - AI/ML introduction
+   - Electronics and Arduino/Raspberry Pi projects
+   - 3D modeling and printing
+
+6. Business & Entrepreneurship
+   - Business basics and marketing
+   - Startup ideas and pitch practice
+   - Freelancing skills
+   - Personal branding and social media for business
+   - E-commerce basics
+
+7. Arts, Media & Design
+   - Fine arts portfolio development
+   - Digital media and animation
+   - Music production
+   - Acting and theatre production
+   - Fashion design basics
+   - Architecture and interior design basics
+
+8. Sports, Health & Wellness
+   - Advanced sports training and competition
+   - Gym and fitness programming
+   - Nutrition planning
+   - Mental health and resilience
+   - Yoga, meditation, and mindfulness
+   - First aid and CPR certification
+
+9. Languages
+   - Advanced fluency in second/third languages
+   - Language certification exams (DELE, DELF, HSK, etc.)
+   - Professional/technical vocabulary
+
+10. Career & College Preparation
+    - Career research and planning
+    - Resume and CV writing
+    - Internships and volunteer work
+    - College/university applications and essays
+    - Scholarship research
+    - Interview skills
+    - Portfolio building
+
+11. Life Skills (Teens)
+    - Personal finance (banking, credit, investing basics)
+    - Driving / road safety (where age-appropriate)
+    - Cooking full meals and meal planning
+    - Home maintenance basics
+    - Time management and productivity systems
+    - Relationship skills and healthy boundaries
+    - Digital privacy and identity protection
+
+=====================================================================
+STAGE 5: YOUNG ADULTS (Ages 19-25)
+=====================================================================
+
+1. Higher Education & Academic Learning
+   - University/college degree subjects (any discipline)
+   - Research methods and academic writing
+   - Critical thinking and analysis
+   - Professional certifications
+
+2. Career & Professional Skills
+   - Job searching and career planning
+   - Resume, cover letters, LinkedIn optimization
+   - Interview preparation
+   - Workplace communication and etiquette
+   - Leadership and management basics
+   - Networking and personal branding
+   - Freelancing and gig work skills
+   - Remote work skills
+
+3. Technology & Digital Skills
+   - Advanced programming and software development
+   - AI tools mastery (ChatGPT, AI for work/productivity)
+   - Data analysis (Excel, SQL, Python, Power BI/Tableau)
+   - Cybersecurity professional skills
+   - Cloud computing (AWS, Azure, Google Cloud)
+   - Video/photo editing professional level
+   - Digital marketing (SEO, ads, social media marketing)
+
+4. Business, Money & Entrepreneurship
+   - Starting a business / startup fundamentals
+   - Marketing, sales, and customer service
+   - Accounting and bookkeeping basics
+   - Investing (stocks, crypto awareness, real estate basics)
+   - Personal finance management and budgeting
+   - Taxes and legal basics for freelancers/business owners
+   - E-commerce and dropshipping (compliant, legitimate)
+
+5. Languages & Communication
+   - Professional fluency in languages
+   - Business writing and presentations
+   - Negotiation skills
+   - Intercultural communication
+
+6. Health, Fitness & Wellness
+   - Advanced fitness and sports coaching
+   - Nutrition coaching
+   - Mental health self-care
+   - Sleep science and habits
+   - Yoga/meditation instructor training
+
+7. Creative & Practical Skills
+   - Advanced art, music, writing, filmmaking
+   - Cooking and culinary arts (professional/hobby)
+   - Carpentry, electronics, mechanics (hobby or trade)
+   - Gardening and agriculture basics
+   - Travel skills and cultural learning
+
+8. Life Skills (Adults)
+   - Independent living (renting, bills, contracts)
+   - Relationship and family communication
+   - Parenting preparation
+   - Emotional intelligence and conflict resolution
+   - Home organization and productivity systems (Notion, etc.)
+
+=====================================================================
+STAGE 6: ADULTS (Ages 26-64)
+=====================================================================
+
+1. Career Advancement & Professional Development
+   - Leadership and executive management
+   - Project management (PMP, Agile, Scrum)
+   - Specialized technical certifications
+   - Teaching and mentoring skills
+   - Public speaking and executive communication
+   - Industry trends and lifelong upskilling
+
+2. Business & Finance
+   - Business strategy and operations
+   - Sales and marketing leadership
+   - Financial planning, investing, and retirement planning
+   - Real estate investing and management
+   - Tax planning and compliance
+   - Entrepreneurship and business scaling
+
+3. Technology
+   - AI and automation for work
+   - Data science and analytics leadership
+   - Cybersecurity management
+   - Software architecture and DevOps
+   - Digital transformation
+
+4. Health & Personal Development
+   - Advanced wellness and preventive health
+   - Stress management and work-life balance
+   - Emotional intelligence and psychology
+   - Mindfulness and meditation (advanced)
+   - Sports and endurance training (marathon, triathlon, etc.)
+   - Addiction recovery and mental health support (where relevant)
+
+5. Family & Parenting
+   - Parenting by age stage (baby, toddler, teen parenting)
+   - Child psychology and development
+   - Family finance and planning
+   - Relationship/marriage skills
+   - Education planning for children
+
+6. Creative, Cultural & Hobby Learning
+   - Advanced music, art, literature, history
+   - Culinary arts and world cuisines
+   - Woodworking, crafting, DIY home improvement
+   - Gardening, farming, sustainability
+   - Travel and cultural immersion
+   - Sports coaching and officiating
+
+7. Language Learning (Adults)
+   - Conversational fluency for travel/work
+   - Professional/technical language
+   - Teaching languages to others
+
+8. Civic & Community Skills
+   -81 Volunteering and nonprofit leadership
+   - Community organizing
+   - Legal rights and civic responsibilities
+   - Environmental and sustainable living
+
+9. Practical Adult Life Skills
+   - Home repair and maintenance
+   - Car maintenance basics
+   - Legal and insurance literacy
+   - Digital security for families
+   - Retirement planning and life planning
+
+=====================================================================
+STAGE 7: SENIORS / OLDER ADULTS (Ages 65+)
+=====================================================================
+
+1. Health & Wellness
+   - Gentle fitness, yoga, tai chi, walking groups
+   - Nutrition for healthy aging
+   - Brain health and memory care
+   - Managing chronic conditions (with medical guidance)
+   - Fall prevention and home safety
+
+2. Technology for Seniors
+   - Smartphone and tablet mastery
+   - Video calling family (WhatsApp, Zoom, etc.)
+   - Online safety and avoiding scams
+   - Using apps for health, banking, and entertainment
+   - Social media basics
+
+3. Mental & Social Learning
+   - Memory training and brain games
+   - Book clubs and discussion groups
+   - Learning hobbies (painting, music, gardening)
+   - Volunteering and mentoring youth
+   - Reminiscence and life-story writing
+
+4. Practical & Financial
+   - Retirement income and benefits planning
+   - Estate and will basics
+   - Travel planning in retirement
+   - Downsizing and home organization
+
+5. Creative & Cultural
+   - Art classes for seniors
+   - Music and choir groups
+   - History and culture courses
+   - Language learning for travel/enjoyment
+
+=====================================================================
+CROSS-CUTTING CATEGORIES (ALL AGES)
+=====================================================================
+
+These apply at every stage, with depth increasing with age:
+
+1. Languages & Communication
+2. Mathematics & Logic
+3. Science & Technology
+4. Arts & Creativity
+5. Physical Health & Sports
+6. Social-Emotional Skills
+7. Life Skills & Independence
+8. Money & Financial Literacy
+9. Critical Thinking & Problem Solving
+10. Digital Literacy & Online Safety
+11. Environmental Awareness & Sustainability
+12. Cultural Awareness & Global Citizenship
+13. Leadership & Teamwork
+14. Creativity & Innovation
+15. Health & Wellness (physical + mental)
+
+=====================================================================
+TOPICS BY DOMAIN (Quick Reference Index)
+=====================================================================
+
+ACADEMIC
+- Math, Science, History, Geography, Literature, Biology, Chemistry,
+  Physics, Psychology, Sociology, Economics, Philosophy, Religion
+
+TECHNOLOGY
+- Coding/Programming, AI/ML, Cybersecurity, Data Science, Web Dev,
+  Mobile Apps, Robotics, Electronics, Cloud Computing, IT Support
+
+BUSINESS & CAREER
+- Marketing, Sales, Management, Finance, Accounting, Entrepreneurship,
+  Freelancing, E-commerce, Human Resources, Project Management
+
+ARTS & MEDIA
+- Drawing, Painting, Sculpture, Music, Singing, Dance, Drama/Acting,
+  Film/Video, Photography, Graphic Design, Animation, Creative Writing
+
+HEALTH & BODY
+- Fitness, Sports, Yoga, Meditation, Nutrition, First Aid, Mental Health,
+  Sleep, Wellness Coaching
+
+LANGUAGES
+- English, Spanish, French, Mandarin, Arabic, Hindi, Tagalog, Japanese,
+  Korean, German, Portuguese, Italian, and all world languages
+
+PRACTICAL / LIFE
+- Cooking, Gardening, Carpentry, Home Repair, Driving, First Aid,
+  Time Management, Organization, Parenting, Public Speaking
+
+MONEY
+- Budgeting, Saving, Investing, Trading, Real Estate, Taxes, Retirement
+
+PERSONAL DEVELOPMENT
+- Leadership, Communication, Emotional Intelligence, Mindfulness,
+  Confidence, Habits, Critical Thinking, Decision Making
+
+---------------------------------------------------------------------
+End of file. Generated as a general learning categories list.
+No personal data included.

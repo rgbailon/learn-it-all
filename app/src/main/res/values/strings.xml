@@ -1,19 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">learn it all</string>
-    <string name="browse_title">Videos by Your Company</string>
-    <string name="related_movies">Related Videos</string>
-    <string name="grid_view">Grid View</string>
-    <string name="error_fragment">Error Fragment</string>
-    <string name="personal_settings">Personal Settings</string>
-    <string name="watch_trailer_1">Watch trailer</string>
-    <string name="watch_trailer_2">FREE</string>
-    <string name="rent_1">Rent By Day</string>
-    <string name="rent_2">From $1.99</string>
-    <string name="buy_1">Buy and Own</string>
-    <string name="buy_2">AT $9.99</string>
-    <string name="movie">Movie</string>
+    <string name="app_name">WonderShelf</string>
+    <string name="brand_top">WONDERSHELF</string>
+    <string name="brand_bottom">LEARN IT ALL TV</string>
 
-    <!-- Error messages -->
+    <!-- Top bar -->
+    <string name="tab_home">Home</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_age_shelves">Age Shelves</string>
+    <string name="tab_my_shelf">My Shelf</string>
+    <string name="tab_search">Search</string>
+    <string name="search_hint">Search…</string>
+    <string name="open_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="continue_watching">CONTINUE WATCHING</string>
+    <string name="play">PLAY</string>
+    <string name="details">DETAILS</string>
+    <string name="see_all">See all &gt;</string>
+    <string name="hint_home">D-PAD  Move      OK  Play book      BACK  Home      +  My Shelf      MENU  Settings      *  Yellow ring = focus · Shelf cuts off = scroll down</string>
+    <string name="hint_library">D-PAD  Move      OK  Play book      BACK  Home      +  My Shelf      *  Yellow ring = focus</string>
+    <string name="hint_age_shelves">D-PAD  Move      OK  Pick a shelf door      BACK  Home      *  Grown-ups can add a PIN for teen / adult shelves</string>
+    <string name="hint_my_shelf">D-PAD  Move      OK  Play book      BACK  Home      +  Remove from My Shelf</string>
+
+    <!-- Age picker -->
+    <string name="who_is_learning">Who is learning today?</string>
+    <string name="who_is_learning_sub">Press OK on a book-shelf door to enter. Grown-ups can add a PIN for teen / adult shelves.</string>
+    <string name="add_profile">+  Add profile  (avatar, age, language, PIN optional)</string>
+    <string name="kids_filter_tip">Tip: Kids profiles (2-11) hide teen/adult shelves by default. Content is filtered by shelf, not just by search.</string>
+    <string name="categories_count">%1$d categories</string>
+    <string name="videos_count">%1$d videos</string>
+
+    <!-- Book detail -->
+    <string name="chapters_title">%1$s — Chapters</string>
+    <string name="chapters_sub">%1$s shelf · Continue where you left off</string>
+    <string name="play_chapter_1">PLAY CHAPTER 1</string>
+    <string name="videos_total">%1$d videos · %2$d min total · %3$s</string>
+    <string name="skills_line">Skills: %1$s</string>
+    <string name="status_done">DONE</string>
+    <string name="status_progress">IN PROGRESS %1$d%%</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="hint_details">OK  Play      Down  Next chapter      +  My Shelf      Long-press OK  =  details</string>
+    <string name="shelf_label">%1$s shelf</string>
+    <string name="ages_label">AGES %1$s</string>
+
+    <!-- Player -->
+    <string name="now_playing">NOW PLAYING</string>
+    <string name="up_next">UP NEXT ON THIS SHELF</string>
+    <string name="queue_now">Now</string>
+    <string name="queue_next">Next</string>
+    <string name="queue_shelf">Shelf</string>
+    <string name="queue_ch_meta">Ch.%1$d · %2$d min</string>
+    <string name="queue_book_meta">Book · %1$d videos</string>
+    <string name="autoplay_line">Autoplay next chapter: %1$s · Bedtime mode dims shelf colours</string>
+    <string name="autoplay_on">ON</string>
+    <string name="autoplay_off">OFF</string>
+    <string name="cc_label">CC</string>
+    <string name="speed_label">Speed</string>
+    <string name="next_chapter">Next chapter &gt;</string>
+    <string name="hint_player">OK  Pause      Left/Right  Seek      Up  Up-next queue      CC  Captions      BACK  Book</string>
+
+    <!-- Search -->
+    <string name="search_description">Search books on your shelves</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="setting_resolver">yt-dlp resolver address</string>
+    <string name="setting_resolver_hint">e.g. http://192.168.1.10:8765  (emulator: http://10.0.2.2:8765)</string>
+    <string name="setting_test">Test connection</string>
+    <string name="setting_autoplay">Autoplay next chapter</string>
+    <string name="setting_captions">Captions ON by default</string>
+    <string name="setting_bedtime">Bedtime mode (dim shelf colours)</string>
+    <string name="setting_kids_filter">Kids profiles hide teen/adult shelves</string>
+    <string name="settings_help">Run the bundled resolver on your computer: python3 tools/ytdlp-server/server.py — it resolves chapter searches with yt-dlp and the TV plays the stream.</string>
+    <string name="hint_settings">D-PAD  Move      OK  Toggle      BACK  Save &amp; exit</string>
+
+    <!-- My Shelf -->
+    <string name="my_shelf_empty">My Shelf is empty — open a book and press + to keep it here.</string>
+    <string name="saved_to_shelf">Saved to My Shelf</string>
+    <string name="removed_from_shelf">Removed from My Shelf</string>
+
+    <!-- Dialogs / toasts -->
+    <string name="add_profile_title">Add profile</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_age">Age</string>
+    <string name="profile_language">Language (e.g. EN)</string>
+    <string name="profile_pin">PIN (optional, for teen/adult shelves)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="enter_pin">Enter PIN for this shelf</string>
+    <string name="wrong_pin">Wrong PIN</string>
+    <string name="resolver_ok">Resolver OK: %1$s</string>
+    <string name="resolver_fail">Resolver unreachable at %1$s — playing demo stream</string>
+    <string name="resolver_missing">No resolver set — playing demo stream</string>
+    <string name="all_ages_note">These apply at every stage, with depth increasing with age.</string>
+    <string name="chapter_details_title">Chapter details</string>
+    <string name="chapter_details_body">Search query sent to yt-dlp:\n%1$s\n\nDuration: %2$d min</string>
+    <string name="book_finished">Book finished — press BACK to return.</string>
+    <string name="loading_stream">Resolving stream with yt-dlp…</string>
+
+    <!-- Error fragment (kept from template) -->
     <string name="error_fragment_message">An error occurred</string>
     <string name="dismiss_error">Dismiss</string>
 </resources>

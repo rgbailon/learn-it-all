@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Age picker / profiles (mockup page 3): "Who is learning today?" -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/library_wall"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/safe_margin"
+        android:paddingEnd="@dimen/safe_margin"
+        android:paddingTop="18dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/who_is_learning"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/title_large"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:paddingStart="80dp"
+            android:paddingEnd="80dp"
+            android:text="@string/who_is_learning_sub"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/body" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/door_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:clipToPadding="false"
+            android:scrollbars="none" />
+
+        <TextView
+            android:id="@+id/add_profile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="@string/add_profile"
+            android:textColor="@color/focus_ring"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="@string/kids_filter_tip"
+            android:textColor="@color/text_dim"
+            android:textSize="@dimen/caption" />
+    </LinearLayout>
+
+    <include layout="@layout/view_hint_bar" />
+</LinearLayout>

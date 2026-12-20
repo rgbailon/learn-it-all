@@ -10,7 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "com.example.learnitall"
-        minSdk = 36
+        // Android TV boxes ship 7.0+; Leanback + foreground APIs need 23+.
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

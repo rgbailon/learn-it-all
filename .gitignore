@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# yt-dlp resolver runtime cache (resolved streams + chapter library)
+tools/ytdlp-server/data/
+
+# Python
+__pycache__/
+*.pyc
