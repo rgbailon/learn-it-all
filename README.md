@@ -117,7 +117,26 @@ requires no touchscreen, and ships a 320×180 TV banner.
 ## Run the yt-dlp resolver
 
 The TV asks the resolver for a playable stream per chapter (it never
-scrapes YouTube itself). Run it on your computer, same LAN as the TV:
+scrapes YouTube itself). yt-dlp is a Python program — Android apps can't
+run Python inside the APK — so resolution happens in this small companion
+server. **You normally don't have to start it by hand:**
+
+### Automatic (recommended)
+
+- **Building or Run-ing the app starts it.** `app/build.gradle.kts`
+  registers an `ensureResolver` task wired into `assembleDebug` /
+  `installDebug` / `assembleRelease`: if port 8765 isn't already up, it
+  launches `tools/ytdlp-server/server.py` in the background (output goes
+  to `tools/ytdlp-server/data/resolver-auto.log`) and waits until the
+  port accepts connections. Never fails the build — prints guidance if
+  Python is missing.
+- **Windows, one click:** double-click **`start-resolver.bat`** at the
+  repo root — it installs yt-dlp, opens firewall port 8765, and starts
+  the server. Run it once as `start-resolver.bat --startup` to also add
+  it to Windows auto-start; after that it comes up at every sign-in and
+  the app is fully hands-off.
+
+### Manual
 
 ```bash
 python3 -m pip install -r tools/ytdlp-server/requirements.txt
@@ -127,6 +146,8 @@ python3 tools/ytdlp-server/server.py --port 8765
 Then in the app: **Settings → yt-dlp resolver address** →
 `http://<your-computer-ip>:8765` (the default `http://10.0.2.2:8765` is
 the Android emulator's host loopback — change it on a real device).
+**Settings → Test** diagnoses the connection (server not running vs
+firewall vs wrong address).
 
 Searches are **age-aware**: the app sends the shelf's age band
 (`age_min`/`age_max`), the resolver appends the matching school level
