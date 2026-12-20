@@ -125,14 +125,21 @@ python3 tools/ytdlp-server/server.py --port 8765
 ```
 
 Then in the app: **Settings → yt-dlp resolver address** →
-`http://<your-computer-ip>:8765` (Android emulator: `http://10.0.2.2:8765`).
+`http://<your-computer-ip>:8765` (the default `http://10.0.2.2:8765` is
+the Android emulator's host loopback — change it on a real device).
+
+Searches are **age-aware**: the app sends the shelf's age band
+(`age_min`/`age_max`), the resolver appends the matching school level
+(e.g. *for elementary school kids*), pulls 10 YouTube hits and plays the
+most course-like one — **courses, lessons and playlists win; songs and
+music videos are filtered out** (falling back only if nothing else exists).
 
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | connection test (Settings → Test) |
-| `GET /api/resolve?query=…` | chapter search → MP4 stream + VTT subs |
+| `GET /api/resolve?query=…&age_min=…&age_max=…` | age-aware chapter search → MP4 stream + VTT subs (course/playlist preferred, songs filtered) |
 | `GET /api/resolve?url=…` | known video URL → stream |
-| `GET /api/search?query=…` | raw search (debugging) |
+| `GET /api/search?query=…` | ranked search (debugging) |
 | `GET /api/library` | cached `chapterId → videoId` overlay |
 | `POST /api/library/build` | pre-resolve every chapter of the library |
 

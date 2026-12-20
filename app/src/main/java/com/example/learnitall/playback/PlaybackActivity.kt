@@ -170,7 +170,13 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
             } else if (resolver.isBlank() && knownUrl == null) {
                 null
             } else {
-                val result = YtDlpClient.resolve(resolver, query = query, url = knownUrl)
+                val result = YtDlpClient.resolve(
+                    resolver,
+                    query = query,
+                    url = knownUrl,
+                    ageMin = shelf.ageMin,
+                    ageMax = shelf.ageMax,
+                )
                 result?.let {
                     AppState.playbackCache.put(
                         chapterId,

@@ -13,11 +13,14 @@ Endpoints
 GET  /health
      -> { "service": "wondershelf-ytdlp", "version": "...", "yt_dlp": "..." }
 
-GET  /api/resolve?query=<search text>
+GET  /api/resolve?query=<search text>&age_min=6&age_max=11
 GET  /api/resolve?url=<video url>
      -> { "id", "title", "duration", "url", "subtitles": {lang:[{url,ext}]} }
+     Query searches are age-aware (optional age_min/age_max add a school-
+     level hint) and pick the most course/lesson/playlist-like result —
+     songs and music videos are filtered out.
 
-GET  /api/search?query=<text>&count=5
+GET  /api/search?query=<text>&count=5&age_min=&age_max=
      -> { "results": [ { "id", "title", "duration" } ] }
 
 GET  /api/library
@@ -41,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import threading
 import time
@@ -56,11 +60,34 @@ except ImportError:  # pragma: no cover - exercised only without dependency
     YT_DLP_VERSION = None
 
 SERVICE = "wondershelf-ytdlp"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # Progressive MP4 first (best for android.media.MediaPlayer), then a safe
 # fallback to the best single-file stream.
 FORMAT_SELECTOR = "b[ext=mp4]/b[height<=720]/b"
+
+# How many raw YouTube hits to pull per query before scoring them.
+SEARCH_POOL = 10
+
+# Songs / music videos must never surface: the TV plays courses, lessons
+# and playlists. ("music lesson" titles survive — only actual music-video
+# and song markers disqualify an entry.)
+MUSIC_RE = re.compile(
+    r"(official\s+(music\s+)?video|music\s+video|\blyrics?\b|full\s+album|"
+    r"\bkaraoke\b|\bremix\b|sing[-\s]along|\bsongs?\b|lullaby|"
+    r"\binstrumental\b|\bconcert\b)",
+    re.IGNORECASE,
+)
+
+# Positive signals of real learning content (course / lesson / series).
+EDU_RE = re.compile(
+    r"\b(course|lesson|tutorial|class|lecture|chapter|module|unit|series|"
+    r"how[-\s]to|guide|beginner|homeschool|grade|kindergarten|preschool|"
+    r"learn|learning|educat(?:ion|ional)|study|training|workshop|"
+    r"curriculum|practice|explained|introduction|basics|"
+    r"step[-\s]by[-\s]step)\b",
+    re.IGNORECASE,
+)
 
 # Pause between library-build searches so we stay polite to YouTube.
 BUILD_DELAY_SECONDS = 0.6
@@ -135,14 +162,102 @@ def flatten(info: dict) -> dict | None:
     }
 
 
-def resolve(query: str | None = None, url: str | None = None) -> dict | None:
-    """Resolve a chapter search query (or a known URL) to a playable stream."""
+def _coerce_age(value) -> int | None:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def level_hint(age_min: int | None, age_max: int | None) -> str:
+    """Age band -> school-level hint appended to the YouTube search."""
+    if age_min is None and age_max is None:
+        return ""
+    lo = age_min if age_min is not None else age_max
+    hi = age_max if age_max is not None else age_min
+    if hi <= 5:
+        return "for preschool kids"
+    if lo <= 11:
+        return "for elementary school kids"
+    if lo <= 14:
+        return "for middle school students"
+    if lo <= 18:
+        return "for high school students"
+    if lo <= 25:
+        return "for college students"
+    if lo >= 65:
+        return "for seniors"
+    return "for adult learners"
+
+
+def _search_text(query: str, age_min: int | None, age_max: int | None) -> str:
+    hint = level_hint(age_min, age_max)
+    return f"{query} {hint}".strip() if hint else query
+
+
+def score_entry(entry: dict) -> float | None:
+    """Rank one search hit; None = music (excluded unless nothing else exists)."""
+    text = (
+        f"{entry.get('title') or ''} "
+        f"{entry.get('channel') or entry.get('uploader') or ''}"
+    )
+    if MUSIC_RE.search(text):
+        return None
+    score = 0.0
+    if entry.get("_type") == "playlist":
+        score += 6.0  # a playlist head = a full course / series
+    if EDU_RE.search(text):
+        score += 4.0
+    duration = entry.get("duration") or 0
+    if duration >= 600:
+        score += 3.0  # full lessons and course segments
+    elif duration >= 300:
+        score += 2.0
+    elif duration >= 180:
+        score += 1.0
+    elif 0 < duration < 120:
+        score -= 2.0  # clips and song-length snippets
+    return score
+
+
+def rank_entries(entries: list) -> list[dict]:
+    """Course-like entries best first; music entries last (fallback only).
+
+    Music is never chosen while any non-music result can play; if every hit
+    looks like music we still return one so playback never dead-ends.
+    """
+    clean: list[tuple[float, dict]] = []
+    music: list[dict] = []
+    for entry in entries or []:
+        if not entry:
+            continue
+        score = score_entry(entry)
+        if score is None:
+            music.append(entry)
+        else:
+            clean.append((score, entry))
+    clean.sort(key=lambda pair: pair[0], reverse=True)
+    return [entry for _, entry in clean] + music
+
+
+def resolve(
+    query: str | None = None,
+    url: str | None = None,
+    age_min: int | None = None,
+    age_max: int | None = None,
+) -> dict | None:
+    """Resolve a chapter search query (or a known URL) to a playable stream.
+
+    Query mode pulls SEARCH_POOL hits, age-filters them with a level hint
+    and returns the most course/lesson/playlist-like (never a song).
+    """
     if url:
         spec = url
         key = f"url:{url}"
     elif query:
-        spec = f"ytsearch1:{query}"
-        key = f"query:{query.strip().lower()}"
+        search_text = _search_text(query, age_min, age_max)
+        spec = f"ytsearch{SEARCH_POOL}:{search_text}"
+        key = f"query:{search_text.strip().lower()}"
     else:
         return None
 
@@ -151,7 +266,18 @@ def resolve(query: str | None = None, url: str | None = None) -> dict | None:
     if cached:
         return cached
 
-    result = flatten(extract_info(spec))
+    info = extract_info(spec)
+    if url:
+        result = flatten(info)
+    else:
+        entries = (info or {}).get("entries") or []
+        result = None
+        # Best course-like candidate first; keep trying lower-ranked ones
+        # until one yields a playable stream (music is ranked last).
+        for candidate in rank_entries(entries):
+            result = flatten(candidate)
+            if result is not None:
+                break
     if result:
         with _CACHE_LOCK:
             _CACHE["streams"][key] = result
@@ -159,15 +285,22 @@ def resolve(query: str | None = None, url: str | None = None) -> dict | None:
     return result
 
 
-def search(query: str, count: int = 5) -> list[dict]:
-    info = extract_info(f"ytsearch{count}:{query}")
+def search(
+    query: str,
+    count: int = 5,
+    age_min: int | None = None,
+    age_max: int | None = None,
+) -> list[dict]:
+    search_text = _search_text(query, age_min, age_max)
+    info = extract_info(f"ytsearch{max(count * 3, SEARCH_POOL)}:{search_text}")
     if not info:
         return []
-    entries = info.get("entries") or [info]
+    entries = [e for e in (info.get("entries") or [info]) if e]
+    ordered = rank_entries(entries)
+    non_music = [e for e in ordered if score_entry(e) is not None]
+    pool = non_music or ordered
     results = []
-    for entry in entries:
-        if not entry:
-            continue
+    for entry in pool[:count]:
         results.append(
             {
                 "id": entry.get("id"),
@@ -195,7 +328,11 @@ def build_library(chapters: list[dict], force: bool = False) -> dict:
             resolved += 1
             continue
         try:
-            result = resolve(query=query)
+            result = resolve(
+                query=query,
+                age_min=_coerce_age(chapter.get("age_min")),
+                age_max=_coerce_age(chapter.get("age_max")),
+            )
         except Exception as exc:  # noqa: BLE001 - report and continue
             print(f"[library] FAIL {chapter_id}: {exc}", file=sys.stderr)
             result = None
@@ -281,13 +418,20 @@ class Handler(BaseHTTPRequestHandler):
             if route == "/api/resolve":
                 url = (params.get("url") or [""])[0]
                 query = (params.get("query") or [""])[0]
+                age_min = _coerce_age((params.get("age_min") or [""])[0])
+                age_max = _coerce_age((params.get("age_max") or [""])[0])
                 if not url and not query:
                     self._send_json(
                         {"error": "pass ?query=... or ?url=..."}, 400
                     )
                     return
                 try:
-                    result = resolve(query=query or None, url=url or None)
+                    result = resolve(
+                        query=query or None,
+                        url=url or None,
+                        age_min=age_min,
+                        age_max=age_max,
+                    )
                 except Exception as exc:  # noqa: BLE001
                     self._send_json({"error": str(exc)}, 502)
                     return
@@ -303,8 +447,10 @@ class Handler(BaseHTTPRequestHandler):
                     self._send_json({"error": "pass ?query=..."}, 400)
                     return
                 count = min(int((params.get("count") or ["5"])[0]), 20)
+                age_min = _coerce_age((params.get("age_min") or [""])[0])
+                age_max = _coerce_age((params.get("age_max") or [""])[0])
                 try:
-                    results = search(query, count)
+                    results = search(query, count, age_min, age_max)
                 except Exception as exc:  # noqa: BLE001
                     self._send_json({"error": str(exc)}, 502)
                     return
