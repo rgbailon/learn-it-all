@@ -40,7 +40,7 @@ class PlaybackCache(context: Context) {
     @Synchronized
     fun get(chapterId: String): Entry? {
         val entry = entries[chapterId] ?: return null
-        if (System.currentTimeMillis() - entry.savedAt > MAX_AGE_MS) {
+        if (System.currentTimeMillis() - entry.savedAt > MAX_AGE_MS || urlExpired(entry.url)) {
             entries.remove(chapterId)
             return null
         }
@@ -51,6 +51,18 @@ class PlaybackCache(context: Context) {
     fun put(chapterId: String, entry: Entry) {
         entries[chapterId] = entry
         save()
+    }
+
+    @Synchronized
+    fun remove(chapterId: String) {
+        if (entries.remove(chapterId) != null) save()
+    }
+
+    /** YouTube stream URLs carry an `expire=<epoch seconds>` timestamp. */
+    private fun urlExpired(url: String): Boolean {
+        val match = EXPIRE_RE.find(url) ?: return false
+        val expiresAt = match.groupValues[1].toLongOrNull() ?: return false
+        return expiresAt <= System.currentTimeMillis() / 1000 + EXPIRY_MARGIN_SECONDS
     }
 
     @Synchronized
@@ -73,5 +85,7 @@ class PlaybackCache(context: Context) {
     companion object {
         /** Six hours: long enough for a binge, short enough to stay fresh. */
         private const val MAX_AGE_MS = 6L * 60L * 60L * 1000L
+        private const val EXPIRY_MARGIN_SECONDS = 300L
+        private val EXPIRE_RE = Regex("(?:[?&/])expire(?:=|/)(\\d+)")
     }
 }

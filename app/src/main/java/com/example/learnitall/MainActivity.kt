@@ -4,9 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import android.widget.Toast
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.OnBackPressedCallback
 import com.example.learnitall.app.AppState
 import com.example.learnitall.ui.AgePickerFragment
+import com.example.learnitall.ui.ImmersiveActivity
 import com.example.learnitall.ui.SearchActivity
 import com.example.learnitall.ui.SettingsActivity
 import com.example.learnitall.ui.TopBarController
@@ -18,7 +19,7 @@ import java.util.concurrent.Executors
  * My Shelf / Search + clock + profile) over the active screen. BACK returns
  * to Home, MENU opens Settings (mockup page 6 D-PAD FLOW).
  */
-class MainActivity : FragmentActivity() {
+class MainActivity : ImmersiveActivity() {
 
     private lateinit var topBar: TopBarController
     private var tab: TopBarController.Tab = TopBarController.Tab.HOME
@@ -29,6 +30,18 @@ class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         AppState.init(this)
         setContentView(R.layout.activity_main)
+        applyContentInsets()
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (tab != TopBarController.Tab.HOME) {
+                    selectTab(TopBarController.Tab.HOME)
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
 
         topBar = TopBarController(
             findViewById(R.id.top_bar),
@@ -42,16 +55,6 @@ class MainActivity : FragmentActivity() {
 
         // Warm the yt-dlp resolver library overlay (chapterId -> videoId)
         probeResolver()
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        if (tab != TopBarController.Tab.HOME) {
-            selectTab(TopBarController.Tab.HOME)
-        } else {
-            @Suppress("DEPRECATION")
-            super.onBackPressed()
-        }
     }
 
     override fun onDestroy() {

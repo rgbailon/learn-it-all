@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentActivity
 import androidx.leanback.app.SearchSupportFragment
 import androidx.leanback.widget.ArrayObjectAdapter
 import androidx.leanback.widget.ObjectAdapter
@@ -22,7 +21,7 @@ import com.example.learnitall.data.SearchResult
  * Search (mockup page 6): leanback on-screen keyboard, recent & voice-less
  * D-pad input. Kids profiles search only their own shelf content.
  */
-class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultProvider {
+class SearchActivity : ImmersiveActivity(), SearchSupportFragment.SearchResultProvider {
 
     private val resultsAdapter = ArrayObjectAdapter(ResultPresenter())
     private lateinit var topBar: TopBarController
@@ -31,6 +30,7 @@ class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultPro
         super.onCreate(savedInstanceState)
         AppState.init(this)
         setContentView(R.layout.activity_search)
+        applyContentInsets()
 
         topBar = TopBarController(
             findViewById(R.id.top_bar),

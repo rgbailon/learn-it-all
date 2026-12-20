@@ -57,8 +57,16 @@ class TopBarController(
         }
         setActive(active)
 
-        root.findViewById<View>(R.id.search_pill).setOnClickListener { onTab(Tab.SEARCH) }
-        FocusFx.bind(root.findViewById(R.id.search_pill), radiusDp = 18f, lift = false)
+        // Phone landscape is narrower than a TV: the Search tab already
+        // covers search, so drop the duplicate search pill to fit the bar.
+        val compact = root.resources.configuration.screenWidthDp < 900
+        val searchPill = root.findViewById<View>(R.id.search_pill)
+        if (compact) {
+            searchPill.visibility = View.GONE
+        } else {
+            searchPill.setOnClickListener { onTab(Tab.SEARCH) }
+            FocusFx.bind(searchPill, radiusDp = 18f, lift = false)
+        }
         root.findViewById<View>(R.id.profile_avatar).setOnClickListener { onTab(Tab.AGE_SHELVES) }
         FocusFx.bind(root.findViewById(R.id.profile_avatar), radiusDp = 19f, lift = false)
 

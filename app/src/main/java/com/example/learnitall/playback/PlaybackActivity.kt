@@ -15,7 +15,7 @@ import android.view.SurfaceView
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.learnitall.R
@@ -27,6 +27,8 @@ import com.example.learnitall.data.ContentRepository
 import com.example.learnitall.net.YtDlpClient
 import com.example.learnitall.ui.DetailsActivity
 import com.example.learnitall.ui.FocusFx
+import com.example.learnitall.ui.ImmersiveActivity
+import com.example.learnitall.ui.SystemBars
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -37,7 +39,7 @@ import java.util.concurrent.Executors
  * captions, speed and next-chapter are remote-first. Next chapter
  * auto-plays like turning a page.
  */
-class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
+class PlaybackActivity : ImmersiveActivity(), SurfaceHolder.Callback {
 
     private lateinit var shelf: AgeShelf
     private lateinit var book: BookPlaylist
@@ -52,6 +54,7 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     private var captionsOn = false
     private var cues: List<VttParser.Cue> = emptyList()
     private var pausedByUser = false
+    private var resolvedFromCache = false
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
@@ -103,6 +106,16 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
         setContentView(R.layout.activity_playback)
         bindViews()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (controlsVisible) {
+                    hideControls()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
         captionsOn = AppState.settings.captions
         resumePercent = AppState.progress.position(AppState.profiles.active().id, chapter.id)
 
@@ -152,6 +165,14 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
         FocusFx.bind(nextButton, radiusDp = 8f, lift = false)
         updateCcLabel()
         updateSpeedLabel()
+
+        // Video stays edge-to-edge; overlays clear the system bars when they
+        // are swiped into view.
+        SystemBars.pad(queuePanel)
+        SystemBars.pad(nowPlaying)
+        SystemBars.pad(controls)
+        SystemBars.margin(statusText)
+        SystemBars.margin(captionsText)
     }
 
     // -- yt-dlp resolution ------------------------------------------------
@@ -166,7 +187,11 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
         executor.execute {
             val cached = AppState.playbackCache.get(chapterId)
             if (cached != null) {
-                mainHandler.post { startPlayback(cached.url, cached.subtitleUrl) }
+                mainHandler.post {
+                    if (chapter.id == chapterId) {
+                        startPlayback(cached.url, cached.subtitleUrl, fromCache = true)
+                    }
+                }
                 return@execute
             }
 
@@ -192,7 +217,11 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
                         savedAt = System.currentTimeMillis(),
                     )
                 )
-                mainHandler.post { startPlayback(result.url, result.subtitleUrl) }
+                mainHandler.post {
+                    if (chapter.id == chapterId) {
+                        startPlayback(result.url, result.subtitleUrl, fromCache = false)
+                    }
+                }
                 return@execute
             }
 
@@ -205,17 +234,21 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
                     getString(R.string.resolve_failed)
                 else -> getString(R.string.resolver_fail, base)
             }
-            mainHandler.post { showStatus(message, long = true) }
+            mainHandler.post {
+                if (chapter.id == chapterId) showStatus(message, long = true)
+            }
         }
     }
 
     // -- MediaPlayer ------------------------------------------------------
 
-    private fun startPlayback(url: String, subtitleUrl: String?) {
+    private fun startPlayback(url: String, subtitleUrl: String?, fromCache: Boolean) {
         releasePlayer()
         prepared = false
         playWhenReady = true
         pausedByUser = false
+        resolvedFromCache = fromCache
+        val playingChapterId = chapter.id
 
         mediaPlayer = MediaPlayer().apply {
             setAudioAttributes(
@@ -238,7 +271,13 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
             }
             setOnCompletionListener { onChapterEnded() }
             setOnErrorListener { _, what, extra ->
-                showStatus("Playback error ($what/$extra)", long = true)
+                if (resolvedFromCache) {
+                    // Cached URL may be stale/blocked: drop it and resolve fresh once.
+                    AppState.playbackCache.remove(playingChapterId)
+                    resolveAndPlay()
+                } else {
+                    showStatus("Playback error ($what/$extra)", long = true)
+                }
                 true
             }
             prepareAsync()
@@ -361,6 +400,7 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     }
 
     private fun switchChapter(index: Int) {
+        releasePlayer()
         chapterIndex = index.coerceIn(0, book.chapters.size - 1)
         resumePercent = AppState.progress.position(AppState.profiles.active().id, chapter.id)
         cues = emptyList()
@@ -556,17 +596,11 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
     @SuppressLint("SetTextI18n")
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        // BACK is handled by the OnBackPressedDispatcher callback; don't let it
+        // reveal the controls on the way out.
+        if (keyCode == KeyEvent.KEYCODE_BACK) return super.onKeyDown(keyCode, event)
         val wasHidden = !controlsVisible
         when (keyCode) {
-            KeyEvent.KEYCODE_BACK -> {
-                return if (controlsVisible) {
-                    hideControls()
-                    true
-                } else {
-                    super.onKeyDown(keyCode, event)
-                }
-            }
-
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT -> {
                 if (wasHidden) {
                     val seconds = if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) -10f else 10f

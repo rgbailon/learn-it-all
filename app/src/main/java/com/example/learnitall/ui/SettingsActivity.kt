@@ -5,7 +5,6 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.FragmentActivity
 import com.example.learnitall.R
 import com.example.learnitall.app.AppState
 import com.example.learnitall.net.YtDlpClient
@@ -15,7 +14,7 @@ import java.util.concurrent.Executors
  * Settings (MENU key): yt-dlp resolver address + player preferences.
  * BACK saves and returns (mockup page 6: MENU -> search & settings).
  */
-class SettingsActivity : FragmentActivity() {
+class SettingsActivity : ImmersiveActivity() {
 
     private lateinit var resolverInput: EditText
     private val executor = Executors.newSingleThreadExecutor()
@@ -24,6 +23,7 @@ class SettingsActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         AppState.init(this)
         setContentView(R.layout.activity_settings)
+        applyContentInsets()
 
         TopBarController(
             findViewById(R.id.top_bar),

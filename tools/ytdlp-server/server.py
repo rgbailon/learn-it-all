@@ -65,15 +65,27 @@ except ImportError:  # pragma: no cover - exercised only without dependency
     YT_DLP_VERSION = None
 
 SERVICE = "wondershelf-ytdlp"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 DISCOVERY_MAGIC = b"WONDERSHELF_DISCOVER"
 
-# Progressive MP4 first (best for android.media.MediaPlayer), then a safe
-# fallback to the best single-file stream.
-FORMAT_SELECTOR = "b[ext=mp4]/b[height<=720]/b"
+# Progressive HTTPS MP4 first (best for android.media.MediaPlayer), then a
+# safe fallback to lower-bandwidth or HLS streams.
+FORMAT_SELECTOR = (
+    "b[protocol=https][ext=mp4]/"
+    "b[protocol=http][ext=mp4]/"
+    "b[protocol^=http][height<=720]/"
+    "b[height<=720]/"
+    "b"
+)
 
 # How many raw YouTube hits to pull per query before scoring them.
 SEARCH_POOL = 10
+
+# How many ranked candidates to try extracting before giving up.
+MAX_RESOLVE_CANDIDATES = 4
+
+# Cached stream URLs expire (YouTube links carry an `expire` timestamp).
+STREAM_EXPIRY_MARGIN_SECONDS = 300
 
 # Songs / music videos must never surface: the TV plays courses, lessons
 # and playlists. ("music lesson" titles survive — only actual music-video
@@ -107,27 +119,36 @@ _CACHE_DIR: Path | None = None
 # yt-dlp core
 # ---------------------------------------------------------------------------
 
-def ydl_options() -> dict:
-    return {
+def ydl_options(flat: bool = False) -> dict:
+    opts = {
         "quiet": True,
         "no_warnings": True,
         "noplaylist": True,
-        "format": FORMAT_SELECTOR,
         "skip_download": True,
         "socket_timeout": 20,
         # YouTube needs a JavaScript runtime to expose playable MP4 formats.
         # yt-dlp tries each configured runtime and uses the first available.
         "js_runtimes": {"deno": {}, "node": {}, "bun": {}},
     }
+    if flat:
+        # Search only: fetch titles/metadata quickly without resolving each
+        # of the 10 search hits (which used to take 45-70s per chapter).
+        opts["extract_flat"] = True
+        opts["format"] = None
+    else:
+        opts["format"] = FORMAT_SELECTOR
+        # A playlist URL resolves to its first playable video.
+        opts["playlistend"] = 1
+    return opts
 
 
-def extract_info(spec: str) -> dict:
-    """Single seam for tests to stub: spec is a URL or `ytsearch1:query`."""
+def extract_info(spec: str, flat: bool = False) -> dict:
+    """Single seam for tests to stub: spec is a URL or `ytsearchN:query`."""
     if yt_dlp is None:
         raise RuntimeError(
             "yt-dlp is not installed. Run: python3 -m pip install yt-dlp"
         )
-    with yt_dlp.YoutubeDL(ydl_options()) as ydl:
+    with yt_dlp.YoutubeDL(ydl_options(flat=flat)) as ydl:
         return ydl.extract_info(spec, download=False)
 
 
@@ -204,6 +225,39 @@ def _search_text(query: str, age_min: int | None, age_max: int | None) -> str:
     return f"{query} {hint}".strip() if hint else query
 
 
+def _simplify_query(query: str) -> str:
+    """Drop punctuation (parentheses, commas, periods) that can make
+    YouTube's search return zero hits."""
+    simplified = re.sub(r"[^\w\s&+/-]", " ", query)
+    return " ".join(simplified.split())
+
+
+def _search_variants(
+    query: str, age_min: int | None, age_max: int | None
+) -> list[str]:
+    """Search texts to try in order: exact + age hint, simplified + hint,
+    then the same without the age hint. YouTube occasionally returns zero
+    hits for long punctuated queries with a school-level hint."""
+    base = " ".join(query.split())
+    simplified = _simplify_query(base)
+    hint = level_hint(age_min, age_max)
+    variants: list[str] = []
+
+    def add(text: str) -> None:
+        text = " ".join(text.split())
+        if text and text not in variants:
+            variants.append(text)
+
+    if hint:
+        add(f"{base} {hint}")
+        if simplified != base:
+            add(f"{simplified} {hint}")
+    add(base)
+    if simplified != base:
+        add(simplified)
+    return variants
+
+
 def score_entry(entry: dict) -> float | None:
     """Rank one search hit; None = music (excluded unless nothing else exists)."""
     text = (
@@ -249,42 +303,102 @@ def rank_entries(entries: list) -> list[dict]:
     return [entry for _, entry in clean] + music
 
 
+def _stream_expired(result: dict) -> bool:
+    """True when a cached googlevideo URL is (nearly) expired."""
+    url = result.get("url") or ""
+    match = re.search(r"(?:[?&/])expire(?:=|/)(\d+)", url)
+    if not match:
+        return False
+    try:
+        expires_at = int(match.group(1))
+    except ValueError:
+        return False
+    return expires_at <= time.time() + STREAM_EXPIRY_MARGIN_SECONDS
+
+
+def _entry_spec(entry: dict) -> str | None:
+    """Watch/playlist URL to fully extract for a ranked search hit."""
+    if not entry:
+        return None
+    if entry.get("_type") == "playlist":
+        nested = entry.get("entries") or []
+        if nested:
+            return _entry_spec(nested[0])
+    for key in ("webpage_url", "url"):
+        value = entry.get(key)
+        if value and "://" in value:
+            return value
+    video_id = entry.get("id")
+    if video_id:
+        return f"https://www.youtube.com/watch?v={video_id}"
+    return None
+
+
 def resolve(
     query: str | None = None,
     url: str | None = None,
     age_min: int | None = None,
     age_max: int | None = None,
+    refresh: bool = False,
 ) -> dict | None:
     """Resolve a chapter search query (or a known URL) to a playable stream.
 
-    Query mode pulls SEARCH_POOL hits, age-filters them with a level hint
-    and returns the most course/lesson/playlist-like (never a song).
+    Query mode first runs a fast flat ytsearch to rank candidates, then fully
+    extracts only the best candidate (falling back to the next best on error).
     """
+    search_text = ""
     if url:
-        spec = url
         key = f"url:{url}"
     elif query:
         search_text = _search_text(query, age_min, age_max)
-        spec = f"ytsearch{SEARCH_POOL}:{search_text}"
         key = f"query:{search_text.strip().lower()}"
     else:
         return None
 
-    with _CACHE_LOCK:
-        cached = _CACHE["streams"].get(key)
-    if cached:
-        return cached
+    if not refresh:
+        with _CACHE_LOCK:
+            cached = _CACHE["streams"].get(key)
+        if cached and not _stream_expired(cached):
+            return cached
 
-    info = extract_info(spec)
+    result = None
     if url:
+        info = extract_info(url)
         result = flatten(info)
     else:
-        entries = (info or {}).get("entries") or []
-        result = None
+        candidates: list[str] = []
+        seen_specs: set[str] = set()
+        last_error: Exception | None = None
+        search_ok = False
+        for variant in _search_variants(query, age_min, age_max):
+            try:
+                info = extract_info(
+                    f"ytsearch{SEARCH_POOL}:{variant}", flat=True
+                )
+            except Exception as exc:  # noqa: BLE001 - try a simpler query
+                last_error = exc
+                continue
+            search_ok = True
+            for candidate in rank_entries((info or {}).get("entries") or []):
+                candidate_spec = _entry_spec(candidate)
+                if not candidate_spec or candidate_spec in seen_specs:
+                    continue
+                seen_specs.add(candidate_spec)
+                candidates.append(candidate_spec)
+                if len(candidates) >= MAX_RESOLVE_CANDIDATES:
+                    break
+            if candidates:
+                break
+        if not candidates and not search_ok and last_error is not None:
+            raise last_error
         # Best course-like candidate first; keep trying lower-ranked ones
         # until one yields a playable stream (music is ranked last).
-        for candidate in rank_entries(entries):
-            result = flatten(candidate)
+        for candidate_spec in candidates:
+            try:
+                full = extract_info(candidate_spec)
+            except Exception:  # noqa: BLE001 - try the next ranked hit
+                continue
+            result = flatten(full)
             if result is not None:
                 break
     if result:
@@ -301,7 +415,9 @@ def search(
     age_max: int | None = None,
 ) -> list[dict]:
     search_text = _search_text(query, age_min, age_max)
-    info = extract_info(f"ytsearch{max(count * 3, SEARCH_POOL)}:{search_text}")
+    info = extract_info(
+        f"ytsearch{max(count * 3, SEARCH_POOL)}:{search_text}", flat=True
+    )
     if not info:
         return []
     entries = [e for e in (info.get("entries") or [info]) if e]
@@ -403,7 +519,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            # Client gave up / disconnected — nothing else to do.
+            pass
 
     def do_OPTIONS(self) -> None:  # CORS preflight
         self._send_json({"ok": True})
@@ -431,6 +551,11 @@ class Handler(BaseHTTPRequestHandler):
                     url = ""
                 age_min = _coerce_age((params.get("age_min") or [""])[0])
                 age_max = _coerce_age((params.get("age_max") or [""])[0])
+                refresh = (params.get("refresh") or [""])[0].lower() in (
+                    "1",
+                    "true",
+                    "yes",
+                )
                 if not url and not query:
                     self._send_json(
                         {"error": "pass ?query=... or ?url=..."}, 400
@@ -442,6 +567,7 @@ class Handler(BaseHTTPRequestHandler):
                         url=url or None,
                         age_min=age_min,
                         age_max=age_max,
+                        refresh=refresh,
                     )
                 except Exception as exc:  # noqa: BLE001
                     self._send_json({"error": str(exc)}, 502)

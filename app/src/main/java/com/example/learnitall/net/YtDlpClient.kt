@@ -35,7 +35,13 @@ object YtDlpClient {
     )
 
     private const val CONNECT_TIMEOUT = 8_000
-    private const val READ_TIMEOUT = 25_000
+    // Uncached resolve = flat search + full extract of the best candidate,
+    // which can take 10-90s+ (with fallback candidates) on a busy network.
+    private const val READ_TIMEOUT = 120_000
+    // Health / library probes must fail fast so discovery can try the next
+    // candidate address without stalling for minutes.
+    private const val PROBE_TIMEOUT = 8_000
+    private const val LIBRARY_TIMEOUT = 15_000
     private const val DEFAULT_PORT = 8765
     private const val DISCOVERY_MAGIC = "WONDERSHELF_DISCOVER"
     private const val DISCOVERY_TIMEOUT_MS = 1_500
@@ -51,7 +57,7 @@ object YtDlpClient {
 
     /** Returns a human-readable status line when the resolver is reachable. */
     fun ping(base: String): String? {
-        val json = get(base, "/health") ?: return null
+        val json = get(base, "/health", PROBE_TIMEOUT) ?: return null
         val service = json.optString("service", "resolver")
         val version = json.optString("yt_dlp", "")
         return if (version.isEmpty()) service else "$service (yt-dlp $version)"
@@ -66,7 +72,7 @@ object YtDlpClient {
         return try {
             val conn = URL(base.trimEnd('/') + "/health").openConnection() as HttpURLConnection
             conn.connectTimeout = CONNECT_TIMEOUT
-            conn.readTimeout = READ_TIMEOUT
+            conn.readTimeout = PROBE_TIMEOUT
             conn.requestMethod = "GET"
             try {
                 if (conn.responseCode != 200) {
@@ -237,7 +243,7 @@ object YtDlpClient {
     /** Pre-resolved library overlay: chapterId -> videoId. */
     fun library(base: String): Map<String, String>? {
         if (base.isBlank()) return null
-        val json = get(base, "/api/library") ?: return null
+        val json = get(base, "/api/library", LIBRARY_TIMEOUT) ?: return null
         val map = HashMap<String, String>()
         val chapters = json.optJSONObject("chapters") ?: return map
         for (key in chapters.keys()) {
@@ -267,12 +273,16 @@ object YtDlpClient {
         return null
     }
 
-    private fun get(base: String, path: String): JSONObject? {
+    private fun get(
+        base: String,
+        path: String,
+        readTimeoutMs: Int = READ_TIMEOUT,
+    ): JSONObject? {
         val target = base.trimEnd('/') + path
         return try {
             val conn = URL(target).openConnection() as HttpURLConnection
             conn.connectTimeout = CONNECT_TIMEOUT
-            conn.readTimeout = READ_TIMEOUT
+            conn.readTimeout = readTimeoutMs
             conn.requestMethod = "GET"
             try {
                 if (conn.responseCode != 200) return null
