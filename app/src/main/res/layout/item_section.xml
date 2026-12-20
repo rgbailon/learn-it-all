@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One shelf rail: age header + horizontal book cards + wood shelf plank -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/section_gap">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/safe_margin"
+        android:paddingEnd="@dimen/safe_margin">
+
+        <View
+            android:id="@+id/section_dot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/circle" />
+
+        <TextView
+            android:id="@+id/section_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/section_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/section_see_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:paddingStart="8dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="6dp"
+            android:text="@string/see_all"
+            android:textColor="@color/focus_ring"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/section_books"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/section_rail_height"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:paddingBottom="2dp"
+        android:paddingStart="@dimen/safe_margin"
+        android:paddingEnd="@dimen/safe_margin"
+        android:scrollbars="none" />
+
+    <View
+        android:id="@+id/section_plank"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/shelf_plank_height"
+        android:layout_marginStart="@dimen/safe_margin"
+        android:layout_marginEnd="@dimen/safe_margin"
+        android:background="@drawable/wood_plank" />
+</LinearLayout>

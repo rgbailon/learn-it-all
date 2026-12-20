@@ -1,0 +1,2 @@
+# WonderShelf yt-dlp resolver dependencies
+yt-dlp>=2024.1.1

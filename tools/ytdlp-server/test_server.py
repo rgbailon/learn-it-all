@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""
+Tests for the WonderShelf yt-dlp resolver server.
+
+The yt-dlp extractor is stubbed (no network), so these run offline and
+verify the HTTP contract the Android TV app depends on:
+
+    python3 -m unittest discover -s tools/ytdlp-server -v
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import threading
+import unittest
+import unittest.mock
+from http.client import HTTPConnection
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import server  # noqa: E402
+
+
+FIXTURE = {
+    "id": "abc123",
+    "title": "Phonics lesson for kids",
+    "duration": 312,
+    "url": "https://cdn.example/video.mp4?expire=1",
+    "subtitles": {
+        "en": [
+            {"ext": "json", "url": "https://sub.example/en.json"},
+            {"ext": "vtt", "url": "https://sub.example/en.vtt"},
+        ]
+    },
+    "webpage_url": "https://www.youtube.com/watch?v=abc123",
+}
+
+
+class FakeYDL:
+    """Stand-in for yt_dlp.YoutubeDL recording the specs it is asked for."""
+
+    specs: list[str] = []
+
+    def __init__(self, opts=None):
+        self.opts = opts
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def extract_info(self, spec, download=False):
+        FakeYDL.specs.append(spec)
+        if spec.startswith("ytsearch"):
+            return {"_type": "playlist", "entries": [dict(FIXTURE)]}
+        return dict(FIXTURE)
+
+
+class ExtractSeam:
+    """Replacement for server.extract_info (the single stub seam)."""
+
+    def __init__(self):
+        self.calls: list[str] = []
+
+    def __call__(self, spec: str) -> dict:
+        self.calls.append(spec)
+        if spec.startswith("ytsearch"):
+            return {"_type": "playlist", "entries": [dict(FIXTURE)]}
+        return dict(FIXTURE)
+
+
+class FlattenTests(unittest.TestCase):
+    def test_flatten_plain_entry(self):
+        out = server.flatten(dict(FIXTURE))
+        self.assertEqual(out["id"], "abc123")
+        self.assertEqual(out["url"], FIXTURE["url"])
+        self.assertEqual(out["subtitles"]["en"][1]["ext"], "vtt")
+
+    def test_flatten_unwraps_search_playlist(self):
+        out = server.flatten({"_type": "playlist", "entries": [dict(FIXTURE)]})
+        self.assertEqual(out["id"], "abc123")
+
+    def test_flatten_empty_playlist(self):
+        self.assertIsNone(server.flatten({"_type": "playlist", "entries": []}))
+
+    def test_flatten_rejects_webpage_url(self):
+        info = dict(FIXTURE)
+        info["url"] = "https://www.youtube.com/watch?v=abc123"
+        info.pop("requested_formats", None)
+        self.assertIsNone(server.flatten(info))
+
+    def test_flatten_falls_back_to_requested_formats(self):
+        info = dict(FIXTURE)
+        info["url"] = "https://www.youtube.com/watch?v=abc123"
+        info["requested_formats"] = [{"url": "https://cdn.example/fmt.mp4"}]
+        out = server.flatten(info)
+        self.assertEqual(out["url"], "https://cdn.example/fmt.mp4")
+
+
+class ResolveTests(unittest.TestCase):
+    def setUp(self):
+        self.original = server.extract_info
+        self.seam = ExtractSeam()
+        server.extract_info = self.seam
+        server._CACHE["streams"].clear()
+        server._CACHE["library"].clear()
+
+    def tearDown(self):
+        server.extract_info = self.original
+
+    def test_resolve_by_query_uses_ytsearch(self):
+        out = server.resolve(query="Algebra basics lesson")
+        self.assertEqual(out["id"], "abc123")
+        self.assertIn("ytsearch1:Algebra basics lesson", self.seam.calls)
+
+    def test_resolve_by_url(self):
+        out = server.resolve(url="https://youtu.be/abc123")
+        self.assertEqual(out["id"], "abc123")
+        self.assertEqual(self.seam.calls, ["https://youtu.be/abc123"])
+
+    def test_resolve_caches(self):
+        server.resolve(query="same query")
+        server.resolve(query="same query")
+        self.assertEqual(len(self.seam.calls), 1)
+
+    def test_resolve_requires_input(self):
+        self.assertIsNone(server.resolve())
+
+    def test_build_library_resolves_and_skips_known(self):
+        chapters = [
+            {"id": "c1", "query": "lesson one"},
+            {"id": "c2", "query": "lesson two"},
+        ]
+        with unittest.mock.patch("server.BUILD_DELAY_SECONDS", 0):
+            outcome = server.build_library(chapters)
+        self.assertEqual(outcome, {"resolved": 2, "failed": 0})
+        library = server._CACHE["library"]
+        self.assertEqual(library["c1"], "abc123")
+        self.assertEqual(library["c2"], "abc123")
+        # second run: both known -> no extra extraction calls
+        before = len(self.seam.calls)
+        with unittest.mock.patch("server.BUILD_DELAY_SECONDS", 0):
+            server.build_library(chapters)
+        self.assertEqual(len(self.seam.calls), before)
+
+    def test_build_library_counts_failures(self):
+        with unittest.mock.patch("server.BUILD_DELAY_SECONDS", 0):
+            outcome = server.build_library([{"id": "", "query": ""}])
+        self.assertEqual(outcome["failed"], 1)
+
+
+class HttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.original_extract = server.extract_info
+        server.extract_info = ExtractSeam()
+        server._CACHE["streams"].clear()
+        server._CACHE["library"].clear()
+        cls.httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        cls.port = cls.httpd.server_address[1]
+        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+        server.extract_info = cls.original_extract
+
+    def request(self, method, path, body=None):
+        conn = HTTPConnection("127.0.0.1", self.port, timeout=10)
+        headers = {"Content-Type": "application/json"} if body else {}
+        conn.request(method, path, body=json.dumps(body) if body else None, headers=headers)
+        response = conn.getresponse()
+        payload = json.loads(response.read().decode("utf-8"))
+        cors = response.getheader("Access-Control-Allow-Origin")
+        conn.close()
+        return response.status, payload, cors
+
+    def test_health(self):
+        status, payload, cors = self.request("GET", "/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["service"], "wondershelf-ytdlp")
+        self.assertEqual(cors, "*")
+
+    def test_resolve_query(self):
+        status, payload, _ = self.request("GET", "/api/resolve?query=letters%20song")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["id"], "abc123")
+        self.assertTrue(payload["url"].startswith("https://"))
+
+    def test_resolve_url(self):
+        status, payload, _ = self.request("GET", "/api/resolve?url=https%3A%2F%2Fyoutu.be%2Fx")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["id"], "abc123")
+
+    def test_resolve_requires_param(self):
+        status, payload, _ = self.request("GET", "/api/resolve")
+        self.assertEqual(status, 400)
+        self.assertIn("error", payload)
+
+    def test_search(self):
+        status, payload, _ = self.request("GET", "/api/search?query=counting&count=3")
+        self.assertEqual(status, 200)
+        self.assertEqual(len(payload["results"]), 1)
+        self.assertEqual(payload["results"][0]["id"], "abc123")
+
+    def test_library_roundtrip(self):
+        status, _, _ = self.request(
+            "POST",
+            "/api/library/build",
+            {"chapters": [{"id": "http-c1", "query": "some lesson"}]},
+        )
+        self.assertEqual(status, 200)
+        status, payload, _ = self.request("GET", "/api/library")
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["chapters"]["http-c1"], "abc123")
+
+    def test_library_build_validation(self):
+        status, payload, _ = self.request("POST", "/api/library/build", {"chapters": []})
+        self.assertEqual(status, 400)
+        self.assertIn("error", payload)
+
+    def test_unknown_route(self):
+        status, payload, _ = self.request("GET", "/nope")
+        self.assertEqual(status, 404)
+        self.assertIn("error", payload)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
