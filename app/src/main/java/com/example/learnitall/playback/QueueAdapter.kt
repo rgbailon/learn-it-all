@@ -8,7 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.learnitall.R
 import com.example.learnitall.ui.FocusFx
 
-/** One entry of the "Up next on this shelf" queue (mockup page 5). */
+/**
+ * One entry of the course queue in the player's side panel:
+ * videos of the current course (NOW / NEXT), the next lesson, or the next
+ * book on the shelf.
+ */
 data class QueueItem(
     val kind: Kind,
     val pill: String,
@@ -17,8 +21,10 @@ data class QueueItem(
     val color: Int,
     val chapterIndex: Int?,
     val bookId: String?,
+    /** Index inside the current course (NOW / NEXT video entries). */
+    val videoIndex: Int? = null,
 ) {
-    enum class Kind { NOW, NEXT, SHELF }
+    enum class Kind { NOW, NEXT, LESSON, SHELF }
 }
 
 class QueueAdapter : RecyclerView.Adapter<QueueAdapter.Holder>() {

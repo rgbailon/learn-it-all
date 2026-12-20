@@ -28,6 +28,21 @@ object YtDlpClient {
         val durationSec: Long?,
     )
 
+    /** One video inside a course (playlist). Stream resolves lazily. */
+    data class CourseVideo(
+        val id: String?,
+        val title: String?,
+        val durationSec: Long?,
+        val webpageUrl: String?,
+    )
+
+    /** A full course for one topic: a playlist, or the best lesson videos. */
+    data class Course(
+        val title: String,
+        val source: String,
+        val videos: List<CourseVideo>,
+    )
+
     private const val CONNECT_TIMEOUT = 8_000
     private const val READ_TIMEOUT = 25_000
 
@@ -133,6 +148,47 @@ object YtDlpClient {
             videoId = json.optString("id").ifEmpty { null },
             subtitleUrl = subtitleUrl,
             durationSec = if (json.has("duration")) json.optLong("duration") else null,
+        )
+    }
+
+    /**
+     * Load the full course for one topic: a real YouTube playlist when the
+     * resolver finds one, otherwise the best course-like videos. Age-banded
+     * with [ageMin]/[ageMax] so the course matches the shelf's school level.
+     */
+    fun fetchPlaylist(
+        base: String,
+        query: String,
+        ageMin: Int? = null,
+        ageMax: Int? = null,
+        count: Int = 10,
+    ): Course? {
+        if (base.isBlank()) return null
+        val path = buildString {
+            append("/api/playlist?query=").append(URLEncoder.encode(query, "UTF-8"))
+            if (ageMin != null) append("&age_min=").append(ageMin)
+            if (ageMax != null) append("&age_max=").append(ageMax)
+            append("&count=").append(count)
+        }
+        val json = get(base, path) ?: return null
+        val array = json.optJSONArray("videos") ?: return null
+        val videos = mutableListOf<CourseVideo>()
+        for (i in 0 until array.length()) {
+            val item = array.optJSONObject(i) ?: continue
+            videos.add(
+                CourseVideo(
+                    id = item.optString("id").ifEmpty { null },
+                    title = item.optString("title").ifEmpty { null },
+                    durationSec = if (item.has("duration")) item.optLong("duration") else null,
+                    webpageUrl = item.optString("webpageUrl").ifEmpty { null },
+                )
+            )
+        }
+        if (videos.isEmpty()) return null
+        return Course(
+            title = json.optString("title").ifEmpty { query },
+            source = json.optString("source").ifEmpty { "course" },
+            videos = videos,
         )
     }
 

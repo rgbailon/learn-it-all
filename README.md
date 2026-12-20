@@ -14,8 +14,8 @@ and video streams resolved through **yt-dlp**.
 ┌─ Screens (mockup pages 2-5) ─────────────────────────────────────────────┐
 │  HOME          continue-watching strip + wooden shelf rails + book cards │
 │  AGE SHELVES   "Who is learning today?" — 7 shelf doors + add profile   │
-│  BOOK DETAIL   coloured cover + PLAY CHAPTER 1 + chapter playlist        │
-│  PLAYER        full-screen video + up-next queue + CC/Speed/Next chapter │
+│  BOOK DETAIL   coloured cover + course outline (lessons)                 │
+│  PLAYER        full-screen video + collapsible course panel + CC/Speed   │
 │  LIBRARY / MY SHELF / SEARCH / SETTINGS                                 │
 └──────────────────────────────────────────────────────────────────────────┘
 ┌─ Data pipeline (mockup page 6) ──────────────────────────────────────────┐
@@ -30,7 +30,7 @@ and video streams resolved through **yt-dlp**.
 └──────────────────────────────────────────────────────────────────────────┘
 ┌─ Playback (yt-dlp) ──────────────────────────────────────────────────────┐
 │  Android TV app ──HTTP──▶ tools/ytdlp-server/server.py ──▶ yt-dlp        │
-│  (chapter search query)     (your PC / LAN, :8765)       (YouTube etc.)  │
+│  (lesson → course playlist)  (your PC / LAN, :8765)      (YouTube etc.)  │
 │       ◀──── direct MP4 stream URL + VTT subtitles ────────              │
 │  fallback: bundled demo stream when the resolver is offline             │
 └──────────────────────────────────────────────────────────────────────────┘
@@ -57,6 +57,43 @@ verbatim and carries the yt-dlp search query used for playback.
 python3 tools/generate_shelf_content.py          # regenerate assets JSON
 python3 tools/generate_shelf_content.py --check  # verify against the .txt
 ```
+
+## Organization — a curriculum per age
+
+Picking an age door opens that stage **every related topic, grouped the way
+school is organized** (each group is a rail on HOME / LIBRARY):
+
+| Group | Typical subjects |
+|---|---|
+| **CORE ACADEMICS** | Mathematics, Science, Language & Literacy, Social Studies, Humanities |
+| **STEM & TECHNOLOGY** | Technology, Coding, Computing, Digital Skills |
+| **LANGUAGES** | Languages, Language Learning |
+| **ARTS & MEDIA** | Arts & Creativity, Media & Design |
+| **HEALTH & SPORTS** | Physical Education, Sports, Health & Wellness |
+| **BUSINESS & MONEY** | Business, Finance, Career & Entrepreneurship |
+| **LIFE & PERSONAL** | Life Skills, Social-Emotional, Enrichment, Parenting |
+| **PRACTICAL & LIFE** | catch-all for practical topics |
+
+62 books across the 7 ages map into these groups; the group order is fixed
+(curriculum order) and every age renders the same way.
+
+## Courses — every lesson is a playlist
+
+Opening a subject shows its **course outline** (the lessons from the text
+file). Playing a lesson does **not** load one video — it loads a **course**:
+
+1. The app asks `GET /api/playlist?query=…&age_min=…&age_max=…`.
+2. The resolver age-bands the search (school-level hint), pulls 10 hits and
+   **prefers a real YouTube playlist** (a genuine multi-video course, kept in
+   order); if none exists it assembles the best course-like videos —
+   **songs and music videos are filtered out**.
+3. The player plays the course's videos in order (up to 15), resolving each
+   video's stream lazily through `/api/resolve` as it is reached.
+
+**Player**: full-screen video with a **collapsible course panel** on the
+right (the playlist of videos for the lesson, plus the next lesson and next
+books). Collapse it with the **FULLSCREEN** button, the panel's **HIDE**, the
+edge handle, or the **MENU** key for true full-screen; controls auto-hide.
 
 `docs/CONTENT_MAP.md` is the generated human-readable dump of everything
 the app contains.
@@ -160,6 +197,7 @@ music videos are filtered out** (falling back only if nothing else exists).
 | `GET /health` | connection test (Settings → Test) |
 | `GET /api/resolve?query=…&age_min=…&age_max=…` | age-aware chapter search → MP4 stream + VTT subs (course/playlist preferred, songs filtered) |
 | `GET /api/resolve?url=…` | known video URL → stream |
+| `GET /api/playlist?query=…&age_min=…&age_max=…` | **one topic → a full course**: prefers a real YouTube playlist, else the best course-like videos (metadata only; streams resolve lazily) |
 | `GET /api/search?query=…` | ranked search (debugging) |
 | `GET /api/library` | cached `chapterId → videoId` overlay |
 | `POST /api/library/build` | pre-resolve every chapter of the library |

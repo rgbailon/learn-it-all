@@ -226,11 +226,102 @@ class ResolveTests(unittest.TestCase):
         self.assertEqual(outcome["failed"], 1)
 
 
+class PlaylistTests(unittest.TestCase):
+    """One topic -> a full course (playlist preferred, course fallback)."""
+
+    def setUp(self):
+        self.original = server.extract_listing
+        self.specs: list[str] = []
+        server._CACHE["streams"].clear()
+        server._CACHE["library"].clear()
+
+    def tearDown(self):
+        server.extract_listing = self.original
+
+    def _with(self, payload):
+        def seam(spec):
+            self.specs.append(spec)
+            return payload
+
+        server.extract_listing = seam
+
+    def test_playlist_prefers_real_playlist(self):
+        self._with(
+            {
+                "_type": "playlist",
+                "entries": [
+                    {"id": "vid-a", "title": "Random clip", "duration": 60, "url": "vid-a"},
+                    {
+                        "_type": "playlist",
+                        "id": "PL1",
+                        "title": "Complete math course",
+                        "url": "PL1",
+                        "entries": [
+                            {"id": "m1", "title": "Math lesson 1", "duration": 600, "url": "m1"},
+                            {"id": "m2", "title": "Math lesson 2", "duration": 540, "url": "m2"},
+                        ],
+                    },
+                ],
+            }
+        )
+        out = server.playlist("math for kids", age_min=6, age_max=11, count=10)
+        self.assertEqual(out["source"], "playlist")
+        self.assertEqual(out["title"], "Complete math course")
+        self.assertEqual([v["id"] for v in out["videos"]], ["m1", "m2"])
+        self.assertTrue(
+            out["videos"][0]["webpageUrl"].startswith("https://www.youtube.com/watch?v=")
+        )
+        # age-aware search text
+        self.assertIn("ytsearch10:math for kids for elementary school kids", self.specs)
+
+    def test_playlist_falls_back_to_course_videos(self):
+        self._with(
+            {
+                "_type": "playlist",
+                "entries": [
+                    {"id": "song1", "title": "Counting Song", "duration": 150, "url": "song1"},
+                    {"id": "les1", "title": "Counting lesson for kids", "duration": 700, "url": "les1"},
+                    {"id": "les2", "title": "Numbers class tutorial", "duration": 500, "url": "les2"},
+                ],
+            }
+        )
+        out = server.playlist("counting lesson", age_min=2, age_max=5, count=5)
+        self.assertEqual(out["source"], "course")
+        ids = [v["id"] for v in out["videos"]]
+        self.assertNotIn("song1", ids)  # songs filtered out
+        self.assertEqual(ids[0], "les1")  # highest course score first
+        self.assertEqual(out["ageHint"], "for preschool kids")
+
+    def test_playlist_music_only_still_returns(self):
+        self._with(
+            {
+                "_type": "playlist",
+                "entries": [
+                    {"id": "s1", "title": "Alphabet Song", "duration": 170, "url": "s1"},
+                    {"id": "s2", "title": "ABC music video", "duration": 200, "url": "s2"},
+                ],
+            }
+        )
+        out = server.playlist("alphabet lesson")
+        self.assertEqual(out["count"], 2)  # nothing else to offer — still play
+        self.assertEqual(out["videos"][0]["id"], "s1")
+
+    def test_playlist_caches(self):
+        self._with(
+            {"_type": "playlist", "entries": [{"id": "x", "title": "t", "duration": 10, "url": "x"}]}
+        )
+        server.playlist("same topic")
+        server.playlist("same topic")
+        self.assertEqual(len(self.specs), 1)
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.original_extract = server.extract_info
+        cls.original_listing = server.extract_listing
         server.extract_info = ExtractSeam()
+        server.extract_listing = ExtractSeam()
         server._CACHE["streams"].clear()
         server._CACHE["library"].clear()
         cls.httpd = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
@@ -243,6 +334,7 @@ class HttpTests(unittest.TestCase):
         cls.httpd.shutdown()
         cls.httpd.server_close()
         server.extract_info = cls.original_extract
+        server.extract_listing = cls.original_listing
 
     def request(self, method, path, body=None):
         conn = HTTPConnection("127.0.0.1", self.port, timeout=10)
@@ -281,6 +373,21 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(len(payload["results"]), 1)
         self.assertEqual(payload["results"][0]["id"], "abc123")
+
+    def test_playlist_endpoint(self):
+        status, payload, cors = self.request(
+            "GET", "/api/playlist?query=math%20lesson&age_min=6&age_max=11"
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["count"], 1)
+        self.assertTrue(payload["videos"][0]["webpageUrl"].startswith("https://"))
+        self.assertEqual(payload["source"], "course")
+        self.assertEqual(cors, "*")
+
+    def test_playlist_requires_query(self):
+        status, payload, _ = self.request("GET", "/api/playlist")
+        self.assertEqual(status, 400)
+        self.assertIn("error", payload)
 
     def test_library_roundtrip(self):
         status, _, _ = self.request(
