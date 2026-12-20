@@ -31,12 +31,70 @@ object YtDlpClient {
     private const val CONNECT_TIMEOUT = 8_000
     private const val READ_TIMEOUT = 25_000
 
+    /** Result of a detailed connection probe (Settings → Test). */
+    sealed class ProbeResult {
+        data class Ok(val status: String) : ProbeResult()
+        data class Failed(val reason: String) : ProbeResult()
+    }
+
     /** Returns a human-readable status line when the resolver is reachable. */
     fun ping(base: String): String? {
         val json = get(base, "/health") ?: return null
         val service = json.optString("service", "resolver")
         val version = json.optString("yt_dlp", "")
         return if (version.isEmpty()) service else "$service (yt-dlp $version)"
+    }
+
+    /**
+     * Like [ping] but explains *why* the resolver is unreachable so the
+     * Settings test can say "server not running" vs "firewall" vs "wrong IP".
+     */
+    fun probe(base: String): ProbeResult {
+        if (base.isBlank()) return ProbeResult.Failed("no address set")
+        return try {
+            val conn = URL(base.trimEnd('/') + "/health").openConnection() as HttpURLConnection
+            conn.connectTimeout = CONNECT_TIMEOUT
+            conn.readTimeout = READ_TIMEOUT
+            conn.requestMethod = "GET"
+            try {
+                if (conn.responseCode != 200) {
+                    ProbeResult.Failed(
+                        "HTTP ${conn.responseCode} — something else is on this port"
+                    )
+                } else {
+                    val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    val json = JSONObject(body)
+                    val service = json.optString("service", "resolver")
+                    val version = json.optString("yt_dlp", "")
+                    ProbeResult.Ok(
+                        if (version.isEmpty()) service else "$service (yt-dlp $version)"
+                    )
+                }
+            } finally {
+                conn.disconnect()
+            }
+        } catch (e: Exception) {
+            ProbeResult.Failed(explain(e))
+        }
+    }
+
+    /** Map a connection exception to a one-line, actionable diagnosis. */
+    private fun explain(error: Throwable): String {
+        var cause: Throwable? = error
+        while (cause != null) {
+            when (cause) {
+                is java.net.UnknownHostException ->
+                    return "unknown host — check the address (real device needs your PC's LAN IP)"
+                is javax.net.ssl.SSLException ->
+                    return "TLS error — that port speaks HTTPS; use http:// and port 8765"
+                is java.net.SocketTimeoutException ->
+                    return "timed out — firewall is probably blocking port 8765"
+                is java.net.ConnectException ->
+                    return "connection refused — is the resolver running on that address?"
+            }
+            cause = cause.cause
+        }
+        return error.javaClass.simpleName
     }
 
     /**

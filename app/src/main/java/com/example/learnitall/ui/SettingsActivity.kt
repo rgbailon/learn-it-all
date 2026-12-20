@@ -64,15 +64,16 @@ class SettingsActivity : FragmentActivity() {
             settings.resolverUrl = base
             test.text = "…"
             executor.execute {
-                val status = YtDlpClient.ping(base)
+                val result = YtDlpClient.probe(base)
                 runOnUiThread {
                     test.text = getString(R.string.setting_test)
-                    Toast.makeText(
-                        this,
-                        if (status != null) getString(R.string.resolver_ok, status)
-                        else getString(R.string.resolver_fail, base),
-                        Toast.LENGTH_LONG,
-                    ).show()
+                    val message = when (result) {
+                        is YtDlpClient.ProbeResult.Ok ->
+                            getString(R.string.resolver_ok, result.status)
+                        is YtDlpClient.ProbeResult.Failed ->
+                            getString(R.string.resolver_test_fail, base, result.reason)
+                    }
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show()
                 }
             }
         }
