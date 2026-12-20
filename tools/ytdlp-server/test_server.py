@@ -114,7 +114,81 @@ class ResolveTests(unittest.TestCase):
     def test_resolve_by_query_uses_ytsearch(self):
         out = server.resolve(query="Algebra basics lesson")
         self.assertEqual(out["id"], "abc123")
-        self.assertIn("ytsearch1:Algebra basics lesson", self.seam.calls)
+        self.assertIn("ytsearch10:Algebra basics lesson", self.seam.calls)
+
+    def test_resolve_age_hint_appended(self):
+        server.resolve(
+            query="vocabulary building lesson", age_min=6, age_max=11
+        )
+        self.assertIn(
+            "ytsearch10:vocabulary building lesson for elementary school kids",
+            self.seam.calls,
+        )
+
+    def test_level_hints_by_age_band(self):
+        self.assertEqual(server.level_hint(2, 5), "for preschool kids")
+        self.assertEqual(server.level_hint(6, 11), "for elementary school kids")
+        self.assertEqual(server.level_hint(12, 14), "for middle school students")
+        self.assertEqual(server.level_hint(15, 18), "for high school students")
+        self.assertEqual(server.level_hint(19, 25), "for college students")
+        self.assertEqual(server.level_hint(26, 64), "for adult learners")
+        self.assertEqual(server.level_hint(65, 120), "for seniors")
+        self.assertEqual(server.level_hint(None, None), "")
+
+    def _with_entries(self, entries):
+        def seam(spec):
+            self.seam.calls.append(spec)
+            return {"_type": "playlist", "entries": entries}
+
+        server.extract_info = seam
+
+    @staticmethod
+    def _video(video_id, title, duration):
+        return {
+            "id": video_id,
+            "title": title,
+            "duration": duration,
+            "url": f"https://cdn.example/{video_id}.mp4",
+        }
+
+    def test_resolve_prefers_lesson_over_song(self):
+        song = self._video("song1", "ABC Phonics Song", 180)
+        lesson = self._video("lesson1", "Phonics lesson for beginners", 620)
+        self._with_entries([song, lesson])
+        out = server.resolve(query="phonics lesson")
+        self.assertEqual(out["id"], "lesson1")
+
+    def test_resolve_prefers_playlist_over_single_video(self):
+        plain = self._video("vid1", "Quick clip", 90)
+        playlist = {
+            "_type": "playlist",
+            "id": "PL1",
+            "title": "Complete math course for kids",
+            "entries": [dict(FIXTURE, id="pl-first")],
+        }
+        self._with_entries([plain, playlist])
+        out = server.resolve(query="math for kids", age_min=6, age_max=11)
+        self.assertEqual(out["id"], "pl-first")
+
+    def test_resolve_music_only_falls_back(self):
+        # Every hit looks like music: still return one so playback works.
+        songs = [
+            self._video("s1", "Counting Song", 170),
+            self._video("s2", "Alphabet Song lyrics", 200),
+        ]
+        self._with_entries(songs)
+        out = server.resolve(query="alphabet lesson")
+        self.assertEqual(out["id"], "s1")
+
+    def test_resolve_music_kept_out_when_alternatives_exist(self):
+        songs_and_more = [
+            self._video("s1", "Number Song", 150),
+            self._video("t1", "Numbers tutorial for kids", 480),
+            self._video("s2", "Numbers music video", 210),
+        ]
+        self._with_entries(songs_and_more)
+        out = server.resolve(query="numbers lesson", age_min=6, age_max=11)
+        self.assertEqual(out["id"], "t1")
 
     def test_resolve_by_url(self):
         out = server.resolve(url="https://youtu.be/abc123")

@@ -39,16 +39,29 @@ object YtDlpClient {
         return if (version.isEmpty()) service else "$service (yt-dlp $version)"
     }
 
-    /** Resolve a chapter search query (or a known URL) to a playable stream. */
-    fun resolve(base: String, query: String? = null, url: String? = null): Resolved? {
+    /**
+     * Resolve a chapter search query (or a known URL) to a playable stream.
+     * [ageMin]/[ageMax] age-band the search so yt-dlp finds courses/lessons
+     * for that shelf's level instead of songs.
+     */
+    fun resolve(
+        base: String,
+        query: String? = null,
+        url: String? = null,
+        ageMin: Int? = null,
+        ageMax: Int? = null,
+    ): Resolved? {
         if (base.isBlank()) return null
         val path = buildString {
             append("/api/resolve?")
             when {
                 !url.isNullOrBlank() ->
                     append("url=").append(URLEncoder.encode(url, "UTF-8"))
-                !query.isNullOrBlank() ->
+                !query.isNullOrBlank() -> {
                     append("query=").append(URLEncoder.encode(query, "UTF-8"))
+                    if (ageMin != null) append("&age_min=").append(ageMin)
+                    if (ageMax != null) append("&age_max=").append(ageMax)
+                }
                 else -> return null
             }
         }
