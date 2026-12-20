@@ -92,7 +92,8 @@
     <string name="enter_pin">Enter PIN for this shelf</string>
     <string name="wrong_pin">Wrong PIN</string>
     <string name="resolver_ok">Resolver OK: %1$s</string>
-    <string name="resolver_fail">Resolver unreachable at %1$s — playing demo stream</string>
+    <string name="resolver_fail">Resolver unreachable at %1$s — start it: python3 tools/ytdlp-server/server.py (playing demo)</string>
+    <string name="resolver_test_fail">Cannot reach %1$s — %2$s. Fix: run python3 tools/ytdlp-server/server.py --port 8765 on your computer (install yt-dlp first: pip install -r tools/ytdlp-server/requirements.txt); emulator uses http://10.0.2.2:8765, a real device needs your PC\'s LAN IP; allow port 8765 in Windows Firewall.</string>
     <string name="resolver_missing">No resolver set — playing demo stream</string>
     <string name="all_ages_note">These apply at every stage, with depth increasing with age.</string>
     <string name="chapter_details_title">Chapter details</string>
