@@ -5,9 +5,9 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.fragment.app.FragmentActivity
 import com.example.learnitall.app.AppState
 import com.example.learnitall.ui.AgePickerFragment
+import com.example.learnitall.ui.ImmersiveActivity
 import com.example.learnitall.ui.SearchActivity
 import com.example.learnitall.ui.SettingsActivity
 import com.example.learnitall.ui.TopBarController
@@ -19,7 +19,7 @@ import java.util.concurrent.Executors
  * My Shelf / Search + clock + profile) over the active screen. BACK returns
  * to Home, MENU opens Settings (mockup page 6 D-PAD FLOW).
  */
-class MainActivity : FragmentActivity() {
+class MainActivity : ImmersiveActivity() {
 
     private lateinit var topBar: TopBarController
     private var tab: TopBarController.Tab = TopBarController.Tab.HOME
@@ -30,22 +30,24 @@ class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         AppState.init(this)
         setContentView(R.layout.activity_main)
-
-        topBar = TopBarController(
-            findViewById(R.id.top_bar),
-            TopBarController.Tab.HOME,
-            this,
-        ) { selected -> selectTab(selected) }
+        applyContentInsets()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (tab != TopBarController.Tab.HOME) {
                     selectTab(TopBarController.Tab.HOME)
                 } else {
-                    finish()
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
                 }
             }
         })
+
+        topBar = TopBarController(
+            findViewById(R.id.top_bar),
+            TopBarController.Tab.HOME,
+            this,
+        ) { selected -> selectTab(selected) }
 
         val initial = intent.getStringExtra(EXTRA_TAB)
             ?.let { name -> runCatching { TopBarController.Tab.valueOf(name) }.getOrNull() }
@@ -124,24 +126,20 @@ class MainActivity : FragmentActivity() {
     }
 
     private fun probeResolver() {
-        val base = AppState.settings.resolverUrl
-        if (base.isBlank()) return
+        val configured = AppState.settings.resolverUrl
         resolverProbe.execute {
-            // Both calls are network I/O — stay off the main thread.
+            // Network I/O — stay off the main thread.
+            val base = com.example.learnitall.net.YtDlpClient.locate(configured)
+                ?: return@execute
             val status = com.example.learnitall.net.YtDlpClient.ping(base)
-            val library = if (status != null) {
-                com.example.learnitall.net.YtDlpClient.library(base)
-            } else {
-                null
-            }
-            if (status != null) {
-                runOnUiThread {
-                    if (library != null && library.isNotEmpty()) {
-                        com.example.learnitall.data.ContentRepository.applyLibrary(library)
-                    }
-                    Toast.makeText(this, getString(R.string.resolver_ok, status), Toast.LENGTH_SHORT)
-                        .show()
+                ?: return@execute
+            val library = com.example.learnitall.net.YtDlpClient.library(base)
+            runOnUiThread {
+                if (library != null && library.isNotEmpty()) {
+                    com.example.learnitall.data.ContentRepository.applyLibrary(library)
                 }
+                Toast.makeText(this, getString(R.string.resolver_ok, status), Toast.LENGTH_SHORT)
+                    .show()
             }
         }
     }

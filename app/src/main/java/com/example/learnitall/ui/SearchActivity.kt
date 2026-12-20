@@ -6,11 +6,11 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.FragmentActivity
 import androidx.leanback.app.SearchSupportFragment
 import androidx.leanback.widget.ArrayObjectAdapter
 import androidx.leanback.widget.ObjectAdapter
 import androidx.leanback.widget.Presenter
+import androidx.leanback.widget.SearchOrbView
 import com.example.learnitall.MainActivity
 import com.example.learnitall.R
 import com.example.learnitall.app.AppState
@@ -21,7 +21,7 @@ import com.example.learnitall.data.SearchResult
  * Search (mockup page 6): leanback on-screen keyboard, recent & voice-less
  * D-pad input. Kids profiles search only their own shelf content.
  */
-class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultProvider {
+class SearchActivity : ImmersiveActivity(), SearchSupportFragment.SearchResultProvider {
 
     private val resultsAdapter = ArrayObjectAdapter(ResultPresenter())
     private lateinit var topBar: TopBarController
@@ -30,6 +30,7 @@ class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultPro
         super.onCreate(savedInstanceState)
         AppState.init(this)
         setContentView(R.layout.activity_search)
+        applyContentInsets()
 
         topBar = TopBarController(
             findViewById(R.id.top_bar),
@@ -54,8 +55,8 @@ class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultPro
         (supportFragmentManager.findFragmentById(R.id.search_container)
             as? SearchSupportFragment)?.let { fragment ->
             fragment.setSearchResultProvider(this)
-            fragment.setSearchAffordanceColor(
-                ContextCompat.getColor(this, R.color.focus_ring)
+            fragment.setSearchAffordanceColors(
+                SearchOrbView.Colors(ContextCompat.getColor(this, R.color.focus_ring))
             )
         }
     }
@@ -67,12 +68,22 @@ class SearchActivity : FragmentActivity(), SearchSupportFragment.SearchResultPro
 
     override fun getResultsAdapter(): ObjectAdapter = resultsAdapter
 
+    override fun onQueryTextChange(newQuery: String): Boolean {
+        showResults(newQuery)
+        return true
+    }
+
     override fun onQueryTextSubmit(query: String): Boolean {
+        showResults(query)
+        return true
+    }
+
+    private fun showResults(query: String) {
         resultsAdapter.clear()
+        if (query.isBlank()) return
         val profile = AppState.profiles.active()
         val allowed = ContentRepository.allowedShelves(profile, AppState.settings.kidsFilter)
         ContentRepository.search(query, allowed).forEach { resultsAdapter.add(it) }
-        return true
     }
 
     private fun openResult(result: SearchResult) {

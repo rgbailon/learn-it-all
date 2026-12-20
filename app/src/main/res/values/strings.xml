@@ -76,13 +76,13 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="setting_resolver">yt-dlp resolver address</string>
-    <string name="setting_resolver_hint">e.g. http://192.168.1.10:8765  (emulator: http://10.0.2.2:8765)</string>
+    <string name="setting_resolver_hint">Leave blank to auto-discover on your Wi-Fi, or e.g. http://192.168.1.10:8765  (emulator: http://10.0.2.2:8765)</string>
     <string name="setting_test">Test connection</string>
     <string name="setting_autoplay">Autoplay next chapter</string>
     <string name="setting_captions">Captions ON by default</string>
     <string name="setting_bedtime">Bedtime mode (dim shelf colours)</string>
     <string name="setting_kids_filter">Kids profiles hide teen/adult shelves</string>
-    <string name="settings_help">Run the bundled resolver on your computer: python3 tools/ytdlp-server/server.py — it resolves chapter searches with yt-dlp and the TV plays the stream.</string>
+    <string name="settings_help">Run the bundled resolver on your computer: double-click start-resolver.bat (same Wi-Fi). The app finds it automatically and plays chapter streams via yt-dlp.</string>
     <string name="hint_settings">D-PAD  Move      OK  Toggle      BACK  Save &amp; exit</string>
 
     <!-- My Shelf -->
@@ -102,9 +102,11 @@
     <string name="enter_pin">Enter PIN for this shelf</string>
     <string name="wrong_pin">Wrong PIN</string>
     <string name="resolver_ok">Resolver OK: %1$s</string>
-    <string name="resolver_fail">Resolver unreachable at %1$s — start it: python3 tools/ytdlp-server/server.py (playing demo)</string>
-    <string name="resolver_test_fail">Cannot reach %1$s — %2$s. Fix: run python3 tools/ytdlp-server/server.py --port 8765 on your computer (install yt-dlp first: pip install -r tools/ytdlp-server/requirements.txt); emulator uses http://10.0.2.2:8765, a real device needs your PC\'s LAN IP; allow port 8765 in Windows Firewall.</string>
-    <string name="resolver_missing">No resolver set — playing demo stream</string>
+    <string name="resolver_ok_at">Resolver OK: %1$s at %2$s</string>
+    <string name="resolver_fail">Resolver unreachable at %1$s — run start-resolver.bat on your computer (same Wi-Fi) and try again</string>
+    <string name="resolver_test_fail">Cannot reach %1$s — %2$s. Fix: run start-resolver.bat on your computer (same Wi-Fi; install yt-dlp first: pip install -r tools/ytdlp-server/requirements.txt); allow port 8765 in Windows Firewall; leave the address blank to auto-discover, or enter your PC\'s LAN IP (emulator: http://10.0.2.2:8765).</string>
+    <string name="resolver_missing">No resolver found — run start-resolver.bat on your computer on the same Wi-Fi, or set the address in Settings</string>
+    <string name="resolve_failed">Could not resolve this chapter — check the resolver window/log and try again</string>
     <string name="all_ages_note">These apply at every stage, with depth increasing with age.</string>
     <string name="chapter_details_title">Chapter details</string>
     <string name="chapter_details_body">Search query sent to yt-dlp:\n%1$s\n\nDuration: %2$d min</string>

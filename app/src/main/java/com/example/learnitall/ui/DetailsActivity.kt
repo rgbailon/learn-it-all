@@ -13,7 +13,6 @@ import android.view.KeyEvent
 import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.learnitall.MainActivity
@@ -27,7 +26,7 @@ import com.example.learnitall.playback.PlaybackActivity
  * Book detail (mockup page 4): coloured cover with PLAY CHAPTER 1 and the
  * chapter playlist on the right. Videos are chapters; OK plays one.
  */
-class DetailsActivity : FragmentActivity() {
+class DetailsActivity : ImmersiveActivity() {
 
     private var bookId: String = ""
     private lateinit var topBar: TopBarController
@@ -37,6 +36,7 @@ class DetailsActivity : FragmentActivity() {
         AppState.init(this)
         bookId = intent.getStringExtra(EXTRA_BOOK) ?: ""
         setContentView(R.layout.activity_details)
+        applyContentInsets()
 
         val pair = ContentRepository.book(bookId)
         if (pair == null) {

@@ -1,2 +1,4 @@
 # WonderShelf yt-dlp resolver dependencies
-yt-dlp>=2024.1.1
+# [default] installs yt-dlp-ejs, required to solve YouTube JS challenges.
+# A JavaScript runtime (Node.js or Deno) must be on PATH as well.
+yt-dlp[default]>=2026.12.12

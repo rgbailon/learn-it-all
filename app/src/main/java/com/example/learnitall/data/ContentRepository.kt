@@ -61,8 +61,8 @@ object ContentRepository {
                             title = c.getString("title"),
                             minutes = c.getInt("minutes"),
                             query = c.getString("query"),
-                            youtubeUrl = c.optString("youtubeUrl").ifEmpty { null },
-                            videoId = c.optString("videoId").ifEmpty { null },
+                            youtubeUrl = c.optNullableString("youtubeUrl"),
+                            videoId = c.optNullableString("videoId"),
                         )
                     )
                 }
@@ -128,6 +128,12 @@ object ContentRepository {
 
     private fun jsonArrayToList(array: JSONArray): List<String> =
         (0 until array.length()).map { array.getString(it) }
+
+    /** JSON null / missing / "null" all mean absent for optional chapter fields. */
+    private fun JSONObject.optNullableString(name: String): String? {
+        if (!has(name) || isNull(name)) return null
+        return optString(name).takeUnless { it.isEmpty() || it == "null" }
+    }
 
     fun shelf(shelfId: String): AgeShelf? = shelves.firstOrNull { it.id == shelfId }
 

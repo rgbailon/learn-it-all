@@ -16,7 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.fragment.app.FragmentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.learnitall.R
@@ -28,6 +28,8 @@ import com.example.learnitall.data.ContentRepository
 import com.example.learnitall.net.YtDlpClient
 import com.example.learnitall.ui.DetailsActivity
 import com.example.learnitall.ui.FocusFx
+import com.example.learnitall.ui.ImmersiveActivity
+import com.example.learnitall.ui.SystemBars
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
@@ -39,7 +41,7 @@ import java.util.concurrent.Executors
  * resolver finds one, otherwise the best course-like videos. Videos play in
  * order; the panel lists them and can collapse for true full-screen.
  */
-class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
+class PlaybackActivity : ImmersiveActivity(), SurfaceHolder.Callback {
 
     private lateinit var shelf: AgeShelf
     private lateinit var book: BookPlaylist
@@ -51,6 +53,11 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     private var courseTitle: String = ""
     private var panelExpanded: Boolean = true
     private var pendingSeekPercent: Int = 0
+
+    /** Cache key of the video on screen (guards stale-cache retries). */
+    private var playingCacheKey: String = ""
+    /** True when the playing URL came from cache (may be stale). */
+    private var resolvedFromCache = false
 
     private var mediaPlayer: MediaPlayer? = null
     private var surfaceReady = false
@@ -116,6 +123,17 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
         setContentView(R.layout.activity_playback)
         bindViews()
+        // System back / predictive-back gesture: hide controls first, else exit.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (controlsVisible) {
+                    hideControls()
+                } else {
+                    isEnabled = false
+                    onBackPressedDispatcher.onBackPressed()
+                }
+            }
+        })
         captionsOn = AppState.settings.captions
         resumePercent = AppState.progress.position(AppState.profiles.active().id, chapter.id)
 
@@ -172,6 +190,14 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
         FocusFx.bind(panelHandle, radiusDp = 10f, lift = false)
         updateCcLabel()
         updateSpeedLabel()
+
+        // Video stays edge-to-edge; overlays clear the system bars when they
+        // are swiped into view (phone). Applied before the panel sizing so
+        // setPanelExpanded() has the final word on the controls' end margin.
+        SystemBars.pad(queuePanel)
+        SystemBars.pad(nowPlaying)
+        SystemBars.margin(statusText)
+        SystemBars.margin(captionsText)
         setPanelExpanded(true)
     }
 
@@ -183,24 +209,27 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
         refreshNowPlaying()
         setupQueue()
 
-        val resolver = AppState.settings.resolverUrl
+        val configured = AppState.settings.resolverUrl
+        val chapterId = chapter.id
         val query = chapter.query
         val ageMin = shelf.ageMin
         val ageMax = shelf.ageMax
         val chapterPercent = resumePercent
 
         executor.execute {
+            // locate() honours the configured URL, then falls back to discovery.
+            val base = YtDlpClient.locate(configured)
             var lesson: YtDlpClient.Course? = null
-            if (resolver.isNotBlank()) {
-                lesson = YtDlpClient.fetchPlaylist(resolver, query, ageMin, ageMax, count = 15)
+            if (base != null) {
+                lesson = YtDlpClient.fetchPlaylist(base, query, ageMin, ageMax, count = 15)
             }
 
             // Fallback: a single resolved video becomes a 1-video course.
-            if (lesson == null) {
+            if (lesson == null && base != null) {
                 val knownUrl = chapter.youtubeUrl
-                if (resolver.isNotBlank() || knownUrl != null) {
+                run {
                     val single = YtDlpClient.resolve(
-                        resolver,
+                        base,
                         query = query,
                         url = knownUrl,
                         ageMin = ageMin,
@@ -244,7 +273,11 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
                 startSeek = ((exact - startIndex) * 100).toInt().coerceIn(0, 99)
             }
 
+            // probe() inside failureMessage() is a network call: build the
+            // text here on the worker, only touch views on the main thread.
+            val message = failureMessage(configured, base)
             mainHandler.post {
+                if (chapter.id != chapterId) return@post // user switched lesson
                 if (resolved != null && resolved.videos.isNotEmpty()) {
                     course = resolved.videos
                     courseTitle = resolved.title
@@ -254,22 +287,29 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
                     course = emptyList()
                     videoIndex = 0
                     pendingSeekPercent = 0
-                    val message = if (resolver.isBlank()) {
-                        getString(R.string.resolver_missing)
-                    } else {
-                        getString(R.string.resolver_fail, resolver)
-                    }
                     showStatus(message, long = true)
-                    startPlayback(DEMO_STREAM)
                 }
             }
+        }
+    }
+
+    /** Human-readable reason the lesson could not be resolved (no demo clip). */
+    private fun failureMessage(configured: String, base: String?): String {
+        val auto = configured.isBlank() ||
+            configured.trim().equals("auto", ignoreCase = true)
+        return when {
+            base == null && auto -> getString(R.string.resolver_missing)
+            base == null -> getString(R.string.resolver_fail, configured.trim())
+            YtDlpClient.probe(base) is YtDlpClient.ProbeResult.Ok ->
+                getString(R.string.resolve_failed)
+            else -> getString(R.string.resolver_fail, base)
         }
     }
 
     /** Resolve and play the video at [videoIndex] inside the course. */
     private fun playCurrentVideo(seekPercent: Int = 0) {
         if (course.isEmpty()) {
-            startPlayback(DEMO_STREAM)
+            showStatus(getString(R.string.resolve_failed), long = true)
             return
         }
         videoIndex = videoIndex.coerceIn(0, course.size - 1)
@@ -278,45 +318,57 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
         setupQueue()
         showStatus(getString(R.string.loading_stream))
 
-        val resolver = AppState.settings.resolverUrl
+        val configured = AppState.settings.resolverUrl
         val cacheKey = item.webpageUrl ?: item.id ?: chapter.id
+        val chapterId = chapter.id
         pendingSeekPercent = seekPercent
 
         executor.execute {
             var entry: PlaybackEntry? = null
+            var fromCache = false
+            var located: String? = null
+
             val cached = AppState.playbackCache.get(cacheKey)
             if (cached != null) {
                 entry = PlaybackEntry(cached.url, cached.subtitleUrl)
+                fromCache = true
             }
-            if (entry == null && (resolver.isNotBlank() || item.webpageUrl != null)) {
-                val result = YtDlpClient.resolve(
-                    resolver,
-                    query = chapter.query,
-                    url = item.webpageUrl,
-                    ageMin = shelf.ageMin,
-                    ageMax = shelf.ageMax,
-                )
-                if (result != null) {
-                    AppState.playbackCache.put(
-                        cacheKey,
-                        com.example.learnitall.data.PlaybackCache.Entry(
-                            url = result.url,
-                            title = result.title,
-                            videoId = result.videoId,
-                            subtitleUrl = result.subtitleUrl,
-                            savedAt = System.currentTimeMillis(),
-                        )
+
+            if (entry == null) {
+                located = YtDlpClient.locate(configured)
+                val base = located
+                if (base != null) {
+                    val result = YtDlpClient.resolve(
+                        base,
+                        query = chapter.query,
+                        url = item.webpageUrl,
+                        ageMin = shelf.ageMin,
+                        ageMax = shelf.ageMax,
                     )
-                    entry = PlaybackEntry(result.url, result.subtitleUrl)
+                    if (result != null) {
+                        AppState.playbackCache.put(
+                            cacheKey,
+                            com.example.learnitall.data.PlaybackCache.Entry(
+                                url = result.url,
+                                title = result.title,
+                                videoId = result.videoId,
+                                subtitleUrl = result.subtitleUrl,
+                                savedAt = System.currentTimeMillis(),
+                            )
+                        )
+                        entry = PlaybackEntry(result.url, result.subtitleUrl)
+                    }
                 }
             }
 
+            val message = failureMessage(configured, located)
             mainHandler.post {
+                if (chapter.id != chapterId) return@post // user switched lesson
                 if (entry != null) {
-                    startPlayback(entry.url, entry.subtitleUrl)
+                    playingCacheKey = cacheKey
+                    startPlayback(entry.url, entry.subtitleUrl, fromCache)
                 } else {
-                    showStatus(getString(R.string.resolver_fail, resolver), long = true)
-                    startPlayback(DEMO_STREAM)
+                    showStatus(message, long = true)
                 }
             }
         }
@@ -332,11 +384,12 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
     // -- MediaPlayer ------------------------------------------------------
 
-    private fun startPlayback(url: String, subtitleUrl: String? = null) {
+    private fun startPlayback(url: String, subtitleUrl: String? = null, fromCache: Boolean = false) {
         releasePlayer()
         prepared = false
         playWhenReady = true
         pausedByUser = false
+        resolvedFromCache = fromCache
 
         mediaPlayer = MediaPlayer().apply {
             setAudioAttributes(
@@ -361,7 +414,13 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
             }
             setOnCompletionListener { onVideoEnded() }
             setOnErrorListener { _, what, extra ->
-                showStatus("Playback error ($what/$extra)", long = true)
+                if (resolvedFromCache) {
+                    // Cached URL may be stale/blocked: drop it and resolve fresh once.
+                    AppState.playbackCache.remove(playingCacheKey)
+                    playCurrentVideo(pendingSeekPercent)
+                } else {
+                    showStatus("Playback error ($what/$extra)", long = true)
+                }
                 true
             }
             prepareAsync()
@@ -762,19 +821,13 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
 
     @SuppressLint("SetTextI18n")
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        // BACK is handled by the OnBackPressedDispatcher callback (hide the
+        // controls first, then exit); don't let it reveal them on the way out.
+        // The panel is toggled with the FULLSCREEN button, the panel's HIDE,
+        // or MENU.
+        if (keyCode == KeyEvent.KEYCODE_BACK) return super.onKeyDown(keyCode, event)
         val wasHidden = !controlsVisible
         when (keyCode) {
-            KeyEvent.KEYCODE_BACK -> {
-                // BACK hides the controls first, then exits (panel is toggled
-                // with the FULLSCREEN button, the panel's HIDE, or MENU).
-                return if (controlsVisible) {
-                    hideControls()
-                    true
-                } else {
-                    super.onKeyDown(keyCode, event)
-                }
-            }
-
             KeyEvent.KEYCODE_MENU -> {
                 setPanelExpanded(!panelExpanded)
                 return true
@@ -876,11 +929,6 @@ class PlaybackActivity : FragmentActivity(), SurfaceHolder.Callback {
     companion object {
         private const val EXTRA_BOOK = "bookId"
         private const val EXTRA_INDEX = "chapterIndex"
-
-        /** Fallback stream when the yt-dlp resolver is unreachable (template demo). */
-        private const val DEMO_STREAM =
-            "https://commondatastorage.googleapis.com/android-tv/Sample%20videos/" +
-                "Zeitgeist/Zeitgeist%202010_%20Year%20in%20Review.mp4"
 
         fun launch(context: Context, bookId: String, chapterIndex: Int) {
             context.startActivity(
