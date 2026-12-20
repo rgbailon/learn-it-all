@@ -80,7 +80,16 @@ class WallFragment : Fragment(), WallListener {
         when (mode) {
             Mode.HOME -> {
                 buildContinue(app.progress.current(profile.id))?.let { entries.add(it) }
-                entries.addAll(allowed.map { shelf -> shelfSection(shelf, limit = 5, bedtime) })
+                // The active age shows EVERY related topic, grouped by subject.
+                val activeShelf = allowed.firstOrNull { it.stage == profile.stage }
+                if (activeShelf != null) {
+                    entries.addAll(groupedSections(activeShelf, limit = 0, bedtime))
+                    allowed.filter { it.id != activeShelf.id }.forEach {
+                        entries.addAll(groupedSections(it, limit = 5, bedtime))
+                    }
+                } else {
+                    allowed.forEach { entries.addAll(groupedSections(it, limit = 5, bedtime)) }
+                }
             }
 
             Mode.LIBRARY -> {
@@ -88,10 +97,10 @@ class WallFragment : Fragment(), WallListener {
                 if (filter != null) {
                     val shelf = ContentRepository.shelf(filter)
                     if (shelf != null && allowed.any { it.id == filter }) {
-                        entries.add(shelfSection(shelf, limit = 0, bedtime))
+                        entries.addAll(groupedSections(shelf, limit = 0, bedtime))
                     }
                 } else {
-                    entries.addAll(allowed.map { shelf -> shelfSection(shelf, limit = 0, bedtime) })
+                    allowed.forEach { entries.addAll(groupedSections(it, limit = 0, bedtime)) }
                     entries.addAll(crossCuttingSection(bedtime))
                     entries.addAll(domainRows())
                 }
@@ -130,20 +139,67 @@ class WallFragment : Fragment(), WallListener {
         return entries
     }
 
-    private fun shelfSection(
+    /**
+     * One section per school-subject group so an age reads like a
+     * curriculum (Core Academics, STEM, Arts, …) instead of a flat list.
+     */
+    private fun groupedSections(
         shelf: com.example.learnitall.data.AgeShelf,
         limit: Int,
         bedtime: Boolean,
-    ): WallEntry.SectionEntry {
+    ): List<WallEntry.SectionEntry> {
         val books = if (limit > 0) shelf.books.take(limit) else shelf.books
-        return WallEntry.SectionEntry(
-            shelfId = shelf.id,
-            title = "AGES ${shelf.ageLabel} · ${shelf.profileName}",
-            subtitle = shelf.subtitle,
-            color = shelf.color,
-            cards = books.map { toCard(it, shelf) },
-            bedtime = bedtime,
-        )
+        val grouped = LinkedHashMap<String, MutableList<com.example.learnitall.data.BookPlaylist>>()
+        for (book in books) {
+            grouped.getOrPut(subjectGroup(book.title)) { mutableListOf() }.add(book)
+        }
+        return GROUP_ORDER.mapNotNull { name ->
+            val list = grouped[name] ?: return@mapNotNull null
+            WallEntry.SectionEntry(
+                shelfId = shelf.id,
+                title = name,
+                subtitle = "AGES ${shelf.ageLabel} · ${shelf.profileName} · " +
+                    "${list.size} subject${if (list.size == 1) "" else "s"}",
+                color = shelf.color,
+                cards = list.map { toCard(it, shelf) },
+                bedtime = bedtime,
+            )
+        }
+    }
+
+    /** Map a book (category from the text file) to a school-subject group. */
+    private fun subjectGroup(title: String): String {
+        val t = title.lowercase()
+        fun any(vararg keys: String) = keys.any { t.contains(it) }
+        return when {
+            any(
+                "math", "science", "humanit", "social studies", "higher education",
+                "academic", "language & literacy", "language & literature",
+                "language & communication",
+            ) -> "CORE ACADEMICS"
+
+            any("technology", "coding", "computing", "digital", "computer") ->
+                "STEM & TECHNOLOGY"
+
+            any("language", "bilingual", "spanish", "french", "german", "mandarin") ->
+                "LANGUAGES"
+
+            any("art", "creativ", "media", "design", "hobby") -> "ARTS & MEDIA"
+
+            any("health", "sport", "fitness", "physical", "wellness", "motor skills") ->
+                "HEALTH & SPORTS"
+
+            any("business", "money", "career", "financ", "entrepreneur", "professional") ->
+                "BUSINESS & MONEY"
+
+            any(
+                "life skill", "life &", "social-emotional", "social & emotional",
+                "character", "enrichment", "special interest", "parenting", "mental",
+                "leadership", "civic", "community", "family", "personal development",
+            ) -> "LIFE & PERSONAL"
+
+            else -> "PRACTICAL & LIFE"
+        }
     }
 
     private fun crossCuttingSection(bedtime: Boolean): List<WallEntry> {
@@ -250,6 +306,18 @@ class WallFragment : Fragment(), WallListener {
     companion object {
         private const val ARG_MODE = "mode"
         private const val ARG_SHELF = "shelf"
+
+        /** School-subject groups, in curriculum order. */
+        private val GROUP_ORDER = listOf(
+            "CORE ACADEMICS",
+            "STEM & TECHNOLOGY",
+            "LANGUAGES",
+            "ARTS & MEDIA",
+            "HEALTH & SPORTS",
+            "BUSINESS & MONEY",
+            "LIFE & PERSONAL",
+            "PRACTICAL & LIFE",
+        )
 
         fun newInstance(mode: Mode, shelfId: String? = null): WallFragment =
             WallFragment().apply {

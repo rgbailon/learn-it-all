@@ -23,6 +23,13 @@ GET  /api/resolve?url=<video url>
 GET  /api/search?query=<text>&count=5&age_min=&age_max=
      -> { "results": [ { "id", "title", "duration" } ] }
 
+GET  /api/playlist?query=<topic>&age_min=&age_max=&count=10
+     -> { "title", "source": "playlist"|"course", "count", "ageHint",
+          "videos": [ { "id", "title", "duration", "webpageUrl" } ] }
+     Turns one topic into a full course: prefers a real YouTube playlist,
+     otherwise assembles the best course-like videos. Metadata only — the
+     player resolves each video's stream lazily via /api/resolve.
+
 GET  /api/library
      -> { "chapters": { "<chapterId>": "<videoId>", ... } }
 
@@ -437,6 +444,123 @@ def search(
     return results
 
 
+def playlist_options() -> dict:
+    """Fast flat listing options: metadata only, no per-video extraction."""
+    opts = ydl_options()
+    opts.update(
+        {
+            "extract_flat": "in_playlist",
+            "playlist_items": "1-30",
+            "noplaylist": False,
+        }
+    )
+    return opts
+
+
+def extract_listing(spec: str) -> dict:
+    """Second seam for tests: flat course/playlists metadata (fast)."""
+    if yt_dlp is None:  # pragma: no cover - exercised only without dependency
+        raise RuntimeError(
+            "yt-dlp is not installed. Run: python3 -m pip install yt-dlp"
+        )
+    with yt_dlp.YoutubeDL(playlist_options()) as ydl:
+        return ydl.extract_info(spec, download=False)
+
+
+def _playlist_items(head: dict) -> list:
+    """Flat search hits may not expand a playlist — fetch its items."""
+    page = head.get("webpage_url")
+    if not page:
+        raw = str(head.get("url") or "")
+        if raw.startswith("http"):
+            page = raw
+        elif raw:
+            page = f"https://www.youtube.com/playlist?list={raw}"
+    if not page:
+        return []
+    try:
+        info = extract_listing(page)
+    except Exception:  # noqa: BLE001 - a broken playlist just loses preference
+        return []
+    return [x for x in ((info or {}).get("entries") or []) if x]
+
+
+def playlist(
+    query: str,
+    age_min: int | None = None,
+    age_max: int | None = None,
+    count: int = 10,
+) -> dict | None:
+    """Turn one topic into a full course.
+
+    Prefers a real YouTube playlist (a genuine multi-video course, kept in
+    order); otherwise assembles the most course-like standalone videos.
+    Returns metadata only — each video's stream is resolved lazily by
+    /api/resolve when the player reaches it.
+    """
+    search_text = _search_text(query, age_min, age_max)
+    key = f"playlist:{search_text.strip().lower()}|{count}"
+    with _CACHE_LOCK:
+        cached = _CACHE["streams"].get(key)
+    if cached:
+        return cached
+
+    info = extract_listing(f"ytsearch{SEARCH_POOL}:{search_text}")
+    entries = [e for e in ((info or {}).get("entries") or []) if e]
+
+    def meta(entry: dict) -> dict:
+        vid = entry.get("id")
+        page = entry.get("webpage_url")
+        if not page:
+            raw = str(entry.get("url") or "")
+            page = raw if raw.startswith("http") else None
+        if not page and vid:
+            page = f"https://www.youtube.com/watch?v={vid}"
+        return {
+            "id": vid,
+            "title": entry.get("title"),
+            "duration": entry.get("duration"),
+            "webpageUrl": page,
+        }
+
+    ranked = rank_entries(entries)
+    title: str | None = None
+    source = "course"
+    videos: list[dict] = []
+
+    # 1) A real playlist = a full course series (best-scored one first).
+    for entry in ranked:
+        if entry.get("_type") != "playlist":
+            continue
+        items = [x for x in (entry.get("entries") or []) if x] or _playlist_items(entry)
+        if items:
+            videos = [meta(x) for x in items[:count]]
+            title = entry.get("title")
+            source = "playlist"
+            break
+
+    # 2) Otherwise assemble the most course-like standalone videos.
+    if not videos:
+        candidates = [e for e in ranked if score_entry(e) is not None] or ranked
+        videos = [meta(e) for e in candidates[:count] if e.get("id")]
+        source = "course"
+
+    if not videos:
+        return None
+
+    result = {
+        "title": title or query,
+        "source": source,
+        "count": len(videos),
+        "ageHint": level_hint(age_min, age_max),
+        "videos": videos,
+    }
+    with _CACHE_LOCK:
+        _CACHE["streams"][key] = result
+        _save_cache()
+    return result
+
+
 def build_library(chapters: list[dict], force: bool = False) -> dict:
     """Resolve [{id, query}] to chapterId -> videoId, with a polite delay."""
     resolved = 0
@@ -592,6 +716,28 @@ class Handler(BaseHTTPRequestHandler):
                     self._send_json({"error": str(exc)}, 502)
                     return
                 self._send_json({"results": results})
+                return
+
+            if route == "/api/playlist":
+                query = (params.get("query") or [""])[0]
+                if not query:
+                    self._send_json({"error": "pass ?query=..."}, 400)
+                    return
+                age_min = _coerce_age((params.get("age_min") or [""])[0])
+                age_max = _coerce_age((params.get("age_max") or [""])[0])
+                try:
+                    count = min(max(int((params.get("count") or ["10"])[0]), 1), 30)
+                except ValueError:
+                    count = 10
+                try:
+                    result = playlist(query, age_min, age_max, count)
+                except Exception as exc:  # noqa: BLE001
+                    self._send_json({"error": str(exc)}, 502)
+                    return
+                if result is None:
+                    self._send_json({"error": "no course found"}, 404)
+                else:
+                    self._send_json(result)
                 return
 
             if route == "/api/library":

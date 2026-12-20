@@ -1,16 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Player (mockup page 5): full-screen video + up-next queue + remote-first controls -->
+<!-- Player: full-screen video + collapsible course panel + remote-first controls -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#000000">
 
+    <!-- Full-screen video; the course panel overlays it and can collapse -->
     <SurfaceView
         android:id="@+id/player_surface"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Up next on this shelf -->
+    <!-- Bottom scrim keeps controls readable over any frame -->
+    <View
+        android:id="@+id/control_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/scrim_bottom" />
+
+    <!-- Top scrim keeps the lesson title readable -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:layout_gravity="top"
+        android:background="@drawable/scrim_top" />
+
+    <!-- Course panel: the playlist of videos for this lesson -->
     <LinearLayout
         android:id="@+id/queue_panel"
         android:layout_width="@dimen/queue_panel_width"
@@ -19,17 +35,39 @@
         android:background="@drawable/queue_panel"
         android:orientation="vertical"
         android:paddingStart="14dp"
-        android:paddingTop="18dp"
+        android:paddingTop="16dp"
         android:paddingEnd="14dp"
         android:paddingBottom="12dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/up_next"
-            android:textColor="@color/focus_ring"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/course_label"
+                android:textColor="@color/focus_ring"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_collapse_panel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:focusable="true"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="@string/panel_hide"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/queue_sub"
@@ -57,6 +95,22 @@
             android:textSize="12sp" />
     </LinearLayout>
 
+    <!-- Edge handle: tap / press to bring the collapsed course panel back -->
+    <TextView
+        android:id="@+id/panel_handle"
+        android:layout_width="34dp"
+        android:layout_height="150dp"
+        android:layout_gravity="end|center_vertical"
+        android:background="@drawable/panel_handle"
+        android:contentDescription="@string/panel_show_desc"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="@string/panel_show"
+        android:textColor="@color/focus_ring"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <!-- Now playing -->
     <LinearLayout
         android:id="@+id/now_playing"
@@ -68,6 +122,7 @@
         android:orientation="vertical">
 
         <TextView
+            android:id="@+id/now_playing_kicker"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/now_playing"
@@ -80,9 +135,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
+            android:maxWidth="560dp"
             android:textColor="@color/text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/now_playing_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
     </LinearLayout>
 
     <!-- Captions overlay (yt-dlp VTT cues) -->
@@ -91,7 +155,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="110dp"
+        android:layout_marginBottom="120dp"
         android:layout_marginEnd="@dimen/queue_panel_width"
         android:background="#B3000000"
         android:gravity="center"
@@ -116,7 +180,7 @@
         android:src="@drawable/ic_pause"
         android:visibility="gone" />
 
-    <!-- Bottom controls: time · seek · CC · Speed · Next chapter -->
+    <!-- Bottom controls: time · seek · CC · speed · next · course panel -->
     <LinearLayout
         android:id="@+id/controls"
         android:layout_width="match_parent"
@@ -184,6 +248,20 @@
             android:paddingBottom="8dp"
             android:text="@string/next_chapter"
             android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_playlist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:paddingStart="12dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="8dp"
+            android:text="@string/panel_hide"
+            android:textColor="@color/focus_ring"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>

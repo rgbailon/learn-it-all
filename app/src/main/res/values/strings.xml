@@ -32,8 +32,8 @@
     <string name="videos_count">%1$d videos</string>
 
     <!-- Book detail -->
-    <string name="chapters_title">%1$s — Chapters</string>
-    <string name="chapters_sub">%1$s shelf · Continue where you left off</string>
+    <string name="chapters_title">%1$s — Course outline</string>
+    <string name="chapters_sub">%1$s · Each lesson loads a video course</string>
     <string name="play_chapter_1">PLAY CHAPTER 1</string>
     <string name="videos_total">%1$d videos · %2$d min total · %3$s</string>
     <string name="skills_line">Skills: %1$s</string>
@@ -50,8 +50,18 @@
     <string name="queue_now">Now</string>
     <string name="queue_next">Next</string>
     <string name="queue_shelf">Shelf</string>
+    <string name="queue_lesson">Lesson</string>
     <string name="queue_ch_meta">Ch.%1$d · %2$d min</string>
     <string name="queue_book_meta">Book · %1$d videos</string>
+    <string name="video_of">Video %1$d of %2$d</string>
+    <string name="course_label">COURSE</string>
+    <string name="course_meta">%1$d videos · %2$s</string>
+    <string name="panel_hide">HIDE</string>
+    <string name="panel_show">◀</string>
+    <string name="panel_show_desc">Show course list</string>
+    <string name="panel_fullscreen">FULLSCREEN</string>
+    <string name="panel_course">COURSE</string>
+    <string name="loading_course">Loading course for this lesson…</string>
     <string name="autoplay_line">Autoplay next chapter: %1$s · Bedtime mode dims shelf colours</string>
     <string name="autoplay_on">ON</string>
     <string name="autoplay_off">OFF</string>
