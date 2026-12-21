@@ -709,16 +709,16 @@ class PlaybackActivity : ImmersiveActivity(), SurfaceHolder.Callback {
     // -- Controls -----------------------------------------------------------
 
     private fun setupControls() {
-        seekBar.onSeek = { fraction ->
-            val mp = mediaPlayer ?: return@onSeek
+        seekBar.onSeek = seek@{ fraction ->
+            val mp = mediaPlayer ?: return@seek
             if (prepared && mp.duration > 0) {
                 mp.seekTo((mp.duration.toLong() * fraction).toInt())
                 pendingSeekPercent = (fraction * 100).toInt()
             }
             showControls(requestFocus = false)
         }
-        seekBar.onSeekBy = { seconds ->
-            val mp = mediaPlayer ?: return@onSeekBy
+        seekBar.onSeekBy = seekBy@{ seconds ->
+            val mp = mediaPlayer ?: return@seekBy
             if (prepared) {
                 val target = (mp.currentPosition + seconds * 1000).toInt().coerceAtLeast(0)
                 mp.seekTo(target)
