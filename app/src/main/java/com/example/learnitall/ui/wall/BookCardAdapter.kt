@@ -46,6 +46,7 @@ class BookCardAdapter : RecyclerView.Adapter<BookCardAdapter.Holder>() {
         private val duration: TextView = itemView.findViewById(R.id.card_duration)
         private val title: TextView = itemView.findViewById(R.id.card_title)
         private val skill: TextView = itemView.findViewById(R.id.card_skill)
+        private val topicBadge: TextView = itemView.findViewById(R.id.card_topic_badge)
         private val playCircle: View = itemView.findViewById(R.id.card_play_circle)
 
         init {
@@ -61,6 +62,14 @@ class BookCardAdapter : RecyclerView.Adapter<BookCardAdapter.Holder>() {
             duration.text = card.durationTag
             title.text = card.title
             skill.text = card.skill
+            // Flowchart category badge: two-digit topic count in the stage colour.
+            if (card.topicCount > 0) {
+                topicBadge.visibility = View.VISIBLE
+                topicBadge.setTextColor(card.color)
+                topicBadge.text = String.format(java.util.Locale.US, "%02d", card.topicCount)
+            } else {
+                topicBadge.visibility = View.GONE
+            }
             root.alpha = if (bedtime) 0.82f else 1f
             root.setOnClickListener { onCardClick?.invoke(card) }
         }

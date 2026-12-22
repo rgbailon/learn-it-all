@@ -65,6 +65,90 @@ SHELF_META = [
 # against the text file).
 EXPECTED_COUNTS = {1: 8, 2: 11, 3: 10, 4: 11, 5: 8, 6: 9, 7: 5}
 
+# Presentation order of the categories on each stage sheet of
+# docs/learning-pathways-flowchart.pdf — visual reading order (left column
+# top-to-bottom, then the right column), verified page by page against the
+# rendered PDF. The wording and counts stay exactly as in the text file;
+# only the order in which a stage lists its categories differs.
+CHART_ORDER: dict[int, list[str]] = {
+    1: [
+        "Language & Literacy",
+        "Motor Skills & Physical Development",
+        "Social & Emotional Learning (Early)",
+        "Languages (Early Exposure)",
+        "Math & Logic (Early)",
+        "Science & Nature (Early)",
+        "Arts & Creativity (Early)",
+        "Life Skills (Early)",
+    ],
+    2: [
+        "Language & Literacy",
+        "Science",
+        "Arts & Creativity",
+        "Languages",
+        "Social-Emotional & Character",
+        "Special Interest / Enrichment",
+        "Mathematics",
+        "Social Studies / Humanities",
+        "Technology & Digital Skills",
+        "Physical Education & Sports",
+        "Life Skills (Kids)",
+    ],
+    3: [
+        "Language & Literature",
+        "Science",
+        "Technology & Coding",
+        "Languages",
+        "Social-Emotional & Leadership",
+        "Mathematics",
+        "Humanities",
+        "Arts & Media",
+        "Sports & Health",
+        "Life & Future Skills",
+    ],
+    4: [
+        "Language & Communication",
+        "Science",
+        "Technology & Computing",
+        "Sports, Health & Wellness",
+        "Career & College Preparation",
+        "Mathematics",
+        "Humanities & Social Sciences",
+        "Business & Entrepreneurship",
+        "Arts, Media & Design",
+        "Languages",
+        "Life Skills (Teens)",
+    ],
+    5: [
+        "Higher Education & Academic Learning",
+        "Technology & Digital Skills",
+        "Languages & Communication",
+        "Creative & Practical Skills",
+        "Career & Professional Skills",
+        "Business, Money & Entrepreneurship",
+        "Health, Fitness & Wellness",
+        "Life Skills (Adults)",
+    ],
+    6: [
+        "Career Advancement & Professional Development",
+        "Technology",
+        "Family & Parenting",
+        "Language Learning (Adults)",
+        "Practical Adult Life Skills",
+        "Business & Finance",
+        "Health & Personal Development",
+        "Creative, Cultural & Hobby Learning",
+        "Civic & Community Skills",
+    ],
+    7: [
+        "Health & Wellness",
+        "Mental & Social Learning",
+        "Technology for Seniors",
+        "Practical & Financial",
+        "Creative & Cultural",
+    ],
+}
+
 STOPWORDS = {"the", "and", "of", "a", "an", "to", "for", "in", "on", "at"}
 
 # ---------------------------------------------------------------------------
@@ -211,10 +295,22 @@ def trim(text: str, limit: int = 32) -> str:
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "\u2026"
 
 
+def to_chart_order(stage_no: int, categories: list[dict]) -> list[dict]:
+    """Sort a stage's categories into the flowchart's stage-sheet order.
+
+    Titles unknown to ``CHART_ORDER`` keep their relative order at the end so
+    a source-file addition can never crash the generator; ``verify()`` reports
+    any such drift as an error.
+    """
+    chart = CHART_ORDER.get(stage_no, [])
+    position = {title: i for i, title in enumerate(chart)}
+    return sorted(categories, key=lambda c: position.get(c["title"], len(chart)))
+
+
 def build_shelf(stage: dict, meta: tuple) -> dict:
     stage_no, shelf_id, letter, shelf_name, tagline, colour, subtitle = meta
     books = []
-    for cat in stage["categories"]:
+    for cat in to_chart_order(stage_no, stage["categories"]):
         skills = cat["skills"]
         minutes = [chapter_minutes(s) for s in skills]
         chapters = [
@@ -286,6 +382,18 @@ def verify(doc: dict) -> list[str]:
             errors.append(
                 f"stage {shelf['stage']}: expected {expected} categories, "
                 f"got {shelf['categoryCount']}"
+            )
+        chart = CHART_ORDER.get(shelf["stage"], [])
+        titles = [b["title"] for b in shelf["books"]]
+        if titles != chart:
+            errors.append(
+                f"stage {shelf['stage']}: category order does not match the "
+                f"learning-pathways flowchart"
+            )
+        if len(chart) != expected:
+            errors.append(
+                f"CHART_ORDER stage {shelf['stage']}: expected {expected} titles, "
+                f"got {len(chart)}"
             )
         for book in shelf["books"]:
             if book["videoCount"] < 1:

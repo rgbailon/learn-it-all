@@ -19,9 +19,13 @@ import com.example.learnitall.ui.DetailsActivity
 import kotlin.math.ceil
 
 /**
- * The library wall. One fragment class, three modes:
- *   - HOME:      continue strip + allowed shelves (first 5 books per rail)
- *   - LIBRARY:   every allowed book + cross-cutting index + domains
+ * The library wall. One fragment class, three modes, both following the
+ * learning-pathways flowchart:
+ *   - HOME:      continue strip + the active age's full stage sheet, previews
+ *                of the other stages, then the strands that run through every
+ *                stage
+ *   - LIBRARY:   every allowed stage sheet + the cross-cutting strands +
+ *                the topics-by-domain index
  *   - MY_SHELF:  continue strip + books saved by the active profile
  */
 class WallFragment : Fragment(), WallListener {
@@ -80,16 +84,19 @@ class WallFragment : Fragment(), WallListener {
         when (mode) {
             Mode.HOME -> {
                 buildContinue(app.progress.current(profile.id))?.let { entries.add(it) }
-                // The active age shows EVERY related topic, grouped by subject.
+                // The active age opens its full stage sheet; the other stages
+                // follow as previews (flowchart page 1: stage flow, then the
+                // strands that run through every stage).
                 val activeShelf = allowed.firstOrNull { it.stage == profile.stage }
                 if (activeShelf != null) {
-                    entries.addAll(groupedSections(activeShelf, limit = 0, bedtime))
+                    entries.addAll(stageSheet(activeShelf, limit = 0, bedtime))
                     allowed.filter { it.id != activeShelf.id }.forEach {
-                        entries.addAll(groupedSections(it, limit = 5, bedtime))
+                        entries.addAll(stageSheet(it, limit = 5, bedtime))
                     }
                 } else {
-                    allowed.forEach { entries.addAll(groupedSections(it, limit = 5, bedtime)) }
+                    allowed.forEach { entries.addAll(stageSheet(it, limit = 5, bedtime)) }
                 }
+                entries.addAll(crossCuttingSection(bedtime))
             }
 
             Mode.LIBRARY -> {
@@ -97,10 +104,10 @@ class WallFragment : Fragment(), WallListener {
                 if (filter != null) {
                     val shelf = ContentRepository.shelf(filter)
                     if (shelf != null && allowed.any { it.id == filter }) {
-                        entries.addAll(groupedSections(shelf, limit = 0, bedtime))
+                        entries.addAll(stageSheet(shelf, limit = 0, bedtime))
                     }
                 } else {
-                    allowed.forEach { entries.addAll(groupedSections(it, limit = 0, bedtime)) }
+                    allowed.forEach { entries.addAll(stageSheet(it, limit = 0, bedtime)) }
                     entries.addAll(crossCuttingSection(bedtime))
                     entries.addAll(domainRows())
                 }
@@ -140,66 +147,32 @@ class WallFragment : Fragment(), WallListener {
     }
 
     /**
-     * One section per school-subject group so an age reads like a
-     * curriculum (Core Academics, STEM, Arts, …) instead of a flat list.
+     * One stage sheet per age shelf, laid out exactly like the
+     * learning-pathways flowchart: the header ("Stage N: … | Ages … | N
+     * learning categories"), the EXPLORE ONE OR MORE DOMAINS pill, then every
+     * category of that stage in the chart's order with its topic-count badge.
      */
-    private fun groupedSections(
+    private fun stageSheet(
         shelf: com.example.learnitall.data.AgeShelf,
         limit: Int,
         bedtime: Boolean,
-    ): List<WallEntry.SectionEntry> {
+    ): List<WallEntry> {
         val books = if (limit > 0) shelf.books.take(limit) else shelf.books
-        val grouped = LinkedHashMap<String, MutableList<com.example.learnitall.data.BookPlaylist>>()
-        for (book in books) {
-            grouped.getOrPut(subjectGroup(book.title)) { mutableListOf() }.add(book)
-        }
-        return GROUP_ORDER.mapNotNull { name ->
-            val list = grouped[name] ?: return@mapNotNull null
+        return listOf(
             WallEntry.SectionEntry(
                 shelfId = shelf.id,
-                title = name,
-                subtitle = "AGES ${shelf.ageLabel} · ${shelf.profileName} · " +
-                    "${list.size} subject${if (list.size == 1) "" else "s"}",
+                title = getString(R.string.stage_header, shelf.stage, shelf.title),
+                subtitle = getString(
+                    R.string.stage_meta,
+                    shelf.ageLabel,
+                    shelf.categoryCount,
+                ),
                 color = shelf.color,
-                cards = list.map { toCard(it, shelf) },
+                cards = books.map { toCard(it, shelf) },
                 bedtime = bedtime,
+                explore = getString(R.string.explore_domains),
             )
-        }
-    }
-
-    /** Map a book (category from the text file) to a school-subject group. */
-    private fun subjectGroup(title: String): String {
-        val t = title.lowercase()
-        fun any(vararg keys: String) = keys.any { t.contains(it) }
-        return when {
-            any(
-                "math", "science", "humanit", "social studies", "higher education",
-                "academic", "language & literacy", "language & literature",
-                "language & communication",
-            ) -> "CORE ACADEMICS"
-
-            any("technology", "coding", "computing", "digital", "computer") ->
-                "STEM & TECHNOLOGY"
-
-            any("language", "bilingual", "spanish", "french", "german", "mandarin") ->
-                "LANGUAGES"
-
-            any("art", "creativ", "media", "design", "hobby") -> "ARTS & MEDIA"
-
-            any("health", "sport", "fitness", "physical", "wellness", "motor skills") ->
-                "HEALTH & SPORTS"
-
-            any("business", "money", "career", "financ", "entrepreneur", "professional") ->
-                "BUSINESS & MONEY"
-
-            any(
-                "life skill", "life &", "social-emotional", "social & emotional",
-                "character", "enrichment", "special interest", "parenting", "mental",
-                "leadership", "civic", "community", "family", "personal development",
-            ) -> "LIFE & PERSONAL"
-
-            else -> "PRACTICAL & LIFE"
-        }
+        )
     }
 
     private fun crossCuttingSection(bedtime: Boolean): List<WallEntry> {
@@ -250,6 +223,7 @@ class WallFragment : Fragment(), WallListener {
             durationTag = "${book.minutesMin}-${book.minutesMax}m",
             color = resolvedShelf?.color ?: 0xFF4EA8FF.toInt(),
             bookId = book.id,
+            topicCount = book.videoCount,
         )
     }
 
@@ -306,18 +280,6 @@ class WallFragment : Fragment(), WallListener {
     companion object {
         private const val ARG_MODE = "mode"
         private const val ARG_SHELF = "shelf"
-
-        /** School-subject groups, in curriculum order. */
-        private val GROUP_ORDER = listOf(
-            "CORE ACADEMICS",
-            "STEM & TECHNOLOGY",
-            "LANGUAGES",
-            "ARTS & MEDIA",
-            "HEALTH & SPORTS",
-            "BUSINESS & MONEY",
-            "LIFE & PERSONAL",
-            "PRACTICAL & LIFE",
-        )
 
         fun newInstance(mode: Mode, shelfId: String? = null): WallFragment =
             WallFragment().apply {

@@ -117,7 +117,11 @@ class DetailsActivity : ImmersiveActivity() {
         val chaptersTitle: TextView = findViewById(R.id.chapters_title)
         chaptersTitle.text = getString(R.string.chapters_title, book.title)
         val chaptersSub: TextView = findViewById(R.id.chapters_sub)
-        chaptersSub.text = getString(R.string.chapters_sub, shelf.profileName)
+        // Chart category card: the topic count leads the line.
+        chaptersSub.text = getString(
+            R.string.chapters_sub,
+            getString(R.string.topics_count, book.videoCount),
+        )
 
         val list = findViewById<RecyclerView>(R.id.chapter_list)
         list.layoutManager = LinearLayoutManager(this)

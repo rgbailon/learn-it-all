@@ -21,6 +21,8 @@ sealed class WallEntry {
         val color: Int,
         val cards: List<CardItem>,
         val bedtime: Boolean,
+        /** Pill shown above the cards, e.g. "EXPLORE ONE OR MORE DOMAINS". */
+        val explore: String? = null,
     ) : WallEntry()
 
     data class RefEntry(
@@ -103,6 +105,7 @@ class WallAdapter(private val listener: WallListener) :
         private val dot: View = itemView.findViewById(R.id.section_dot)
         private val title: TextView = itemView.findViewById(R.id.section_title)
         private val subtitle: TextView = itemView.findViewById(R.id.section_subtitle)
+        private val explore: TextView = itemView.findViewById(R.id.section_explore)
         private val seeAll: TextView = itemView.findViewById(R.id.section_see_all)
         private val books: RecyclerView = itemView.findViewById(R.id.section_books)
 
@@ -117,6 +120,15 @@ class WallAdapter(private val listener: WallListener) :
             subtitle.text = entry.subtitle
             subtitle.visibility =
                 if (entry.subtitle.isEmpty()) View.GONE else View.VISIBLE
+
+            if (entry.explore.isNullOrEmpty()) {
+                explore.visibility = View.GONE
+            } else {
+                explore.visibility = View.VISIBLE
+                explore.text = entry.explore
+                explore.backgroundTintList =
+                    android.content.res.ColorStateList.valueOf(entry.color)
+            }
 
             if (entry.shelfId != null) {
                 seeAll.visibility = View.VISIBLE

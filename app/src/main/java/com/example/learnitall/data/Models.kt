@@ -103,4 +103,6 @@ data class CardItem(
     val color: Int,
     /** Null for non-playable reference cards (cross-cutting index). */
     val bookId: String?,
+    /** Topic count shown as the flowchart's category badge (0 = no badge). */
+    val topicCount: Int = 0,
 )
