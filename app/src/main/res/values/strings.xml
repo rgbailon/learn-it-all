@@ -18,6 +18,12 @@
     <string name="play">PLAY</string>
     <string name="details">DETAILS</string>
     <string name="see_all">See all &gt;</string>
+
+    <!-- Learning-pathways stage sheet (flowchart) -->
+    <string name="stage_header">Stage %1$d: %2$s</string>
+    <string name="stage_meta">Ages %1$s · %2$d learning categories</string>
+    <string name="explore_domains">EXPLORE ONE OR MORE DOMAINS</string>
+    <string name="topics_count">%1$d topics</string>
     <string name="hint_home">D-PAD  Move      OK  Play book      BACK  Home      +  My Shelf      MENU  Settings      *  Yellow ring = focus · Shelf cuts off = scroll down</string>
     <string name="hint_library">D-PAD  Move      OK  Play book      BACK  Home      +  My Shelf      *  Yellow ring = focus</string>
     <string name="hint_age_shelves">D-PAD  Move      OK  Pick a shelf door      BACK  Home      *  Grown-ups can add a PIN for teen / adult shelves</string>

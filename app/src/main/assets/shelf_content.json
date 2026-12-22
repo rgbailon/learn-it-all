@@ -115,6 +115,192 @@
           ]
         },
         {
+          "id": "s1-b4",
+          "number": 4,
+          "title": "Motor Skills & Physical Development",
+          "skill": "Fine motor skills (drawing, cut…",
+          "description": "Fine motor skills (drawing, cutting, building blocks). Gross motor skills (running, jumping, climbing).",
+          "skills": [
+            "Fine motor skills (drawing, cutting, building blocks)",
+            "Gross motor skills (running, jumping, climbing)",
+            "Hand-eye coordination"
+          ],
+          "decor": "M S P",
+          "videoCount": 5,
+          "minutesTotal": 28,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s1-b4-c1",
+              "number": 1,
+              "title": "Fine motor skills (drawing, cutting, building blocks)",
+              "minutes": 6,
+              "query": "Motor Skills & Physical Development Fine motor skills (drawing, cutting, building blocks) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b4-c2",
+              "number": 2,
+              "title": "Gross motor skills (running, jumping, climbing)",
+              "minutes": 6,
+              "query": "Motor Skills & Physical Development Gross motor skills (running, jumping, climbing) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b4-c3",
+              "number": 3,
+              "title": "Hand-eye coordination",
+              "minutes": 5,
+              "query": "Motor Skills & Physical Development Hand-eye coordination lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b4-c4",
+              "number": 4,
+              "title": "Pencil grip and scissor skills",
+              "minutes": 5,
+              "query": "Motor Skills & Physical Development Pencil grip and scissor skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b4-c5",
+              "number": 5,
+              "title": "Balance and movement / dance for toddlers",
+              "minutes": 6,
+              "query": "Motor Skills & Physical Development Balance and movement / dance for toddlers lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s1-b6",
+          "number": 6,
+          "title": "Social & Emotional Learning (Early)",
+          "skill": "Sharing, taking turns, and kind…",
+          "description": "Sharing, taking turns, and kindness. Naming feelings and emotions.",
+          "skills": [
+            "Sharing, taking turns, and kindness",
+            "Naming feelings and emotions",
+            "Making friends"
+          ],
+          "decor": "S E L",
+          "videoCount": 5,
+          "minutesTotal": 25,
+          "minutesMin": 4,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s1-b6-c1",
+              "number": 1,
+              "title": "Sharing, taking turns, and kindness",
+              "minutes": 5,
+              "query": "Social & Emotional Learning (Early) Sharing, taking turns, and kindness lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b6-c2",
+              "number": 2,
+              "title": "Naming feelings and emotions",
+              "minutes": 5,
+              "query": "Social & Emotional Learning (Early) Naming feelings and emotions lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b6-c3",
+              "number": 3,
+              "title": "Making friends",
+              "minutes": 4,
+              "query": "Social & Emotional Learning (Early) Making friends lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b6-c4",
+              "number": 4,
+              "title": "Independence (dressing, eating, toileting)",
+              "minutes": 6,
+              "query": "Social & Emotional Learning (Early) Independence (dressing, eating, toileting) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b6-c5",
+              "number": 5,
+              "title": "Manners and listening",
+              "minutes": 5,
+              "query": "Social & Emotional Learning (Early) Manners and listening lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s1-b8",
+          "number": 8,
+          "title": "Languages (Early Exposure)",
+          "skill": "Mother tongue / native language…",
+          "description": "Mother tongue / native language development. Second language exposure through play and songs.",
+          "skills": [
+            "Mother tongue / native language development",
+            "Second language exposure through play and songs",
+            "Bilingual vocabulary building"
+          ],
+          "decor": "L E E",
+          "videoCount": 3,
+          "minutesTotal": 17,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s1-b8-c1",
+              "number": 1,
+              "title": "Mother tongue / native language development",
+              "minutes": 6,
+              "query": "Languages (Early Exposure) Mother tongue / native language development lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b8-c2",
+              "number": 2,
+              "title": "Second language exposure through play and songs",
+              "minutes": 6,
+              "query": "Languages (Early Exposure) Second language exposure through play and songs lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s1-b8-c3",
+              "number": 3,
+              "title": "Bilingual vocabulary building",
+              "minutes": 5,
+              "query": "Languages (Early Exposure) Bilingual vocabulary building lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
           "id": "s1-b2",
           "number": 2,
           "title": "Math & Logic (Early)",
@@ -251,74 +437,6 @@
           ]
         },
         {
-          "id": "s1-b4",
-          "number": 4,
-          "title": "Motor Skills & Physical Development",
-          "skill": "Fine motor skills (drawing, cut…",
-          "description": "Fine motor skills (drawing, cutting, building blocks). Gross motor skills (running, jumping, climbing).",
-          "skills": [
-            "Fine motor skills (drawing, cutting, building blocks)",
-            "Gross motor skills (running, jumping, climbing)",
-            "Hand-eye coordination"
-          ],
-          "decor": "M S P",
-          "videoCount": 5,
-          "minutesTotal": 28,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s1-b4-c1",
-              "number": 1,
-              "title": "Fine motor skills (drawing, cutting, building blocks)",
-              "minutes": 6,
-              "query": "Motor Skills & Physical Development Fine motor skills (drawing, cutting, building blocks) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b4-c2",
-              "number": 2,
-              "title": "Gross motor skills (running, jumping, climbing)",
-              "minutes": 6,
-              "query": "Motor Skills & Physical Development Gross motor skills (running, jumping, climbing) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b4-c3",
-              "number": 3,
-              "title": "Hand-eye coordination",
-              "minutes": 5,
-              "query": "Motor Skills & Physical Development Hand-eye coordination lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b4-c4",
-              "number": 4,
-              "title": "Pencil grip and scissor skills",
-              "minutes": 5,
-              "query": "Motor Skills & Physical Development Pencil grip and scissor skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b4-c5",
-              "number": 5,
-              "title": "Balance and movement / dance for toddlers",
-              "minutes": 6,
-              "query": "Motor Skills & Physical Development Balance and movement / dance for toddlers lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s1-b5",
           "number": 5,
           "title": "Arts & Creativity (Early)",
@@ -396,74 +514,6 @@
           ]
         },
         {
-          "id": "s1-b6",
-          "number": 6,
-          "title": "Social & Emotional Learning (Early)",
-          "skill": "Sharing, taking turns, and kind…",
-          "description": "Sharing, taking turns, and kindness. Naming feelings and emotions.",
-          "skills": [
-            "Sharing, taking turns, and kindness",
-            "Naming feelings and emotions",
-            "Making friends"
-          ],
-          "decor": "S E L",
-          "videoCount": 5,
-          "minutesTotal": 25,
-          "minutesMin": 4,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s1-b6-c1",
-              "number": 1,
-              "title": "Sharing, taking turns, and kindness",
-              "minutes": 5,
-              "query": "Social & Emotional Learning (Early) Sharing, taking turns, and kindness lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b6-c2",
-              "number": 2,
-              "title": "Naming feelings and emotions",
-              "minutes": 5,
-              "query": "Social & Emotional Learning (Early) Naming feelings and emotions lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b6-c3",
-              "number": 3,
-              "title": "Making friends",
-              "minutes": 4,
-              "query": "Social & Emotional Learning (Early) Making friends lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b6-c4",
-              "number": 4,
-              "title": "Independence (dressing, eating, toileting)",
-              "minutes": 6,
-              "query": "Social & Emotional Learning (Early) Independence (dressing, eating, toileting) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b6-c5",
-              "number": 5,
-              "title": "Manners and listening",
-              "minutes": 5,
-              "query": "Social & Emotional Learning (Early) Manners and listening lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s1-b7",
           "number": 7,
           "title": "Life Skills (Early)",
@@ -508,56 +558,6 @@
               "title": "Cleaning up and organizing toys",
               "minutes": 5,
               "query": "Life Skills (Early) Cleaning up and organizing toys lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s1-b8",
-          "number": 8,
-          "title": "Languages (Early Exposure)",
-          "skill": "Mother tongue / native language…",
-          "description": "Mother tongue / native language development. Second language exposure through play and songs.",
-          "skills": [
-            "Mother tongue / native language development",
-            "Second language exposure through play and songs",
-            "Bilingual vocabulary building"
-          ],
-          "decor": "L E E",
-          "videoCount": 3,
-          "minutesTotal": 17,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s1-b8-c1",
-              "number": 1,
-              "title": "Mother tongue / native language development",
-              "minutes": 6,
-              "query": "Languages (Early Exposure) Mother tongue / native language development lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b8-c2",
-              "number": 2,
-              "title": "Second language exposure through play and songs",
-              "minutes": 6,
-              "query": "Languages (Early Exposure) Second language exposure through play and songs lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s1-b8-c3",
-              "number": 3,
-              "title": "Bilingual vocabulary building",
-              "minutes": 5,
-              "query": "Languages (Early Exposure) Bilingual vocabulary building lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -668,6 +668,355 @@
           ]
         },
         {
+          "id": "s2-b3",
+          "number": 3,
+          "title": "Science",
+          "skill": "Life science (humans, animals,…",
+          "description": "Life science (humans, animals, plants, ecosystems). Physical science (forces, electricity, magnets, light).",
+          "skills": [
+            "Life science (humans, animals, plants, ecosystems)",
+            "Physical science (forces, electricity, magnets, light)",
+            "Earth science (rocks, water cycle, solar system)"
+          ],
+          "decor": "S C I",
+          "videoCount": 5,
+          "minutesTotal": 30,
+          "minutesMin": 6,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s2-b3-c1",
+              "number": 1,
+              "title": "Life science (humans, animals, plants, ecosystems)",
+              "minutes": 6,
+              "query": "Science Life science (humans, animals, plants, ecosystems) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b3-c2",
+              "number": 2,
+              "title": "Physical science (forces, electricity, magnets, light)",
+              "minutes": 6,
+              "query": "Science Physical science (forces, electricity, magnets, light) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b3-c3",
+              "number": 3,
+              "title": "Earth science (rocks, water cycle, solar system)",
+              "minutes": 6,
+              "query": "Science Earth science (rocks, water cycle, solar system) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b3-c4",
+              "number": 4,
+              "title": "Simple experiments and scientific method",
+              "minutes": 6,
+              "query": "Science Simple experiments and scientific method lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b3-c5",
+              "number": 5,
+              "title": "Technology appreciation / how things work",
+              "minutes": 6,
+              "query": "Science Technology appreciation / how things work lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s2-b6",
+          "number": 6,
+          "title": "Arts & Creativity",
+          "skill": "Drawing, painting, and sculpture",
+          "description": "Drawing, painting, and sculpture. Crafts and DIY projects.",
+          "skills": [
+            "Drawing, painting, and sculpture",
+            "Crafts and DIY projects",
+            "Music (singing, rhythm, simple instruments)"
+          ],
+          "decor": "A R T",
+          "videoCount": 6,
+          "minutesTotal": 29,
+          "minutesMin": 4,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s2-b6-c1",
+              "number": 1,
+              "title": "Drawing, painting, and sculpture",
+              "minutes": 5,
+              "query": "Arts & Creativity Drawing, painting, and sculpture lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b6-c2",
+              "number": 2,
+              "title": "Crafts and DIY projects",
+              "minutes": 5,
+              "query": "Arts & Creativity Crafts and DIY projects lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b6-c3",
+              "number": 3,
+              "title": "Music (singing, rhythm, simple instruments)",
+              "minutes": 6,
+              "query": "Arts & Creativity Music (singing, rhythm, simple instruments) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b6-c4",
+              "number": 4,
+              "title": "Drama and role-play",
+              "minutes": 4,
+              "query": "Arts & Creativity Drama and role-play lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b6-c5",
+              "number": 5,
+              "title": "Photography basics",
+              "minutes": 4,
+              "query": "Arts & Creativity Photography basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b6-c6",
+              "number": 6,
+              "title": "Creative writing and storytelling",
+              "minutes": 5,
+              "query": "Arts & Creativity Creative writing and storytelling lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s2-b8",
+          "number": 8,
+          "title": "Languages",
+          "skill": "Native language mastery",
+          "description": "Native language mastery. Foreign/second language (Spanish, French, Mandarin, etc.).",
+          "skills": [
+            "Native language mastery",
+            "Foreign/second language (Spanish, French, Mandarin, etc.)",
+            "Vocabulary and conversation practice"
+          ],
+          "decor": "L A N",
+          "videoCount": 4,
+          "minutesTotal": 21,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s2-b8-c1",
+              "number": 1,
+              "title": "Native language mastery",
+              "minutes": 5,
+              "query": "Languages Native language mastery lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b8-c2",
+              "number": 2,
+              "title": "Foreign/second language (Spanish, French, Mandarin, etc.)",
+              "minutes": 6,
+              "query": "Languages Foreign/second language (Spanish, French, Mandarin, etc.) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b8-c3",
+              "number": 3,
+              "title": "Vocabulary and conversation practice",
+              "minutes": 5,
+              "query": "Languages Vocabulary and conversation practice lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b8-c4",
+              "number": 4,
+              "title": "Cultural language learning",
+              "minutes": 5,
+              "query": "Languages Cultural language learning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s2-b9",
+          "number": 9,
+          "title": "Social-Emotional & Character",
+          "skill": "Empathy and kindness",
+          "description": "Empathy and kindness. Conflict resolution.",
+          "skills": [
+            "Empathy and kindness",
+            "Conflict resolution",
+            "Teamwork and leadership (early)"
+          ],
+          "decor": "S E C",
+          "videoCount": 5,
+          "minutesTotal": 24,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s2-b9-c1",
+              "number": 1,
+              "title": "Empathy and kindness",
+              "minutes": 5,
+              "query": "Social-Emotional & Character Empathy and kindness lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b9-c2",
+              "number": 2,
+              "title": "Conflict resolution",
+              "minutes": 4,
+              "query": "Social-Emotional & Character Conflict resolution lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b9-c3",
+              "number": 3,
+              "title": "Teamwork and leadership (early)",
+              "minutes": 5,
+              "query": "Social-Emotional & Character Teamwork and leadership (early) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b9-c4",
+              "number": 4,
+              "title": "Growth mindset and perseverance",
+              "minutes": 5,
+              "query": "Social-Emotional & Character Growth mindset and perseverance lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b9-c5",
+              "number": 5,
+              "title": "Responsibility and homework habits",
+              "minutes": 5,
+              "query": "Social-Emotional & Character Responsibility and homework habits lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s2-b11",
+          "number": 11,
+          "title": "Special Interest / Enrichment",
+          "skill": "Chess and strategy games",
+          "description": "Chess and strategy games. Puzzles and brain teasers.",
+          "skills": [
+            "Chess and strategy games",
+            "Puzzles and brain teasers",
+            "Board games and card games"
+          ],
+          "decor": "S I E",
+          "videoCount": 6,
+          "minutesTotal": 29,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s2-b11-c1",
+              "number": 1,
+              "title": "Chess and strategy games",
+              "minutes": 5,
+              "query": "Special Interest / Enrichment Chess and strategy games lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b11-c2",
+              "number": 2,
+              "title": "Puzzles and brain teasers",
+              "minutes": 5,
+              "query": "Special Interest / Enrichment Puzzles and brain teasers lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b11-c3",
+              "number": 3,
+              "title": "Board games and card games",
+              "minutes": 5,
+              "query": "Special Interest / Enrichment Board games and card games lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b11-c4",
+              "number": 4,
+              "title": "Magic tricks and science tricks",
+              "minutes": 5,
+              "query": "Special Interest / Enrichment Magic tricks and science tricks lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b11-c5",
+              "number": 5,
+              "title": "Astronomy for kids (stars, planets)",
+              "minutes": 5,
+              "query": "Special Interest / Enrichment Astronomy for kids (stars, planets) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s2-b11-c6",
+              "number": 6,
+              "title": "Gardening for kids",
+              "minutes": 4,
+              "query": "Special Interest / Enrichment Gardening for kids lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
           "id": "s2-b2",
           "number": 2,
           "title": "Mathematics",
@@ -748,74 +1097,6 @@
               "title": "Money math",
               "minutes": 4,
               "query": "Mathematics Money math lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s2-b3",
-          "number": 3,
-          "title": "Science",
-          "skill": "Life science (humans, animals,…",
-          "description": "Life science (humans, animals, plants, ecosystems). Physical science (forces, electricity, magnets, light).",
-          "skills": [
-            "Life science (humans, animals, plants, ecosystems)",
-            "Physical science (forces, electricity, magnets, light)",
-            "Earth science (rocks, water cycle, solar system)"
-          ],
-          "decor": "S C I",
-          "videoCount": 5,
-          "minutesTotal": 30,
-          "minutesMin": 6,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s2-b3-c1",
-              "number": 1,
-              "title": "Life science (humans, animals, plants, ecosystems)",
-              "minutes": 6,
-              "query": "Science Life science (humans, animals, plants, ecosystems) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b3-c2",
-              "number": 2,
-              "title": "Physical science (forces, electricity, magnets, light)",
-              "minutes": 6,
-              "query": "Science Physical science (forces, electricity, magnets, light) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b3-c3",
-              "number": 3,
-              "title": "Earth science (rocks, water cycle, solar system)",
-              "minutes": 6,
-              "query": "Science Earth science (rocks, water cycle, solar system) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b3-c4",
-              "number": 4,
-              "title": "Simple experiments and scientific method",
-              "minutes": 6,
-              "query": "Science Simple experiments and scientific method lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b3-c5",
-              "number": 5,
-              "title": "Technology appreciation / how things work",
-              "minutes": 6,
-              "query": "Science Technology appreciation / how things work lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -958,83 +1239,6 @@
           ]
         },
         {
-          "id": "s2-b6",
-          "number": 6,
-          "title": "Arts & Creativity",
-          "skill": "Drawing, painting, and sculpture",
-          "description": "Drawing, painting, and sculpture. Crafts and DIY projects.",
-          "skills": [
-            "Drawing, painting, and sculpture",
-            "Crafts and DIY projects",
-            "Music (singing, rhythm, simple instruments)"
-          ],
-          "decor": "A R T",
-          "videoCount": 6,
-          "minutesTotal": 29,
-          "minutesMin": 4,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s2-b6-c1",
-              "number": 1,
-              "title": "Drawing, painting, and sculpture",
-              "minutes": 5,
-              "query": "Arts & Creativity Drawing, painting, and sculpture lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b6-c2",
-              "number": 2,
-              "title": "Crafts and DIY projects",
-              "minutes": 5,
-              "query": "Arts & Creativity Crafts and DIY projects lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b6-c3",
-              "number": 3,
-              "title": "Music (singing, rhythm, simple instruments)",
-              "minutes": 6,
-              "query": "Arts & Creativity Music (singing, rhythm, simple instruments) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b6-c4",
-              "number": 4,
-              "title": "Drama and role-play",
-              "minutes": 4,
-              "query": "Arts & Creativity Drama and role-play lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b6-c5",
-              "number": 5,
-              "title": "Photography basics",
-              "minutes": 4,
-              "query": "Arts & Creativity Photography basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b6-c6",
-              "number": 6,
-              "title": "Creative writing and storytelling",
-              "minutes": 5,
-              "query": "Arts & Creativity Creative writing and storytelling lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s2-b7",
           "number": 7,
           "title": "Physical Education & Sports",
@@ -1112,133 +1316,6 @@
           ]
         },
         {
-          "id": "s2-b8",
-          "number": 8,
-          "title": "Languages",
-          "skill": "Native language mastery",
-          "description": "Native language mastery. Foreign/second language (Spanish, French, Mandarin, etc.).",
-          "skills": [
-            "Native language mastery",
-            "Foreign/second language (Spanish, French, Mandarin, etc.)",
-            "Vocabulary and conversation practice"
-          ],
-          "decor": "L A N",
-          "videoCount": 4,
-          "minutesTotal": 21,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s2-b8-c1",
-              "number": 1,
-              "title": "Native language mastery",
-              "minutes": 5,
-              "query": "Languages Native language mastery lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b8-c2",
-              "number": 2,
-              "title": "Foreign/second language (Spanish, French, Mandarin, etc.)",
-              "minutes": 6,
-              "query": "Languages Foreign/second language (Spanish, French, Mandarin, etc.) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b8-c3",
-              "number": 3,
-              "title": "Vocabulary and conversation practice",
-              "minutes": 5,
-              "query": "Languages Vocabulary and conversation practice lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b8-c4",
-              "number": 4,
-              "title": "Cultural language learning",
-              "minutes": 5,
-              "query": "Languages Cultural language learning lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s2-b9",
-          "number": 9,
-          "title": "Social-Emotional & Character",
-          "skill": "Empathy and kindness",
-          "description": "Empathy and kindness. Conflict resolution.",
-          "skills": [
-            "Empathy and kindness",
-            "Conflict resolution",
-            "Teamwork and leadership (early)"
-          ],
-          "decor": "S E C",
-          "videoCount": 5,
-          "minutesTotal": 24,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s2-b9-c1",
-              "number": 1,
-              "title": "Empathy and kindness",
-              "minutes": 5,
-              "query": "Social-Emotional & Character Empathy and kindness lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b9-c2",
-              "number": 2,
-              "title": "Conflict resolution",
-              "minutes": 4,
-              "query": "Social-Emotional & Character Conflict resolution lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b9-c3",
-              "number": 3,
-              "title": "Teamwork and leadership (early)",
-              "minutes": 5,
-              "query": "Social-Emotional & Character Teamwork and leadership (early) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b9-c4",
-              "number": 4,
-              "title": "Growth mindset and perseverance",
-              "minutes": 5,
-              "query": "Social-Emotional & Character Growth mindset and perseverance lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b9-c5",
-              "number": 5,
-              "title": "Responsibility and homework habits",
-              "minutes": 5,
-              "query": "Social-Emotional & Character Responsibility and homework habits lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s2-b10",
           "number": 10,
           "title": "Life Skills (Kids)",
@@ -1310,83 +1387,6 @@
               "title": "Environmental care and recycling",
               "minutes": 5,
               "query": "Life Skills (Kids) Environmental care and recycling lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s2-b11",
-          "number": 11,
-          "title": "Special Interest / Enrichment",
-          "skill": "Chess and strategy games",
-          "description": "Chess and strategy games. Puzzles and brain teasers.",
-          "skills": [
-            "Chess and strategy games",
-            "Puzzles and brain teasers",
-            "Board games and card games"
-          ],
-          "decor": "S I E",
-          "videoCount": 6,
-          "minutesTotal": 29,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s2-b11-c1",
-              "number": 1,
-              "title": "Chess and strategy games",
-              "minutes": 5,
-              "query": "Special Interest / Enrichment Chess and strategy games lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b11-c2",
-              "number": 2,
-              "title": "Puzzles and brain teasers",
-              "minutes": 5,
-              "query": "Special Interest / Enrichment Puzzles and brain teasers lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b11-c3",
-              "number": 3,
-              "title": "Board games and card games",
-              "minutes": 5,
-              "query": "Special Interest / Enrichment Board games and card games lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b11-c4",
-              "number": 4,
-              "title": "Magic tricks and science tricks",
-              "minutes": 5,
-              "query": "Special Interest / Enrichment Magic tricks and science tricks lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b11-c5",
-              "number": 5,
-              "title": "Astronomy for kids (stars, planets)",
-              "minutes": 5,
-              "query": "Special Interest / Enrichment Astronomy for kids (stars, planets) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s2-b11-c6",
-              "number": 6,
-              "title": "Gardening for kids",
-              "minutes": 4,
-              "query": "Special Interest / Enrichment Gardening for kids lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -1479,74 +1479,6 @@
           ]
         },
         {
-          "id": "s3-b2",
-          "number": 2,
-          "title": "Mathematics",
-          "skill": "Pre-algebra and algebra basics",
-          "description": "Pre-algebra and algebra basics. Ratios, proportions, and integers.",
-          "skills": [
-            "Pre-algebra and algebra basics",
-            "Ratios, proportions, and integers",
-            "Geometry and angles"
-          ],
-          "decor": "M A T",
-          "videoCount": 5,
-          "minutesTotal": 24,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s3-b2-c1",
-              "number": 1,
-              "title": "Pre-algebra and algebra basics",
-              "minutes": 5,
-              "query": "Mathematics Pre-algebra and algebra basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b2-c2",
-              "number": 2,
-              "title": "Ratios, proportions, and integers",
-              "minutes": 5,
-              "query": "Mathematics Ratios, proportions, and integers lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b2-c3",
-              "number": 3,
-              "title": "Geometry and angles",
-              "minutes": 4,
-              "query": "Mathematics Geometry and angles lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b2-c4",
-              "number": 4,
-              "title": "Statistics and probability basics",
-              "minutes": 5,
-              "query": "Mathematics Statistics and probability basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b2-c5",
-              "number": 5,
-              "title": "Financial math introduction",
-              "minutes": 5,
-              "query": "Mathematics Financial math introduction lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s3-b3",
           "number": 3,
           "title": "Science",
@@ -1609,74 +1541,6 @@
               "title": "Coding in science / data collection",
               "minutes": 5,
               "query": "Science Coding in science / data collection lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s3-b4",
-          "number": 4,
-          "title": "Humanities",
-          "skill": "World history and ancient civil…",
-          "description": "World history and ancient civilizations. Geography and global issues.",
-          "skills": [
-            "World history and ancient civilizations",
-            "Geography and global issues",
-            "Civics and government systems"
-          ],
-          "decor": "H U M",
-          "videoCount": 5,
-          "minutesTotal": 27,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s3-b4-c1",
-              "number": 1,
-              "title": "World history and ancient civilizations",
-              "minutes": 5,
-              "query": "Humanities World history and ancient civilizations lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b4-c2",
-              "number": 2,
-              "title": "Geography and global issues",
-              "minutes": 5,
-              "query": "Humanities Geography and global issues lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b4-c3",
-              "number": 3,
-              "title": "Civics and government systems",
-              "minutes": 5,
-              "query": "Humanities Civics and government systems lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b4-c4",
-              "number": 4,
-              "title": "Economics introduction (supply/demand, markets)",
-              "minutes": 6,
-              "query": "Humanities Economics introduction (supply/demand, markets) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b4-c5",
-              "number": 5,
-              "title": "Philosophy for beginners (logic, ethics)",
-              "minutes": 6,
-              "query": "Humanities Philosophy for beginners (logic, ethics) lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -1763,6 +1627,260 @@
               "title": "Video editing and content creation",
               "minutes": 5,
               "query": "Technology & Coding Video editing and content creation lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s3-b8",
+          "number": 8,
+          "title": "Languages",
+          "skill": "Second/third language fluency b…",
+          "description": "Second/third language fluency building. Translation and conversation clubs.",
+          "skills": [
+            "Second/third language fluency building",
+            "Translation and conversation clubs",
+            "Language exams preparation (if applicable)"
+          ],
+          "decor": "L A N",
+          "videoCount": 3,
+          "minutesTotal": 16,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s3-b8-c1",
+              "number": 1,
+              "title": "Second/third language fluency building",
+              "minutes": 5,
+              "query": "Languages Second/third language fluency building lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b8-c2",
+              "number": 2,
+              "title": "Translation and conversation clubs",
+              "minutes": 5,
+              "query": "Languages Translation and conversation clubs lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b8-c3",
+              "number": 3,
+              "title": "Language exams preparation (if applicable)",
+              "minutes": 6,
+              "query": "Languages Language exams preparation (if applicable) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s3-b9",
+          "number": 9,
+          "title": "Social-Emotional & Leadership",
+          "skill": "Peer relationships and social s…",
+          "description": "Peer relationships and social skills. Leadership and teamwork projects.",
+          "skills": [
+            "Peer relationships and social skills",
+            "Leadership and teamwork projects",
+            "Study skills and organization"
+          ],
+          "decor": "S E L",
+          "videoCount": 5,
+          "minutesTotal": 26,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s3-b9-c1",
+              "number": 1,
+              "title": "Peer relationships and social skills",
+              "minutes": 5,
+              "query": "Social-Emotional & Leadership Peer relationships and social skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b9-c2",
+              "number": 2,
+              "title": "Leadership and teamwork projects",
+              "minutes": 5,
+              "query": "Social-Emotional & Leadership Leadership and teamwork projects lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b9-c3",
+              "number": 3,
+              "title": "Study skills and organization",
+              "minutes": 5,
+              "query": "Social-Emotional & Leadership Study skills and organization lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b9-c4",
+              "number": 4,
+              "title": "Emotional regulation and stress management",
+              "minutes": 6,
+              "query": "Social-Emotional & Leadership Emotional regulation and stress management lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b9-c5",
+              "number": 5,
+              "title": "Negotiation and communication styles",
+              "minutes": 5,
+              "query": "Social-Emotional & Leadership Negotiation and communication styles lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s3-b2",
+          "number": 2,
+          "title": "Mathematics",
+          "skill": "Pre-algebra and algebra basics",
+          "description": "Pre-algebra and algebra basics. Ratios, proportions, and integers.",
+          "skills": [
+            "Pre-algebra and algebra basics",
+            "Ratios, proportions, and integers",
+            "Geometry and angles"
+          ],
+          "decor": "M A T",
+          "videoCount": 5,
+          "minutesTotal": 24,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s3-b2-c1",
+              "number": 1,
+              "title": "Pre-algebra and algebra basics",
+              "minutes": 5,
+              "query": "Mathematics Pre-algebra and algebra basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b2-c2",
+              "number": 2,
+              "title": "Ratios, proportions, and integers",
+              "minutes": 5,
+              "query": "Mathematics Ratios, proportions, and integers lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b2-c3",
+              "number": 3,
+              "title": "Geometry and angles",
+              "minutes": 4,
+              "query": "Mathematics Geometry and angles lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b2-c4",
+              "number": 4,
+              "title": "Statistics and probability basics",
+              "minutes": 5,
+              "query": "Mathematics Statistics and probability basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b2-c5",
+              "number": 5,
+              "title": "Financial math introduction",
+              "minutes": 5,
+              "query": "Mathematics Financial math introduction lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s3-b4",
+          "number": 4,
+          "title": "Humanities",
+          "skill": "World history and ancient civil…",
+          "description": "World history and ancient civilizations. Geography and global issues.",
+          "skills": [
+            "World history and ancient civilizations",
+            "Geography and global issues",
+            "Civics and government systems"
+          ],
+          "decor": "H U M",
+          "videoCount": 5,
+          "minutesTotal": 27,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s3-b4-c1",
+              "number": 1,
+              "title": "World history and ancient civilizations",
+              "minutes": 5,
+              "query": "Humanities World history and ancient civilizations lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b4-c2",
+              "number": 2,
+              "title": "Geography and global issues",
+              "minutes": 5,
+              "query": "Humanities Geography and global issues lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b4-c3",
+              "number": 3,
+              "title": "Civics and government systems",
+              "minutes": 5,
+              "query": "Humanities Civics and government systems lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b4-c4",
+              "number": 4,
+              "title": "Economics introduction (supply/demand, markets)",
+              "minutes": 6,
+              "query": "Humanities Economics introduction (supply/demand, markets) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s3-b4-c5",
+              "number": 5,
+              "title": "Philosophy for beginners (logic, ethics)",
+              "minutes": 6,
+              "query": "Humanities Philosophy for beginners (logic, ethics) lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -1908,124 +2026,6 @@
               "title": "Sex education basics (age-appropriate, school/family guided)",
               "minutes": 7,
               "query": "Sports & Health Sex education basics (age-appropriate, school/family guided) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s3-b8",
-          "number": 8,
-          "title": "Languages",
-          "skill": "Second/third language fluency b…",
-          "description": "Second/third language fluency building. Translation and conversation clubs.",
-          "skills": [
-            "Second/third language fluency building",
-            "Translation and conversation clubs",
-            "Language exams preparation (if applicable)"
-          ],
-          "decor": "L A N",
-          "videoCount": 3,
-          "minutesTotal": 16,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s3-b8-c1",
-              "number": 1,
-              "title": "Second/third language fluency building",
-              "minutes": 5,
-              "query": "Languages Second/third language fluency building lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b8-c2",
-              "number": 2,
-              "title": "Translation and conversation clubs",
-              "minutes": 5,
-              "query": "Languages Translation and conversation clubs lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b8-c3",
-              "number": 3,
-              "title": "Language exams preparation (if applicable)",
-              "minutes": 6,
-              "query": "Languages Language exams preparation (if applicable) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s3-b9",
-          "number": 9,
-          "title": "Social-Emotional & Leadership",
-          "skill": "Peer relationships and social s…",
-          "description": "Peer relationships and social skills. Leadership and teamwork projects.",
-          "skills": [
-            "Peer relationships and social skills",
-            "Leadership and teamwork projects",
-            "Study skills and organization"
-          ],
-          "decor": "S E L",
-          "videoCount": 5,
-          "minutesTotal": 26,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s3-b9-c1",
-              "number": 1,
-              "title": "Peer relationships and social skills",
-              "minutes": 5,
-              "query": "Social-Emotional & Leadership Peer relationships and social skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b9-c2",
-              "number": 2,
-              "title": "Leadership and teamwork projects",
-              "minutes": 5,
-              "query": "Social-Emotional & Leadership Leadership and teamwork projects lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b9-c3",
-              "number": 3,
-              "title": "Study skills and organization",
-              "minutes": 5,
-              "query": "Social-Emotional & Leadership Study skills and organization lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b9-c4",
-              "number": 4,
-              "title": "Emotional regulation and stress management",
-              "minutes": 6,
-              "query": "Social-Emotional & Leadership Emotional regulation and stress management lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s3-b9-c5",
-              "number": 5,
-              "title": "Negotiation and communication styles",
-              "minutes": 5,
-              "query": "Social-Emotional & Leadership Negotiation and communication styles lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -2195,83 +2195,6 @@
           ]
         },
         {
-          "id": "s4-b2",
-          "number": 2,
-          "title": "Mathematics",
-          "skill": "Algebra I & II",
-          "description": "Algebra I & II. Geometry (advanced).",
-          "skills": [
-            "Algebra I & II",
-            "Geometry (advanced)",
-            "Trigonometry"
-          ],
-          "decor": "M A T",
-          "videoCount": 6,
-          "minutesTotal": 27,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s4-b2-c1",
-              "number": 1,
-              "title": "Algebra I & II",
-              "minutes": 4,
-              "query": "Mathematics Algebra I & II lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b2-c2",
-              "number": 2,
-              "title": "Geometry (advanced)",
-              "minutes": 4,
-              "query": "Mathematics Geometry (advanced) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b2-c3",
-              "number": 3,
-              "title": "Trigonometry",
-              "minutes": 4,
-              "query": "Mathematics Trigonometry lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b2-c4",
-              "number": 4,
-              "title": "Pre-calculus / Calculus introduction",
-              "minutes": 5,
-              "query": "Mathematics Pre-calculus / Calculus introduction lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b2-c5",
-              "number": 5,
-              "title": "Statistics and data science basics",
-              "minutes": 5,
-              "query": "Mathematics Statistics and data science basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b2-c6",
-              "number": 6,
-              "title": "Financial mathematics",
-              "minutes": 5,
-              "query": "Mathematics Financial mathematics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s4-b3",
           "number": 3,
           "title": "Science",
@@ -2334,83 +2257,6 @@
               "title": "Computer science theory",
               "minutes": 5,
               "query": "Science Computer science theory lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s4-b4",
-          "number": 4,
-          "title": "Humanities & Social Sciences",
-          "skill": "Modern world history and politi…",
-          "description": "Modern world history and politics. Psychology introduction.",
-          "skills": [
-            "Modern world history and politics",
-            "Psychology introduction",
-            "Sociology"
-          ],
-          "decor": "H S S",
-          "videoCount": 6,
-          "minutesTotal": 29,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s4-b4-c1",
-              "number": 1,
-              "title": "Modern world history and politics",
-              "minutes": 5,
-              "query": "Humanities & Social Sciences Modern world history and politics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b4-c2",
-              "number": 2,
-              "title": "Psychology introduction",
-              "minutes": 5,
-              "query": "Humanities & Social Sciences Psychology introduction lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b4-c3",
-              "number": 3,
-              "title": "Sociology",
-              "minutes": 4,
-              "query": "Humanities & Social Sciences Sociology lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b4-c4",
-              "number": 4,
-              "title": "Economics (micro and macro)",
-              "minutes": 5,
-              "query": "Humanities & Social Sciences Economics (micro and macro) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b4-c5",
-              "number": 5,
-              "title": "Law and civics (rights, constitutions)",
-              "minutes": 5,
-              "query": "Humanities & Social Sciences Law and civics (rights, constitutions) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b4-c6",
-              "number": 6,
-              "title": "Religion and philosophy studies",
-              "minutes": 5,
-              "query": "Humanities & Social Sciences Religion and philosophy studies lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -2506,6 +2352,323 @@
               "title": "3D modeling and printing",
               "minutes": 5,
               "query": "Technology & Computing 3D modeling and printing lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s4-b8",
+          "number": 8,
+          "title": "Sports, Health & Wellness",
+          "skill": "Advanced sports training and co…",
+          "description": "Advanced sports training and competition. Gym and fitness programming.",
+          "skills": [
+            "Advanced sports training and competition",
+            "Gym and fitness programming",
+            "Nutrition planning"
+          ],
+          "decor": "S H W",
+          "videoCount": 6,
+          "minutesTotal": 30,
+          "minutesMin": 4,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s4-b8-c1",
+              "number": 1,
+              "title": "Advanced sports training and competition",
+              "minutes": 6,
+              "query": "Sports, Health & Wellness Advanced sports training and competition lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b8-c2",
+              "number": 2,
+              "title": "Gym and fitness programming",
+              "minutes": 5,
+              "query": "Sports, Health & Wellness Gym and fitness programming lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b8-c3",
+              "number": 3,
+              "title": "Nutrition planning",
+              "minutes": 4,
+              "query": "Sports, Health & Wellness Nutrition planning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b8-c4",
+              "number": 4,
+              "title": "Mental health and resilience",
+              "minutes": 5,
+              "query": "Sports, Health & Wellness Mental health and resilience lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b8-c5",
+              "number": 5,
+              "title": "Yoga, meditation, and mindfulness",
+              "minutes": 5,
+              "query": "Sports, Health & Wellness Yoga, meditation, and mindfulness lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b8-c6",
+              "number": 6,
+              "title": "First aid and CPR certification",
+              "minutes": 5,
+              "query": "Sports, Health & Wellness First aid and CPR certification lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s4-b10",
+          "number": 10,
+          "title": "Career & College Preparation",
+          "skill": "Career research and planning",
+          "description": "Career research and planning. Resume and CV writing.",
+          "skills": [
+            "Career research and planning",
+            "Resume and CV writing",
+            "Internships and volunteer work"
+          ],
+          "decor": "C C P",
+          "videoCount": 7,
+          "minutesTotal": 34,
+          "minutesMin": 4,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s4-b10-c1",
+              "number": 1,
+              "title": "Career research and planning",
+              "minutes": 5,
+              "query": "Career & College Preparation Career research and planning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c2",
+              "number": 2,
+              "title": "Resume and CV writing",
+              "minutes": 5,
+              "query": "Career & College Preparation Resume and CV writing lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c3",
+              "number": 3,
+              "title": "Internships and volunteer work",
+              "minutes": 5,
+              "query": "Career & College Preparation Internships and volunteer work lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c4",
+              "number": 4,
+              "title": "College/university applications and essays",
+              "minutes": 6,
+              "query": "Career & College Preparation College/university applications and essays lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c5",
+              "number": 5,
+              "title": "Scholarship research",
+              "minutes": 5,
+              "query": "Career & College Preparation Scholarship research lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c6",
+              "number": 6,
+              "title": "Interview skills",
+              "minutes": 4,
+              "query": "Career & College Preparation Interview skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b10-c7",
+              "number": 7,
+              "title": "Portfolio building",
+              "minutes": 4,
+              "query": "Career & College Preparation Portfolio building lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s4-b2",
+          "number": 2,
+          "title": "Mathematics",
+          "skill": "Algebra I & II",
+          "description": "Algebra I & II. Geometry (advanced).",
+          "skills": [
+            "Algebra I & II",
+            "Geometry (advanced)",
+            "Trigonometry"
+          ],
+          "decor": "M A T",
+          "videoCount": 6,
+          "minutesTotal": 27,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s4-b2-c1",
+              "number": 1,
+              "title": "Algebra I & II",
+              "minutes": 4,
+              "query": "Mathematics Algebra I & II lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b2-c2",
+              "number": 2,
+              "title": "Geometry (advanced)",
+              "minutes": 4,
+              "query": "Mathematics Geometry (advanced) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b2-c3",
+              "number": 3,
+              "title": "Trigonometry",
+              "minutes": 4,
+              "query": "Mathematics Trigonometry lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b2-c4",
+              "number": 4,
+              "title": "Pre-calculus / Calculus introduction",
+              "minutes": 5,
+              "query": "Mathematics Pre-calculus / Calculus introduction lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b2-c5",
+              "number": 5,
+              "title": "Statistics and data science basics",
+              "minutes": 5,
+              "query": "Mathematics Statistics and data science basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b2-c6",
+              "number": 6,
+              "title": "Financial mathematics",
+              "minutes": 5,
+              "query": "Mathematics Financial mathematics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s4-b4",
+          "number": 4,
+          "title": "Humanities & Social Sciences",
+          "skill": "Modern world history and politi…",
+          "description": "Modern world history and politics. Psychology introduction.",
+          "skills": [
+            "Modern world history and politics",
+            "Psychology introduction",
+            "Sociology"
+          ],
+          "decor": "H S S",
+          "videoCount": 6,
+          "minutesTotal": 29,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s4-b4-c1",
+              "number": 1,
+              "title": "Modern world history and politics",
+              "minutes": 5,
+              "query": "Humanities & Social Sciences Modern world history and politics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b4-c2",
+              "number": 2,
+              "title": "Psychology introduction",
+              "minutes": 5,
+              "query": "Humanities & Social Sciences Psychology introduction lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b4-c3",
+              "number": 3,
+              "title": "Sociology",
+              "minutes": 4,
+              "query": "Humanities & Social Sciences Sociology lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b4-c4",
+              "number": 4,
+              "title": "Economics (micro and macro)",
+              "minutes": 5,
+              "query": "Humanities & Social Sciences Economics (micro and macro) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b4-c5",
+              "number": 5,
+              "title": "Law and civics (rights, constitutions)",
+              "minutes": 5,
+              "query": "Humanities & Social Sciences Law and civics (rights, constitutions) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s4-b4-c6",
+              "number": 6,
+              "title": "Religion and philosophy studies",
+              "minutes": 5,
+              "query": "Humanities & Social Sciences Religion and philosophy studies lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -2657,83 +2820,6 @@
           ]
         },
         {
-          "id": "s4-b8",
-          "number": 8,
-          "title": "Sports, Health & Wellness",
-          "skill": "Advanced sports training and co…",
-          "description": "Advanced sports training and competition. Gym and fitness programming.",
-          "skills": [
-            "Advanced sports training and competition",
-            "Gym and fitness programming",
-            "Nutrition planning"
-          ],
-          "decor": "S H W",
-          "videoCount": 6,
-          "minutesTotal": 30,
-          "minutesMin": 4,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s4-b8-c1",
-              "number": 1,
-              "title": "Advanced sports training and competition",
-              "minutes": 6,
-              "query": "Sports, Health & Wellness Advanced sports training and competition lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b8-c2",
-              "number": 2,
-              "title": "Gym and fitness programming",
-              "minutes": 5,
-              "query": "Sports, Health & Wellness Gym and fitness programming lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b8-c3",
-              "number": 3,
-              "title": "Nutrition planning",
-              "minutes": 4,
-              "query": "Sports, Health & Wellness Nutrition planning lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b8-c4",
-              "number": 4,
-              "title": "Mental health and resilience",
-              "minutes": 5,
-              "query": "Sports, Health & Wellness Mental health and resilience lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b8-c5",
-              "number": 5,
-              "title": "Yoga, meditation, and mindfulness",
-              "minutes": 5,
-              "query": "Sports, Health & Wellness Yoga, meditation, and mindfulness lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b8-c6",
-              "number": 6,
-              "title": "First aid and CPR certification",
-              "minutes": 5,
-              "query": "Sports, Health & Wellness First aid and CPR certification lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s4-b9",
           "number": 9,
           "title": "Languages",
@@ -2778,92 +2864,6 @@
               "title": "Professional/technical vocabulary",
               "minutes": 5,
               "query": "Languages Professional/technical vocabulary lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s4-b10",
-          "number": 10,
-          "title": "Career & College Preparation",
-          "skill": "Career research and planning",
-          "description": "Career research and planning. Resume and CV writing.",
-          "skills": [
-            "Career research and planning",
-            "Resume and CV writing",
-            "Internships and volunteer work"
-          ],
-          "decor": "C C P",
-          "videoCount": 7,
-          "minutesTotal": 34,
-          "minutesMin": 4,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s4-b10-c1",
-              "number": 1,
-              "title": "Career research and planning",
-              "minutes": 5,
-              "query": "Career & College Preparation Career research and planning lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c2",
-              "number": 2,
-              "title": "Resume and CV writing",
-              "minutes": 5,
-              "query": "Career & College Preparation Resume and CV writing lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c3",
-              "number": 3,
-              "title": "Internships and volunteer work",
-              "minutes": 5,
-              "query": "Career & College Preparation Internships and volunteer work lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c4",
-              "number": 4,
-              "title": "College/university applications and essays",
-              "minutes": 6,
-              "query": "Career & College Preparation College/university applications and essays lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c5",
-              "number": 5,
-              "title": "Scholarship research",
-              "minutes": 5,
-              "query": "Career & College Preparation Scholarship research lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c6",
-              "number": 6,
-              "title": "Interview skills",
-              "minutes": 4,
-              "query": "Career & College Preparation Interview skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s4-b10-c7",
-              "number": 7,
-              "title": "Portfolio building",
-              "minutes": 4,
-              "query": "Career & College Preparation Portfolio building lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -3033,6 +3033,219 @@
           ]
         },
         {
+          "id": "s5-b3",
+          "number": 3,
+          "title": "Technology & Digital Skills",
+          "skill": "Advanced programming and softwa…",
+          "description": "Advanced programming and software development. AI tools mastery (ChatGPT, AI for work/productivity).",
+          "skills": [
+            "Advanced programming and software development",
+            "AI tools mastery (ChatGPT, AI for work/productivity)",
+            "Data analysis (Excel, SQL, Python, Power BI/Tableau)"
+          ],
+          "decor": "T D S",
+          "videoCount": 7,
+          "minutesTotal": 40,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s5-b3-c1",
+              "number": 1,
+              "title": "Advanced programming and software development",
+              "minutes": 6,
+              "query": "Technology & Digital Skills Advanced programming and software development lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c2",
+              "number": 2,
+              "title": "AI tools mastery (ChatGPT, AI for work/productivity)",
+              "minutes": 6,
+              "query": "Technology & Digital Skills AI tools mastery (ChatGPT, AI for work/productivity) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c3",
+              "number": 3,
+              "title": "Data analysis (Excel, SQL, Python, Power BI/Tableau)",
+              "minutes": 6,
+              "query": "Technology & Digital Skills Data analysis (Excel, SQL, Python, Power BI/Tableau) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c4",
+              "number": 4,
+              "title": "Cybersecurity professional skills",
+              "minutes": 5,
+              "query": "Technology & Digital Skills Cybersecurity professional skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c5",
+              "number": 5,
+              "title": "Cloud computing (AWS, Azure, Google Cloud)",
+              "minutes": 6,
+              "query": "Technology & Digital Skills Cloud computing (AWS, Azure, Google Cloud) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c6",
+              "number": 6,
+              "title": "Video/photo editing professional level",
+              "minutes": 5,
+              "query": "Technology & Digital Skills Video/photo editing professional level lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b3-c7",
+              "number": 7,
+              "title": "Digital marketing (SEO, ads, social media marketing)",
+              "minutes": 6,
+              "query": "Technology & Digital Skills Digital marketing (SEO, ads, social media marketing) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s5-b5",
+          "number": 5,
+          "title": "Languages & Communication",
+          "skill": "Professional fluency in languag…",
+          "description": "Professional fluency in languages. Business writing and presentations.",
+          "skills": [
+            "Professional fluency in languages",
+            "Business writing and presentations",
+            "Negotiation skills"
+          ],
+          "decor": "L A N",
+          "videoCount": 4,
+          "minutesTotal": 19,
+          "minutesMin": 4,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s5-b5-c1",
+              "number": 1,
+              "title": "Professional fluency in languages",
+              "minutes": 5,
+              "query": "Languages & Communication Professional fluency in languages lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b5-c2",
+              "number": 2,
+              "title": "Business writing and presentations",
+              "minutes": 5,
+              "query": "Languages & Communication Business writing and presentations lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b5-c3",
+              "number": 3,
+              "title": "Negotiation skills",
+              "minutes": 4,
+              "query": "Languages & Communication Negotiation skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b5-c4",
+              "number": 4,
+              "title": "Intercultural communication",
+              "minutes": 5,
+              "query": "Languages & Communication Intercultural communication lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s5-b7",
+          "number": 7,
+          "title": "Creative & Practical Skills",
+          "skill": "Advanced art, music, writing, f…",
+          "description": "Advanced art, music, writing, filmmaking. Cooking and culinary arts (professional/hobby).",
+          "skills": [
+            "Advanced art, music, writing, filmmaking",
+            "Cooking and culinary arts (professional/hobby)",
+            "Carpentry, electronics, mechanics (hobby or trade)"
+          ],
+          "decor": "C P S",
+          "videoCount": 5,
+          "minutesTotal": 28,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s5-b7-c1",
+              "number": 1,
+              "title": "Advanced art, music, writing, filmmaking",
+              "minutes": 6,
+              "query": "Creative & Practical Skills Advanced art, music, writing, filmmaking lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b7-c2",
+              "number": 2,
+              "title": "Cooking and culinary arts (professional/hobby)",
+              "minutes": 6,
+              "query": "Creative & Practical Skills Cooking and culinary arts (professional/hobby) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b7-c3",
+              "number": 3,
+              "title": "Carpentry, electronics, mechanics (hobby or trade)",
+              "minutes": 6,
+              "query": "Creative & Practical Skills Carpentry, electronics, mechanics (hobby or trade) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b7-c4",
+              "number": 4,
+              "title": "Gardening and agriculture basics",
+              "minutes": 5,
+              "query": "Creative & Practical Skills Gardening and agriculture basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s5-b7-c5",
+              "number": 5,
+              "title": "Travel skills and cultural learning",
+              "minutes": 5,
+              "query": "Creative & Practical Skills Travel skills and cultural learning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
           "id": "s5-b2",
           "number": 2,
           "title": "Career & Professional Skills",
@@ -3128,92 +3341,6 @@
           ]
         },
         {
-          "id": "s5-b3",
-          "number": 3,
-          "title": "Technology & Digital Skills",
-          "skill": "Advanced programming and softwa…",
-          "description": "Advanced programming and software development. AI tools mastery (ChatGPT, AI for work/productivity).",
-          "skills": [
-            "Advanced programming and software development",
-            "AI tools mastery (ChatGPT, AI for work/productivity)",
-            "Data analysis (Excel, SQL, Python, Power BI/Tableau)"
-          ],
-          "decor": "T D S",
-          "videoCount": 7,
-          "minutesTotal": 40,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s5-b3-c1",
-              "number": 1,
-              "title": "Advanced programming and software development",
-              "minutes": 6,
-              "query": "Technology & Digital Skills Advanced programming and software development lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c2",
-              "number": 2,
-              "title": "AI tools mastery (ChatGPT, AI for work/productivity)",
-              "minutes": 6,
-              "query": "Technology & Digital Skills AI tools mastery (ChatGPT, AI for work/productivity) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c3",
-              "number": 3,
-              "title": "Data analysis (Excel, SQL, Python, Power BI/Tableau)",
-              "minutes": 6,
-              "query": "Technology & Digital Skills Data analysis (Excel, SQL, Python, Power BI/Tableau) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c4",
-              "number": 4,
-              "title": "Cybersecurity professional skills",
-              "minutes": 5,
-              "query": "Technology & Digital Skills Cybersecurity professional skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c5",
-              "number": 5,
-              "title": "Cloud computing (AWS, Azure, Google Cloud)",
-              "minutes": 6,
-              "query": "Technology & Digital Skills Cloud computing (AWS, Azure, Google Cloud) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c6",
-              "number": 6,
-              "title": "Video/photo editing professional level",
-              "minutes": 5,
-              "query": "Technology & Digital Skills Video/photo editing professional level lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b3-c7",
-              "number": 7,
-              "title": "Digital marketing (SEO, ads, social media marketing)",
-              "minutes": 6,
-              "query": "Technology & Digital Skills Digital marketing (SEO, ads, social media marketing) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s5-b4",
           "number": 4,
           "title": "Business, Money & Entrepreneurship",
@@ -3300,65 +3427,6 @@
           ]
         },
         {
-          "id": "s5-b5",
-          "number": 5,
-          "title": "Languages & Communication",
-          "skill": "Professional fluency in languag…",
-          "description": "Professional fluency in languages. Business writing and presentations.",
-          "skills": [
-            "Professional fluency in languages",
-            "Business writing and presentations",
-            "Negotiation skills"
-          ],
-          "decor": "L A N",
-          "videoCount": 4,
-          "minutesTotal": 19,
-          "minutesMin": 4,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s5-b5-c1",
-              "number": 1,
-              "title": "Professional fluency in languages",
-              "minutes": 5,
-              "query": "Languages & Communication Professional fluency in languages lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b5-c2",
-              "number": 2,
-              "title": "Business writing and presentations",
-              "minutes": 5,
-              "query": "Languages & Communication Business writing and presentations lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b5-c3",
-              "number": 3,
-              "title": "Negotiation skills",
-              "minutes": 4,
-              "query": "Languages & Communication Negotiation skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b5-c4",
-              "number": 4,
-              "title": "Intercultural communication",
-              "minutes": 5,
-              "query": "Languages & Communication Intercultural communication lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s5-b6",
           "number": 6,
           "title": "Health, Fitness & Wellness",
@@ -3421,74 +3489,6 @@
               "title": "Yoga/meditation instructor training",
               "minutes": 5,
               "query": "Health, Fitness & Wellness Yoga/meditation instructor training lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s5-b7",
-          "number": 7,
-          "title": "Creative & Practical Skills",
-          "skill": "Advanced art, music, writing, f…",
-          "description": "Advanced art, music, writing, filmmaking. Cooking and culinary arts (professional/hobby).",
-          "skills": [
-            "Advanced art, music, writing, filmmaking",
-            "Cooking and culinary arts (professional/hobby)",
-            "Carpentry, electronics, mechanics (hobby or trade)"
-          ],
-          "decor": "C P S",
-          "videoCount": 5,
-          "minutesTotal": 28,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s5-b7-c1",
-              "number": 1,
-              "title": "Advanced art, music, writing, filmmaking",
-              "minutes": 6,
-              "query": "Creative & Practical Skills Advanced art, music, writing, filmmaking lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b7-c2",
-              "number": 2,
-              "title": "Cooking and culinary arts (professional/hobby)",
-              "minutes": 6,
-              "query": "Creative & Practical Skills Cooking and culinary arts (professional/hobby) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b7-c3",
-              "number": 3,
-              "title": "Carpentry, electronics, mechanics (hobby or trade)",
-              "minutes": 6,
-              "query": "Creative & Practical Skills Carpentry, electronics, mechanics (hobby or trade) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b7-c4",
-              "number": 4,
-              "title": "Gardening and agriculture basics",
-              "minutes": 5,
-              "query": "Creative & Practical Skills Gardening and agriculture basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s5-b7-c5",
-              "number": 5,
-              "title": "Travel skills and cultural learning",
-              "minutes": 5,
-              "query": "Creative & Practical Skills Travel skills and cultural learning lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -3658,6 +3658,260 @@
           ]
         },
         {
+          "id": "s6-b3",
+          "number": 3,
+          "title": "Technology",
+          "skill": "AI and automation for work",
+          "description": "AI and automation for work. Data science and analytics leadership.",
+          "skills": [
+            "AI and automation for work",
+            "Data science and analytics leadership",
+            "Cybersecurity management"
+          ],
+          "decor": "T E C",
+          "videoCount": 5,
+          "minutesTotal": 25,
+          "minutesMin": 5,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s6-b3-c1",
+              "number": 1,
+              "title": "AI and automation for work",
+              "minutes": 5,
+              "query": "Technology AI and automation for work lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b3-c2",
+              "number": 2,
+              "title": "Data science and analytics leadership",
+              "minutes": 5,
+              "query": "Technology Data science and analytics leadership lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b3-c3",
+              "number": 3,
+              "title": "Cybersecurity management",
+              "minutes": 5,
+              "query": "Technology Cybersecurity management lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b3-c4",
+              "number": 4,
+              "title": "Software architecture and DevOps",
+              "minutes": 5,
+              "query": "Technology Software architecture and DevOps lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b3-c5",
+              "number": 5,
+              "title": "Digital transformation",
+              "minutes": 5,
+              "query": "Technology Digital transformation lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s6-b5",
+          "number": 5,
+          "title": "Family & Parenting",
+          "skill": "Parenting by age stage (baby, t…",
+          "description": "Parenting by age stage (baby, toddler, teen parenting). Child psychology and development.",
+          "skills": [
+            "Parenting by age stage (baby, toddler, teen parenting)",
+            "Child psychology and development",
+            "Family finance and planning"
+          ],
+          "decor": "F A M",
+          "videoCount": 5,
+          "minutesTotal": 26,
+          "minutesMin": 5,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s6-b5-c1",
+              "number": 1,
+              "title": "Parenting by age stage (baby, toddler, teen parenting)",
+              "minutes": 6,
+              "query": "Family & Parenting Parenting by age stage (baby, toddler, teen parenting) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b5-c2",
+              "number": 2,
+              "title": "Child psychology and development",
+              "minutes": 5,
+              "query": "Family & Parenting Child psychology and development lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b5-c3",
+              "number": 3,
+              "title": "Family finance and planning",
+              "minutes": 5,
+              "query": "Family & Parenting Family finance and planning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b5-c4",
+              "number": 4,
+              "title": "Relationship/marriage skills",
+              "minutes": 5,
+              "query": "Family & Parenting Relationship/marriage skills lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b5-c5",
+              "number": 5,
+              "title": "Education planning for children",
+              "minutes": 5,
+              "query": "Family & Parenting Education planning for children lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s6-b7",
+          "number": 7,
+          "title": "Language Learning (Adults)",
+          "skill": "Conversational fluency for trav…",
+          "description": "Conversational fluency for travel/work. Professional/technical language.",
+          "skills": [
+            "Conversational fluency for travel/work",
+            "Professional/technical language",
+            "Teaching languages to others"
+          ],
+          "decor": "L L A",
+          "videoCount": 3,
+          "minutesTotal": 15,
+          "minutesMin": 5,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s6-b7-c1",
+              "number": 1,
+              "title": "Conversational fluency for travel/work",
+              "minutes": 5,
+              "query": "Language Learning (Adults) Conversational fluency for travel/work lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b7-c2",
+              "number": 2,
+              "title": "Professional/technical language",
+              "minutes": 5,
+              "query": "Language Learning (Adults) Professional/technical language lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b7-c3",
+              "number": 3,
+              "title": "Teaching languages to others",
+              "minutes": 5,
+              "query": "Language Learning (Adults) Teaching languages to others lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s6-b9",
+          "number": 9,
+          "title": "Practical Adult Life Skills",
+          "skill": "Home repair and maintenance",
+          "description": "Home repair and maintenance. Car maintenance basics.",
+          "skills": [
+            "Home repair and maintenance",
+            "Car maintenance basics",
+            "Legal and insurance literacy"
+          ],
+          "decor": "P A L",
+          "videoCount": 5,
+          "minutesTotal": 25,
+          "minutesMin": 5,
+          "minutesMax": 5,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s6-b9-c1",
+              "number": 1,
+              "title": "Home repair and maintenance",
+              "minutes": 5,
+              "query": "Practical Adult Life Skills Home repair and maintenance lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b9-c2",
+              "number": 2,
+              "title": "Car maintenance basics",
+              "minutes": 5,
+              "query": "Practical Adult Life Skills Car maintenance basics lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b9-c3",
+              "number": 3,
+              "title": "Legal and insurance literacy",
+              "minutes": 5,
+              "query": "Practical Adult Life Skills Legal and insurance literacy lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b9-c4",
+              "number": 4,
+              "title": "Digital security for families",
+              "minutes": 5,
+              "query": "Practical Adult Life Skills Digital security for families lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s6-b9-c5",
+              "number": 5,
+              "title": "Retirement planning and life planning",
+              "minutes": 5,
+              "query": "Practical Adult Life Skills Retirement planning and life planning lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
           "id": "s6-b2",
           "number": 2,
           "title": "Business & Finance",
@@ -3729,74 +3983,6 @@
               "title": "Entrepreneurship and business scaling",
               "minutes": 5,
               "query": "Business & Finance Entrepreneurship and business scaling lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s6-b3",
-          "number": 3,
-          "title": "Technology",
-          "skill": "AI and automation for work",
-          "description": "AI and automation for work. Data science and analytics leadership.",
-          "skills": [
-            "AI and automation for work",
-            "Data science and analytics leadership",
-            "Cybersecurity management"
-          ],
-          "decor": "T E C",
-          "videoCount": 5,
-          "minutesTotal": 25,
-          "minutesMin": 5,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s6-b3-c1",
-              "number": 1,
-              "title": "AI and automation for work",
-              "minutes": 5,
-              "query": "Technology AI and automation for work lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b3-c2",
-              "number": 2,
-              "title": "Data science and analytics leadership",
-              "minutes": 5,
-              "query": "Technology Data science and analytics leadership lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b3-c3",
-              "number": 3,
-              "title": "Cybersecurity management",
-              "minutes": 5,
-              "query": "Technology Cybersecurity management lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b3-c4",
-              "number": 4,
-              "title": "Software architecture and DevOps",
-              "minutes": 5,
-              "query": "Technology Software architecture and DevOps lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b3-c5",
-              "number": 5,
-              "title": "Digital transformation",
-              "minutes": 5,
-              "query": "Technology Digital transformation lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -3880,74 +4066,6 @@
           ]
         },
         {
-          "id": "s6-b5",
-          "number": 5,
-          "title": "Family & Parenting",
-          "skill": "Parenting by age stage (baby, t…",
-          "description": "Parenting by age stage (baby, toddler, teen parenting). Child psychology and development.",
-          "skills": [
-            "Parenting by age stage (baby, toddler, teen parenting)",
-            "Child psychology and development",
-            "Family finance and planning"
-          ],
-          "decor": "F A M",
-          "videoCount": 5,
-          "minutesTotal": 26,
-          "minutesMin": 5,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s6-b5-c1",
-              "number": 1,
-              "title": "Parenting by age stage (baby, toddler, teen parenting)",
-              "minutes": 6,
-              "query": "Family & Parenting Parenting by age stage (baby, toddler, teen parenting) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b5-c2",
-              "number": 2,
-              "title": "Child psychology and development",
-              "minutes": 5,
-              "query": "Family & Parenting Child psychology and development lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b5-c3",
-              "number": 3,
-              "title": "Family finance and planning",
-              "minutes": 5,
-              "query": "Family & Parenting Family finance and planning lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b5-c4",
-              "number": 4,
-              "title": "Relationship/marriage skills",
-              "minutes": 5,
-              "query": "Family & Parenting Relationship/marriage skills lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b5-c5",
-              "number": 5,
-              "title": "Education planning for children",
-              "minutes": 5,
-              "query": "Family & Parenting Education planning for children lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s6-b6",
           "number": 6,
           "title": "Creative, Cultural & Hobby Learning",
@@ -4025,56 +4143,6 @@
           ]
         },
         {
-          "id": "s6-b7",
-          "number": 7,
-          "title": "Language Learning (Adults)",
-          "skill": "Conversational fluency for trav…",
-          "description": "Conversational fluency for travel/work. Professional/technical language.",
-          "skills": [
-            "Conversational fluency for travel/work",
-            "Professional/technical language",
-            "Teaching languages to others"
-          ],
-          "decor": "L L A",
-          "videoCount": 3,
-          "minutesTotal": 15,
-          "minutesMin": 5,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s6-b7-c1",
-              "number": 1,
-              "title": "Conversational fluency for travel/work",
-              "minutes": 5,
-              "query": "Language Learning (Adults) Conversational fluency for travel/work lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b7-c2",
-              "number": 2,
-              "title": "Professional/technical language",
-              "minutes": 5,
-              "query": "Language Learning (Adults) Professional/technical language lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b7-c3",
-              "number": 3,
-              "title": "Teaching languages to others",
-              "minutes": 5,
-              "query": "Language Learning (Adults) Teaching languages to others lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s6-b8",
           "number": 8,
           "title": "Civic & Community Skills",
@@ -4128,74 +4196,6 @@
               "title": "Environmental and sustainable living",
               "minutes": 5,
               "query": "Civic & Community Skills Environmental and sustainable living lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
-          "id": "s6-b9",
-          "number": 9,
-          "title": "Practical Adult Life Skills",
-          "skill": "Home repair and maintenance",
-          "description": "Home repair and maintenance. Car maintenance basics.",
-          "skills": [
-            "Home repair and maintenance",
-            "Car maintenance basics",
-            "Legal and insurance literacy"
-          ],
-          "decor": "P A L",
-          "videoCount": 5,
-          "minutesTotal": 25,
-          "minutesMin": 5,
-          "minutesMax": 5,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s6-b9-c1",
-              "number": 1,
-              "title": "Home repair and maintenance",
-              "minutes": 5,
-              "query": "Practical Adult Life Skills Home repair and maintenance lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b9-c2",
-              "number": 2,
-              "title": "Car maintenance basics",
-              "minutes": 5,
-              "query": "Practical Adult Life Skills Car maintenance basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b9-c3",
-              "number": 3,
-              "title": "Legal and insurance literacy",
-              "minutes": 5,
-              "query": "Practical Adult Life Skills Legal and insurance literacy lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b9-c4",
-              "number": 4,
-              "title": "Digital security for families",
-              "minutes": 5,
-              "query": "Practical Adult Life Skills Digital security for families lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s6-b9-c5",
-              "number": 5,
-              "title": "Retirement planning and life planning",
-              "minutes": 5,
-              "query": "Practical Adult Life Skills Retirement planning and life planning lesson",
               "youtubeUrl": null,
               "videoId": null
             }
@@ -4288,74 +4288,6 @@
           ]
         },
         {
-          "id": "s7-b2",
-          "number": 2,
-          "title": "Technology for Seniors",
-          "skill": "Smartphone and tablet mastery",
-          "description": "Smartphone and tablet mastery. Video calling family (WhatsApp, Zoom, etc.).",
-          "skills": [
-            "Smartphone and tablet mastery",
-            "Video calling family (WhatsApp, Zoom, etc.)",
-            "Online safety and avoiding scams"
-          ],
-          "decor": "T E C",
-          "videoCount": 5,
-          "minutesTotal": 26,
-          "minutesMin": 4,
-          "minutesMax": 6,
-          "languages": [
-            "EN",
-            "ES"
-          ],
-          "chapters": [
-            {
-              "id": "s7-b2-c1",
-              "number": 1,
-              "title": "Smartphone and tablet mastery",
-              "minutes": 5,
-              "query": "Technology for Seniors Smartphone and tablet mastery lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s7-b2-c2",
-              "number": 2,
-              "title": "Video calling family (WhatsApp, Zoom, etc.)",
-              "minutes": 6,
-              "query": "Technology for Seniors Video calling family (WhatsApp, Zoom, etc.) lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s7-b2-c3",
-              "number": 3,
-              "title": "Online safety and avoiding scams",
-              "minutes": 5,
-              "query": "Technology for Seniors Online safety and avoiding scams lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s7-b2-c4",
-              "number": 4,
-              "title": "Using apps for health, banking, and entertainment",
-              "minutes": 6,
-              "query": "Technology for Seniors Using apps for health, banking, and entertainment lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            },
-            {
-              "id": "s7-b2-c5",
-              "number": 5,
-              "title": "Social media basics",
-              "minutes": 4,
-              "query": "Technology for Seniors Social media basics lesson",
-              "youtubeUrl": null,
-              "videoId": null
-            }
-          ]
-        },
-        {
           "id": "s7-b3",
           "number": 3,
           "title": "Mental & Social Learning",
@@ -4418,6 +4350,74 @@
               "title": "Reminiscence and life-story writing",
               "minutes": 5,
               "query": "Mental & Social Learning Reminiscence and life-story writing lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            }
+          ]
+        },
+        {
+          "id": "s7-b2",
+          "number": 2,
+          "title": "Technology for Seniors",
+          "skill": "Smartphone and tablet mastery",
+          "description": "Smartphone and tablet mastery. Video calling family (WhatsApp, Zoom, etc.).",
+          "skills": [
+            "Smartphone and tablet mastery",
+            "Video calling family (WhatsApp, Zoom, etc.)",
+            "Online safety and avoiding scams"
+          ],
+          "decor": "T E C",
+          "videoCount": 5,
+          "minutesTotal": 26,
+          "minutesMin": 4,
+          "minutesMax": 6,
+          "languages": [
+            "EN",
+            "ES"
+          ],
+          "chapters": [
+            {
+              "id": "s7-b2-c1",
+              "number": 1,
+              "title": "Smartphone and tablet mastery",
+              "minutes": 5,
+              "query": "Technology for Seniors Smartphone and tablet mastery lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s7-b2-c2",
+              "number": 2,
+              "title": "Video calling family (WhatsApp, Zoom, etc.)",
+              "minutes": 6,
+              "query": "Technology for Seniors Video calling family (WhatsApp, Zoom, etc.) lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s7-b2-c3",
+              "number": 3,
+              "title": "Online safety and avoiding scams",
+              "minutes": 5,
+              "query": "Technology for Seniors Online safety and avoiding scams lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s7-b2-c4",
+              "number": 4,
+              "title": "Using apps for health, banking, and entertainment",
+              "minutes": 6,
+              "query": "Technology for Seniors Using apps for health, banking, and entertainment lesson",
+              "youtubeUrl": null,
+              "videoId": null
+            },
+            {
+              "id": "s7-b2-c5",
+              "number": 5,
+              "title": "Social media basics",
+              "minutes": 4,
+              "query": "Technology for Seniors Social media basics lesson",
               "youtubeUrl": null,
               "videoId": null
             }

@@ -57,6 +57,16 @@
                     android:gravity="end"
                     android:textColor="@color/paper_ink_soft"
                     android:textSize="12sp" />
+
+                <!-- Flowchart category badge: topic count (08, 05, …) -->
+                <TextView
+                    android:id="@+id/card_topic_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <TextView
